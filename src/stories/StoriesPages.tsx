@@ -7,7 +7,7 @@
 import {useEffect, useRef, type MouseEvent} from 'react'
 import {Listing} from './v2/Listing'
 import {BasicAnniversaryV2, JasonStoryPage} from './basic/BasicAnniversaryPage'
-import {STORY_TEMPLATE_PATH, JASON_PATH} from './routes'
+import {STORY_TEMPLATE_PATH, JASON_PATH, TEMPLATE_PREVIEW} from './routes'
 import './stories.css'
 import './stories-site.css'
 
@@ -38,7 +38,7 @@ export default function StoriesPages({path, onNavigate}: {path: string; onNaviga
 
   return (
     <div ref={root} className="stories-page" onClick={handleClick}>
-      {path === STORY_TEMPLATE_PATH
+      {TEMPLATE_PREVIEW && path === STORY_TEMPLATE_PATH
         ? <BasicAnniversaryV2 />
         : path === JASON_PATH
         ? <JasonStoryPage key={path} />
