@@ -140,7 +140,8 @@ function DonorHero() {
   )
 }
 
-// 01 How are funds allocated: hover or tap a programme area to bold it and swap the photo
+// 01 How are funds allocated. Motion follows the Make prototype: the active item slides right and grows
+// its dash, the divider fills down to the active item, and the new photo fades and settles in.
 function FundsAllocated() {
   const [active, setActive] = useState(0)
   return (
@@ -154,6 +155,9 @@ function FundsAllocated() {
         />
         <div className="dn-fund-map">
           <strong className="dn-fund-map__source">General Fund</strong>
+          <div className="dn-fund-map__line" aria-hidden="true">
+            <i style={{ height: `${((active + 1) / FUND_AREAS.length) * 100}%` }} />
+          </div>
           <div className="dn-fund-map__list">
             {FUND_AREAS.map((area, index) => (
               <button
@@ -172,9 +176,7 @@ function FundsAllocated() {
             ))}
           </div>
           <div className="dn-photo dn-fund-map__photo">
-            {FUND_AREAS.map((area, index) => (
-              <img key={area.number} className={index === active ? "is-active" : ""} src={area.image} alt={index === active ? area.alt : ""} aria-hidden={index !== active || undefined} />
-            ))}
+            <img key={FUND_AREAS[active].number} className="is-active dn-image-in" src={FUND_AREAS[active].image} alt={FUND_AREAS[active].alt} />
           </div>
         </div>
         <p className="dn-closing">
@@ -201,7 +203,7 @@ function CountUp({ value, suffix, grouped }: { value: number; suffix: string; gr
       if (!entry.isIntersecting) return
       observer.disconnect()
       const start = performance.now()
-      const duration = 2400
+      const duration = 2600 // same as the homepage impact numbers
       const tick = (now: number) => {
         const t = Math.min((now - start) / duration, 1)
         const eased = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t
@@ -209,7 +211,7 @@ function CountUp({ value, suffix, grouped }: { value: number; suffix: string; gr
         if (t < 1) frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
-    }, { threshold: 0.4 })
+    }, { threshold: 0.15 })
     observer.observe(el)
     return () => {
       observer.disconnect()
@@ -324,7 +326,6 @@ function SocialEnterprises() {
 // 05 Partners & supports: partner cards drift sideways, then one partner quote
 function Partners() {
   const [activeQuote, setActiveQuote] = useState(0)
-  const quote = PARTNER_QUOTES[activeQuote]
   return (
     <section className="dn-section dn-section--blue dn-partners">
       <div className="dn-inner">
@@ -352,12 +353,19 @@ function Partners() {
       <div className="dn-inner">
         <figure className="dn-quote">
           <span className="dn-quote__label">Partner quote</span>
-          <div className="dn-quote__body" aria-live="polite">
-            <blockquote>{quote.quote}</blockquote>
-            <figcaption>
-              <strong>{quote.name}</strong>
-              <span>{quote.role}</span>
-            </figcaption>
+          <div className="dn-quote__body">
+            {/* quotes sit on top of each other and cross-fade (500ms, as in the prototype) */}
+            <div className="dn-quote__stage" aria-live="polite">
+              {PARTNER_QUOTES.map((item, index) => (
+                <div className={`dn-quote__item${index === activeQuote ? " is-active" : ""}`} aria-hidden={index !== activeQuote} key={item.name}>
+                  <blockquote>{item.quote}</blockquote>
+                  <figcaption>
+                    <strong>{item.name}</strong>
+                    <span>{item.role}</span>
+                  </figcaption>
+                </div>
+              ))}
+            </div>
             {/* THH asked for the quote indicator to be built but kept hidden for now */}
             <div className="dn-quote__dots" hidden aria-label="Choose a partner quote">
               {PARTNER_QUOTES.map((item, index) => (
