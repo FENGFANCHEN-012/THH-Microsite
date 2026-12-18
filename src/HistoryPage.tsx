@@ -1,104 +1,99 @@
 import { useEffect, useRef, useState } from "react"
 import "./timeline.css"
 
-const YEARS = ["1987", "1988", "1990", "1995", "1997", "2006", "2010", "2019", "2020", "2024", "2025", "2027"]
+const YEARS = ["1987", "1988", "1990", "1995", "1997", "2006", "2010", "2015", "2024", "2025", "2027"]
 
+// Copy and photos from the Figma Timeline frame (959:16358, Dec 2026 version).
+// Photos in /media/timeline are 1x crops of the Figma export; swap in 2x originals when THH supplies them.
+// 1997 and 2027 are full-bleed photo panels in Figma: their photos are still to come (image: "").
 const MILESTONES = [
   {
     year: "1987",
     eyebrow: "The first chapter",
     title: "A beginning takes shape.",
-    copy: "Placeholder milestone — a short account of THH’s earliest chapter will live here.",
-    image: "https://images.unsplash.com/photo-1467255937074-5600b010d6db?w=1400&h=1000&fit=crop&auto=format",
-    layout: "opening",
+    copy: "Chancery Lane - Where it all began",
+    image: "/media/timeline/1987.webp",
+    alt: "The first Helping Hand house at Chancery Lane",
   },
   {
     year: "1988",
     eyebrow: "One year on",
     title: "The journey finds its feet.",
-    copy: "Placeholder milestone — a quiet moment of early learning, resolve and human connection.",
-    image: "https://images.unsplash.com/photo-1561964192-0fdbcaeaa30e?w=900&h=1200&fit=crop&auto=format",
-    layout: "portrait",
+    copy: "A quiet moment of early learning, resolve and human connection.",
+    image: "/media/timeline/1988.webp",
+    alt: "Residents and families gathered in a circle outside the home",
   },
   {
     year: "1990",
     eyebrow: "A new decade",
     title: "Small steps become shared purpose.",
-    copy: "Placeholder milestone — a defining moment from the start of the 1990s will be added here.",
-    image: "https://images.unsplash.com/photo-1506093877953-f050840b0876?w=1400&h=950&fit=crop&auto=format",
-    layout: "panorama",
+    copy: "A New Home - The Helping Hand @ 819 Upper Serangoon Road",
+    image: "/media/timeline/1990.webp",
+    alt: "The Helping Hand at 819 Upper Serangoon Road",
   },
   {
     year: "1995",
     eyebrow: "The work continues",
     title: "Change is built one day at a time.",
-    copy: "Placeholder milestone — a mid-decade story about people and progress will live here.",
-    image: "https://images.unsplash.com/photo-1636979276810-3985c469718a?w=950&h=1250&fit=crop&auto=format",
-    layout: "split",
+    copy: "But our focus remains: Our People",
+    image: "/media/timeline/1995.webp",
+    alt: "Residents seated together at a gathering",
   },
   {
     year: "1997",
     eyebrow: "Ten years",
     title: "A decade carried by many hands.",
-    copy: "Placeholder milestone — this expanded chapter marks ten years since 1987.",
-    image: "https://images.unsplash.com/photo-1601749990579-c03146da4d0f?w=1400&h=1000&fit=crop&auto=format",
-    layout: "anniversary",
+    copy: "Through the years, The Helping Hand continues to refine and enhance its four-fold Therapy model - Spiritual, Social, Physical and Work.",
+    image: "",
+    alt: "",
   },
   {
     year: "2006",
     eyebrow: "The story widens",
     title: "New people. New possibilities.",
-    copy: "Placeholder milestone — a story of continued growth and change will be added here.",
-    image: "https://images.unsplash.com/photo-1630509866847-9c007e59a8ce?w=1000&h=1250&fit=crop&auto=format",
-    layout: "portrait-reverse",
+    copy: "In 2006, The Helping Hand opened its doors to all ex-offenders (expanded beyond ex-drug users.)",
+    image: "/media/timeline/2006.webp",
+    alt: "The Helping Hand moving truck with residents at work",
   },
   {
     year: "2010",
     eyebrow: "Another decade",
     title: "Experience becomes momentum.",
-    copy: "Placeholder milestone — a significant moment from 2010 will live here.",
-    image: "https://images.unsplash.com/photo-1467255937074-5600b010d6db?w=1400&h=900&fit=crop&auto=format",
-    layout: "type-led",
+    copy: "Halfway House Service Model introduced.",
+    image: "/media/timeline/2010.webp",
+    alt: "Three residents in front of The Helping Hand wall",
   },
   {
-    year: "2019",
+    year: "2015",
     eyebrow: "Moving forward",
     title: "The circle of support grows.",
-    copy: "Placeholder milestone — a chapter about community and shared effort will be added here.",
-    image: "https://images.unsplash.com/photo-1506093877953-f050840b0876?w=1200&h=1000&fit=crop&auto=format",
-    layout: "collage",
-  },
-  {
-    year: "2020",
-    eyebrow: "A year of challenge",
-    title: "Through change, the work endures.",
-    copy: "Placeholder milestone — a careful account of this challenging period will live here.",
-    image: "https://images.unsplash.com/photo-1636979276810-3985c469718a?w=1200&h=1000&fit=crop&auto=format",
-    layout: "quiet",
+    copy: "In 2015, THH's Vision and Mission was enhanced with Core Values: Honour, Adaptability, Nurture and Devotion to strengthen the community we built over the years.",
+    image: "/media/timeline/2015.webp",
+    alt: "A worship band leading a service",
   },
   {
     year: "2024",
     eyebrow: "The present chapter",
     title: "Forty years, still moving.",
-    copy: "Placeholder milestone — a contemporary reflection will connect this journey to IAM40.",
-    image: "https://images.unsplash.com/photo-1601749990579-c03146da4d0f?w=1400&h=1000&fit=crop&auto=format",
-    layout: "present",
+    copy: "Hands Cafe was launched as the first cafe within a halfway house in Singapore.",
+    image: "/media/timeline/2024.webp",
+    alt: "The counter of Hands Cafe",
   },
   {
     year: "2025",
     eyebrow: "Forty years",
     title: "A milestone becomes a new beginning.",
-    copy: "Placeholder milestone — a reflection on THH’s 40th anniversary and the lives carried forward.",
-    image: "https://images.unsplash.com/photo-1467255937074-5600b010d6db?w=1400&h=1000&fit=crop&auto=format",
-    layout: "portrait",
+    copy: "Thankful for those who have journeyed with us through the years",
+    image: "/media/timeline/2025.webp",
+    alt: "Residents at a time of thanksgiving service",
   },
   {
     year: "2027",
     eyebrow: "The journey continues",
     title: "The next chapter takes shape.",
-    copy: "Placeholder milestone — a future chapter will document the people, progress and purpose ahead.",
-    image: "https://images.unsplash.com/photo-1506093877953-f050840b0876?w=1400&h=950&fit=crop&auto=format",
-    layout: "panorama",
+    copy: "Together, let's continue to journey with and support one another to restore and transform lives!",
+    image: "",
+    alt: "",
   },
 ]
 
@@ -193,7 +188,7 @@ function HistoryIntro() {
             <span className="history-intro__outline">ONE JOURNEY.</span>
           </div>
           <p className="history-intro__copy">
-            Not simply a sequence of dates, but years of people, change, growth, challenge and lives transformed.
+            Not simply a sequence of dates, but years of people, change, growth, challenges and lives transformed.
           </p>
         </div>
         <div className="history-intro__count" style={{ opacity: yearProgress }}>
@@ -219,8 +214,7 @@ const PANEL_STYLE: Record<string, { tone: "white" | "light" | "dark"; reverse?: 
   "1997": { tone: "dark" },
   "2006": { tone: "white", reverse: true },
   "2010": { tone: "white" },
-  "2019": { tone: "light" },
-  "2020": { tone: "light" },
+  "2015": { tone: "light" },
   "2024": { tone: "white", reverse: true },
   "2025": { tone: "light" },
   "2027": { tone: "dark" },
@@ -258,8 +252,7 @@ function MilestoneScene({
           </div>
           {style.tone !== "dark" && (
             <div className="tl-panel__image" style={{ clipPath: `inset(${verticalInset}% ${horizontalInset}%)` }}>
-              <img src={milestone.image} alt="Documentary-style community moment" />
-              <span>Residential care, structured programmes and a stable environment for rehabilitation.</span>
+              <img src={milestone.image} alt={milestone.alt} />
             </div>
           )}
         </div>
