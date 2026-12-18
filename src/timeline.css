@@ -527,6 +527,8 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.25;
+  transition: clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
 }
 
 .tl-panel--dark .tl-panel__year {

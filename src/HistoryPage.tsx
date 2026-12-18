@@ -241,8 +241,15 @@ function MilestoneScene({
       data-year={milestone.year}
       aria-labelledby={`journey-${milestone.year}-title`}
     >
+      {/* 1997 / 2027: like the Make prototype's anniversary panel, the photo opens from a thin
+          centre band and spreads out until it fills the whole panel as the background */}
       {style.tone === "dark" && milestone.image && (
-        <img className="tl-panel__bg" src={milestone.image} alt={milestone.alt} />
+        <img
+          className="tl-panel__bg"
+          src={milestone.image}
+          alt={milestone.alt}
+          style={{ clipPath: `inset(${verticalInset}% ${horizontalInset}%)` }}
+        />
       )}
       <div className="tl-panel__stage">
         <div className="tl-panel__year" aria-hidden="true">{milestone.year}</div>
