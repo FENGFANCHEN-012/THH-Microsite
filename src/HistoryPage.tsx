@@ -183,11 +183,12 @@ function HistoryIntro() {
         </div>
         <div className="history-intro__center">
           <div className="history-kicker">From 1987 to today</div>
-          <div className="history-intro__title">
+          {/* Make prototype motion: the two lines drift apart as you scroll, the copy fades in */}
+          <div className="history-intro__title" style={{ "--intro-progress": progress } as React.CSSProperties}>
             <span>40 YEARS.</span>
             <span className="history-intro__outline">ONE JOURNEY.</span>
           </div>
-          <p className="history-intro__copy">
+          <p className="history-intro__copy" style={{ opacity: Math.min(1, progress * 4) }}>
             Not simply a sequence of dates, but years of people, change, growth, challenges and lives transformed.
           </p>
         </div>

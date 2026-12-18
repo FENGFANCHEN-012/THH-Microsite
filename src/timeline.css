@@ -1,9 +1,9 @@
 /* Timeline page — values read from Figma "Timeline" desktop frame (1440 x 1080 panels).
    Hero 959:16365, start 959:16370, year panels in 959:16376. */
 
-/* Figma hero is a single 1080px screen: no long sticky hold */
+/* Hero holds for 280vh (Make prototype) so the title lines can drift apart while it stays pinned */
 .history-page .history-intro {
-  height: 100vh;
+  height: 280vh;
 }
 
 /* ---------- hero: eyebrow 24/32, 144/200 title left-aligned in a centred 1171px block ---------- */
@@ -47,12 +47,17 @@
 
 .history-page .history-intro__title span {
   display: block;
+  transition: transform 0.1s linear;
+  /* each line drifts up to --intro-drift as the hero scrolls (6vw in the Make prototype) */
+  --intro-drift: 6vw;
+  transform: translateX(calc(var(--intro-progress, 0) * var(--intro-drift) * -1));
   color: #282828;
   -webkit-text-stroke: 0;
 }
 
 .history-page .history-intro__title .history-intro__outline {
   color: #31599e;
+  transform: translateX(calc(var(--intro-progress, 0) * var(--intro-drift)));
 }
 
 .history-page .history-intro__copy {
@@ -285,6 +290,11 @@
 }
 
 @media (max-width: 767px) {
+  /* the title is left-aligned on a 16px gutter, so keep the drift inside it */
+  .history-page .history-intro__title span {
+    --intro-drift: 3.5vw;
+  }
+
   .history-page .history-kicker {
     margin-bottom: 2rem;
     font-size: 1rem;
