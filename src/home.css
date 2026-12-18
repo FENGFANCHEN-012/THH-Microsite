@@ -1531,3 +1531,13 @@ header.home-header {
     width: 100%;
   }
 }
+
+/* Date picker over the dark hero photo: the 90%-transparent picker disappears on dark blue,
+   so it takes the Figma "date picker" fill (white at 90%) until the photo has moved away. */
+.drug-free-picker {
+  transition: background-color 0.3s ease;
+}
+
+body[data-hero-dark] .drug-free-picker {
+  background-color: rgba(255, 255, 255, 0.9);
+}

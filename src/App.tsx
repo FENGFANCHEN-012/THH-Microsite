@@ -906,6 +906,15 @@ function AnniversarySequence() {
   const progress = rawProgress * (SEQUENCE_VH / 850)
   const heroP = Math.min(1, progress / 0.32)
 
+  // While the dark hero photo is still behind the bottom of the screen, flag it so the
+  // see-through date picker gets the Figma white background and stays readable.
+  // (The photo slides up from progress 0.32; the picker's strip clears it at ~12% of the slide.)
+  const heroBehindPicker = progress < 0.32 + 0.11 * 0.12
+  useEffect(() => {
+    document.body.toggleAttribute('data-hero-dark', heroBehindPicker)
+  }, [heroBehindPicker])
+  useEffect(() => () => document.body.removeAttribute('data-hero-dark'), [])
+
   return (
     <div ref={ref} style={{ height: `${SEQUENCE_VH}vh` }}>
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden" style={{ background: BG }}>
