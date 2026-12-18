@@ -1,309 +1,295 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import "./donor.css"
 
-const THH_WEBSITE = "https://www.thehelpinghand.org.sg/"
+// Donor impact page, rebuilt from the Dec 2026 Figma update ("Desktop/donor impact" + "Mobile").
+// Links come from the designer's annotations on that frame.
+const DONATE_URL = "https://thehelpinghand.org.sg/donate/"
+const ANNUAL_REPORT_URL = "https://thehelpinghand.org.sg/the-helping-hand-annual-report-2025/#"
+const PARTNERSHIPS_EMAIL = "mailto:partnerships@thehelpinghand.org.sg"
 
-const IMPACT = [
-  { value: "4,200+", label: "Residents served", note: "Current microsite figure — confirm against the latest Annual Report.", image: "https://images.unsplash.com/photo-1707286380312-ad352aa56cde?w=1200&h=1000&fit=crop&auto=format" },
-  { value: "82%", label: "Employment rate", note: "Current microsite figure — confirm reporting period before publication.", image: "https://images.unsplash.com/photo-1513350027966-f016e1adcecd?w=1200&h=1000&fit=crop&auto=format" },
-  { value: "847,000+", label: "Days of collective freedom", note: "Current microsite figure — confirm methodology before publication.", image: "https://images.unsplash.com/photo-1624730088819-01a310dbc10b?w=1200&h=1000&fit=crop&auto=format" },
-  { value: "Data required", label: "Training opportunities", note: "Insert a verified reporting-period figure.", image: "https://images.unsplash.com/photo-1635214900921-a21e332c48a4?w=1200&h=1000&fit=crop&auto=format" },
+const FUND_AREAS = [
+  { number: "01", title: "Residential Rehabilitation", image: "/media/donor/fund-residential.webp", alt: "The Helping Hand residential building at Upper Serangoon Road" },
+  { number: "02", title: "Upskilling and/or Vocational training", image: "/media/donor/fund-upskilling.webp", alt: "A resident kneading dough during kitchen training" },
+  { number: "03", title: "Employment Support", image: "/media/donor/fund-employment.webp", alt: "Residents working with the THH moving truck" },
+  { number: "04", title: "Mentorship & Counselling", image: "/media/donor/fund-mentorship.webp", alt: "Residents attending a chapel session" },
+  { number: "05", title: "Community Reintegration", image: "/media/donor/fund-community.webp", alt: "Residents on a community outing" },
+  { number: "06", title: "Programme & Operations", image: "/media/donor/fund-operations.webp", alt: "Residents taking part in a programme session" },
 ]
 
-const SUPPORT_AREAS = [
-  { number: "01", title: "Residential Rehabilitation", copy: "Residential care, structured programmes and a stable environment for rehabilitation.", outcome: "Enables stability and programme participation.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1707286380312-ad352aa56cde?w=1000&h=900&fit=crop&auto=format" },
-  { number: "02", title: "Social Skills and Professional Development", copy: "Vocational development and practical training that build capability for employment.", outcome: "Enables practical capability and work readiness.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1513350027966-f016e1adcecd?w=1000&h=900&fit=crop&auto=format" },
-  { number: "03", title: "Employment Support", copy: "Employment preparation, placement support and guidance for returning to work.", outcome: "Enables pathways towards stable employment.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1695654396323-71beae8dadb1?w=1000&h=900&fit=crop&auto=format" },
-  { number: "04", title: "Mentorship and Counselling", copy: "Mentorship, counselling and sustained personal support.", outcome: "Enables continuity, confidence and accountability.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1721972236553-e29838cf4274?w=1000&h=900&fit=crop&auto=format" },
-  { number: "05", title: "Community Reintegration", copy: "Family reconciliation, peer support and community relationships.", outcome: "Enables stronger support networks after rehabilitation.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1614835279903-7f6c0f4f66d8?w=1000&h=900&fit=crop&auto=format" },
-  { number: "06", title: "Programme & operations", copy: "The people, facilities and resources required to deliver THH’s work.", outcome: "Enables reliable, sustained programme delivery.", allocation: "Allocation data to be confirmed", image: "https://images.unsplash.com/photo-1706791776776-9078758308ae?w=1000&h=900&fit=crop&auto=format" },
+const OUTCOMES = [
+  { value: 3100, suffix: "+", grouped: false, label: "Residents served", copy: "40 Years of Changing Lives — Made Possible by People Like You." },
+  { value: 95040, suffix: "", grouped: true, label: "Hours of work therapy", copy: "Number of work hours completed by our residents in FY2025" },
+  { value: 1301, suffix: "", grouped: true, label: "Counselling Sessions", copy: "Number of Counselling sessions conducted by our Social Work Department in FY2025" },
+  { value: 1296, suffix: "", grouped: true, label: "Spiritual Sessions", copy: "Number of Spiritual sessions led by our Chaplaincy team and volunteers in FY2025" },
 ]
 
-const PARTNER_GROUPS = [
+const EVENTS = [
   {
-    label: "Public & Social Service",
-    names: ["Singapore Prison Service", "NCSS", "Ministry of Social & Family Development", "SCORE"],
+    dates: "1 Dec 2026 - 5 Feb 2027",
+    title: "Ride & Run to Restore 2027",
+    copy: "A Virtual Fitness Challenge & Fundraising initiative that brings individuals, corporates and communities together to raise awareness and funds to support our rehabilitation and transformation efforts.",
+    url: "https://ridetorestore.thehelpinghand.org.sg/",
   },
   {
-    label: "Training & Employment",
-    names: ["Institute of Technical Education", "Workforce Singapore", "SkillsFuture Singapore", "NTUC LearningHub"],
+    dates: "1 Dec 2026 - 30 Jun 2027",
+    title: "40th Anniversary GALA",
+    copy: "An evening honouring the individuals and partners for their contributions while raising funds to support the recovery journey of our beneficiaries.",
+    url: "https://www.giving.sg/donate/campaign/the-helping-hand-40th-anniversary-gala-dinner-2027",
   },
   {
-    label: "Community",
-    names: ["Faith Communities", "Employment Partners", "Volunteer Counsellors", "Health & Wellbeing Partners"],
+    dates: "1 Jul 2027 - 31 Oct 2027",
+    title: "17th Annual Charity Golf & Dinner",
+    copy: "The Annual Charity Golf & Dinner brings together corporate partners, donors and supporters for a meaningful day of golf and fun. The event serves as a fundraising platform to empower our residents in rebuilding their lives and embrace a brighter future.",
   },
   {
-    label: "Fundraising Sponsors",
-    names: ["Sponsor information required", "Campaign partner data required", "Verified logos to be supplied"],
+    dates: "1 Nov 2027 - 31 Jan 2028",
+    title: "Year-end Christmas Campaign",
+    copy: "The December Christmas Campaign embraces the festive spirit of love, hope and giving, fostering a sense of belonging, hope and encouragement for our residents. The funds raised will provide our residents with the resources, care and opportunities they need to rebuild their lives and restore family relationships.",
   },
+]
+
+const ENTERPRISES = [
+  {
+    title: "Hands Café",
+    copy: "Hands Café provides residents with hands-on training in food and beverage operations and customer service, building confidence, interpersonal skills and enhancing employment prospects in the F&B business.",
+    cta: "Visit the shop bakes",
+    url: "https://crm.thehelpinghand.org.sg/shop",
+  },
+  {
+    title: "Moving Service",
+    copy: "The Moving Service unit allows residents to gain practical logistics experience and operational skills while fostering teamwork and enhancing employment prospects in the logistics industry.",
+    cta: "Visit THH moving service",
+    url: "https://thehelpinghand.org.sg/removal-disposal-delivery/",
+  },
+  {
+    title: "Furniture Solutions",
+    copy: "Furniture Solutions equips residents with retail and customer engagement skills, thereby boosting their self-esteem, confidence, and enhancing their employability in retail business.",
+    cta: "Visit THH furniture solutions",
+    url: "https://thehelpinghand.org.sg/furniture-solutions/",
+  },
+]
+
+const PARTNERS = [
+  { name: "Singapore Prison Service", role: "Rehabilitation Program Partner" },
+  { name: "Ministry of Social & Family Development", role: "Social Service and Welfare Program Partner" },
+  { name: "National Council of Social Service (NCSS)", role: "Social Service and Community volunteer" },
+  { name: "Prison Fellowship Singapore (PFS)", role: "Family Support Partnership" },
+  { name: "Yellow Ribbon SG", role: "Job Placement Support Partner" },
+  { name: "Singapore Digital Office", role: "Digital Skills Training Partner" },
+  { name: "A Rocha Singapore", role: "SG Eco Fund Program Partner" },
+  { name: "Barker Road Methodist Church", role: "Social Activities Program Partner" },
+  { name: "New Creation Community Services", role: "Social Activities Program Partner" },
+  { name: "Mok Lee Bakery Machinery Pte Ltd", role: "Bakery Equipment Sponsor" },
+  { name: "Fairprice Group", role: "Food Donation Support Partner" },
+  { name: "Art & Grow Collective SG", role: "Art Therapy Program Partner" },
+  { name: "SATA CommHealth", role: "Healthcare Services Partner" },
+  { name: "Agape Services", role: "Work Employment Partner" },
+  { name: "Resheth Global Freight Pte Ltd", role: "Work Employment Partner" },
+  { name: "Yong En Care Centre", role: "Community Engagement Partner" },
 ]
 
 const PARTNER_QUOTES = [
   {
-    quote: "[Placeholder testimonial — insert a verified partner quote about collaboration and shared impact.]",
-    organisation: "Partner organisation 01",
-    speaker: "Speaker name · Designation placeholder",
-  },
-  {
-    quote: "[Placeholder testimonial — insert a verified partner quote about THH’s programme delivery and community outcomes.]",
-    organisation: "Partner organisation 02",
-    speaker: "Speaker name · Designation placeholder",
-  },
-  {
-    quote: "[Placeholder testimonial — insert a verified partner quote about the value of supporting THH’s work.]",
-    organisation: "Partner organisation 03",
-    speaker: "Speaker name · Designation placeholder",
+    quote: "Art & Grow Collective SG is grateful for the privilege of journeying alongside The Helping Hand's residents — witnessing those who once received a helping hand now extending their own, bringing colour, hope and renewed purpose into the lives of others.",
+    name: "Angela Chin",
+    role: "Founder, Art & Grow Collective SG",
   },
 ]
 
-const TRUST_POINTS = [
-  {
-    number: "01",
-    title: "Fundraising efficiency",
-    copy: "Fundraising expenses are managed within the required threshold and should not exceed 30% of gross receipts from fundraising activities.",
-  },
-  {
-    number: "02",
-    title: "Allocation of donations",
-    copy: "Donations received are channelled to THH’s General Fund to support programmes and operations.",
-  },
-  {
-    number: "03",
-    title: "No commercial fundraisers",
-    copy: "THH does not engage commercial fundraisers for its fundraising activities.",
-  },
-  {
-    number: "04",
-    title: "Financial recording",
-    copy: "All donations and fundraising income are properly recorded and accounted for.",
-  },
-]
+function Arrow() {
+  return <i aria-hidden="true">↗</i>
+}
 
-function ExternalLink({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function ExternalLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
   return (
-    <a className={className} href={THH_WEBSITE} target="_blank" rel="noreferrer">
+    <a className={className} href={href} target="_blank" rel="noreferrer">
       {children}
     </a>
   )
 }
 
-// Section heading used by every block: eyebrow + 72px title (Figma "heading", gap 24)
-function Heading({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
+// Section title row: eyebrow, 72px title, description on the right.
+// "split" puts the eyebrow in its own left column (sections 01, 03, 05); otherwise it sits above the title.
+function SectionHead({ eyebrow, title, aside, split = false }: { eyebrow: string; title: React.ReactNode; aside: React.ReactNode; split?: boolean }) {
   return (
-    <div className="dn-heading">
+    <div className={`dn-head${split ? " dn-head--split" : ""}`}>
       <span className="dn-eyebrow">{eyebrow}</span>
-      <div className="dn-title">{children}</div>
+      <h2 className="dn-title">{title}</h2>
+      <p className="dn-lead dn-head__aside">{aside}</p>
     </div>
   )
 }
 
-// 01 Hero: copy column on the left (x 80, w 543), photo fills the right half
+// Hero: copy on the left, photo fills the right half
 function DonorHero() {
   return (
     <section className="dn-hero">
       <div className="dn-hero__copy">
-        <div className="dn-hero__intro">
-          <Heading eyebrow="01 — The case for support">Your support creates<br /><em>lasting impact.</em></Heading>
-          <p className="dn-lead">
-            THH works with donors, organisations and community partners to fund rehabilitation,
-            training and supportive programmes to enable their reintegration into society.
-          </p>
-          <ExternalLink className="thh-button thh-button--primary">Support THH <i aria-hidden="true">↗</i></ExternalLink>
+        <span className="dn-eyebrow">01 — The case for support</span>
+        <h1 className="dn-title dn-title--hero">Your support creates <em>lasting impact.</em></h1>
+        <div className="dn-hero__text">
+          <p className="dn-lead">The Helping Hand works with donors, organisations and community partners to fund rehabilitation, training and supportive programmes to enable their reintegration into society.</p>
+          <p className="dn-lead">40 Years of Transforming Lives. Help Us Rebuild Many More</p>
         </div>
-        <div className="dn-hero__metrics">
-          <div><strong>40</strong><span>Years of rehabilitation and reintegration work</span></div>
-          <div><strong>2</strong><span>Major 2026 fundraising initiatives</span></div>
-          <div><strong>30%</strong><span>Maximum fundraising expense threshold</span></div>
-        </div>
+        <ExternalLink href={DONATE_URL} className="thh-button thh-button--primary">Support THH <Arrow /></ExternalLink>
       </div>
       <div className="dn-hero__image">
-        <img
-          src="https://images.unsplash.com/photo-1707286380312-ad352aa56cde?w=1400&h=2200&fit=crop&auto=format"
-          alt="A community walking forward together"
-        />
+        <img src="/media/donor/hero.webp" alt="A resident tending plants in the garden" />
       </div>
     </section>
   )
 }
 
-// 02 Funding at a glance: title + description row, then two 640px figures
-function FundingOverview() {
+// 01 How are funds allocated: hover or tap a programme area to bold it and swap the photo
+function FundsAllocated() {
+  const [active, setActive] = useState(0)
   return (
     <section className="dn-section dn-section--blue">
-      <div className="dn-inner dn-stack-120">
-        <div className="dn-row">
-          <Heading eyebrow="02 — Funding at a glance">Fundraising capability,<br />demonstrated.</Heading>
-          <p className="dn-lead dn-row__aside">Two 2026 initiatives illustrated THH’s donors, sponsors and community partners’ commitment to supporting THH’s mission and goals.</p>
-        </div>
-        <div className="dn-figures">
-          <div>
-            <span>Annual Charity Golf 2026</span>
-            <div><strong>$375,000</strong><p>Raised through THH’s charity golf initiative.</p></div>
-          </div>
-          <div>
-            <span>Ride and Run to Restore 2026</span>
-            <div><strong>$407,060</strong><p>Raised through THH’s community cycling initiative.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// 03 How funds are distributed: General Fund | divider | programme list | portrait image
-function SupportFlow() {
-  const [active, setActive] = useState(0)
-  const area = SUPPORT_AREAS[active]
-  return (
-    <section className="dn-section">
-      <div className="dn-inner dn-stack-80">
-        <div className="dn-row">
-          <div className="dn-heading dn-heading--inline">
-            <span className="dn-eyebrow">03 — How are funds distributed</span>
-            <div className="dn-title dn-title--narrow">Fundings are catalyst to change and improvements</div>
-          </div>
-          <p className="dn-lead dn-row__aside">Scroll through the funding pathways or select a programme area to examine what support enables.</p>
-        </div>
+      <div className="dn-inner">
+        <SectionHead
+          split
+          eyebrow="01 — How are funds allocated"
+          title="Fundings set new paths, new possibilities."
+          aside="A snapshot of the programme areas to which funds are allocated in support of beneficiaries' recovery"
+        />
         <div className="dn-fund-map">
-          <div className="dn-fund-map__source"><strong>General<br />Fund</strong></div>
-          <div className="dn-fund-map__divider" aria-hidden="true" />
+          <strong className="dn-fund-map__source">General Fund</strong>
           <div className="dn-fund-map__list">
-            {SUPPORT_AREAS.map((programme, index) => (
+            {FUND_AREAS.map((area, index) => (
               <button
                 type="button"
-                key={programme.number}
+                key={area.number}
                 className={index === active ? "is-active" : ""}
                 aria-pressed={index === active}
                 onClick={() => setActive(index)}
                 onMouseEnter={() => setActive(index)}
+                onFocus={() => setActive(index)}
               >
-                <span>{programme.number}</span>
-                <strong>{programme.title}</strong>
+                <span>{area.number}</span>
+                <strong>{area.title}</strong>
                 <i aria-hidden="true" />
               </button>
             ))}
           </div>
-          <div className="dn-portrait dn-portrait--light">
-            <img key={area.image} src={area.image} alt="" />
-            <p>{area.copy}</p>
+          <div className="dn-photo dn-fund-map__photo">
+            {FUND_AREAS.map((area, index) => (
+              <img key={area.number} className={index === active ? "is-active" : ""} src={area.image} alt={index === active ? area.alt : ""} aria-hidden={index !== active || undefined} />
+            ))}
           </div>
         </div>
-        <div className="dn-note">
-          <strong>Funding is channelled through THH’s General Fund.</strong>
-          <p>Donations support programmes and operations. Exact programme allocation percentages and amounts should be inserted when approved financial data is available.</p>
-        </div>
+        <p className="dn-closing">
+          Funding is channelled towards providing holistic programmes for our residents. <em>Join us to make a lasting impact!</em>
+        </p>
       </div>
     </section>
   )
 }
 
-// 04 Outcomes: portrait image (dark fade) + list of four outcome rows
-function Outcomes() {
-  const [selected, setSelected] = useState(0)
-  const [hovered, setHovered] = useState<number | null>(null)
-  const active = hovered ?? selected
+// Counts up from 0 to the target once the element scrolls into view (same feel as the homepage numbers)
+function CountUp({ value, suffix, grouped }: { value: number; suffix: string; grouped: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value)
+      return
+    }
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const duration = 2400
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1)
+        const eased = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t
+        setShown(Math.round(eased * value))
+        if (t < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [value])
+  const text = grouped ? shown.toLocaleString("en-US") : String(shown)
+  const final = (grouped ? value.toLocaleString("en-US") : String(value)) + suffix
   return (
-    <section className="dn-section dn-section--blue">
-      <div className="dn-inner dn-stack-80">
-        <div className="dn-row">
-          <Heading eyebrow="04 — Funding equal positive outcomes">Every dollar leads to<br />meaningful outcomes.</Heading>
-          <p className="dn-lead dn-row__aside">Donations support programmes delivery and every programme delivers meaningful and sustainable outcomes.</p>
-        </div>
-        <div className="dn-outcomes">
-          <div className="dn-portrait dn-portrait--dark">
-            {IMPACT.map((metric, index) => (
-              <img key={metric.label} className={index === active ? "is-active" : ""} src={metric.image} alt="" />
-            ))}
-            <p>Residential care, structured programmes and a stable environment for rehabilitation.</p>
-          </div>
-          <div className="dn-outcomes__list">
-            {IMPACT.map((metric, index) => (
-              <button
-                type="button"
-                className={index === active ? "is-active" : ""}
-                key={metric.label}
-                onClick={() => setSelected(index)}
-                onMouseEnter={() => setHovered(index)}
-                onMouseLeave={() => setHovered(null)}
-              >
-                <span>0{index + 1}</span>
-                <strong>{metric.value}</strong>
-                <em>{metric.label}</em>
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="dn-source">Source: figures supplied for Charity Golf 2025 and Ride to Restore 2025.</p>
-      </div>
-    </section>
+    <span ref={ref} aria-label={final}>
+      <span aria-hidden="true">{text}{suffix}</span>
+    </span>
   )
 }
 
-// 05 Community support highlights: event tabs | photo | case-study details
-function FundraisingStories() {
-  const campaigns = [
-    {
-      name: "Charity Golf",
-      year: "01 / 2025",
-      amount: "$618,795",
-      image: "https://images.unsplash.com/photo-1775326420892-a233ed95ec58?w=1100&h=1650&fit=crop&auto=format",
-      alt: "Golfers taking part in an outdoor event",
-      description: "Raised through a donor and sponsor-facing golf initiative.",
-    },
-    {
-      name: "Ride to Restore",
-      year: "02 / 2025",
-      amount: "$168,083",
-      image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1100&h=1650&fit=crop&auto=format",
-      alt: "A community cycling together on an open road",
-      description: "Raised through a community-focused cycling initiative.",
-    },
-  ]
-  const [selected, setSelected] = useState(0)
-  const [hovered, setHovered] = useState<number | null>(null)
-  const active = hovered ?? selected
-  const campaign = campaigns[active]
+// 02 Funding makes change possible: photo + four outcome rows
+function Outcomes() {
   return (
     <section className="dn-section">
-      <div className="dn-inner dn-stack-80">
-        <div className="dn-row">
-          <div className="dn-heading dn-heading--inline">
-            <span className="dn-eyebrow">05 — Fundraising track record</span>
-            <div className="dn-title dn-title--narrow">Community Support Highlights</div>
+      <div className="dn-inner">
+        <SectionHead
+          eyebrow="02 — Funding makes change possible"
+          title="Every dollar leads to meaningful outcomes."
+          aside="Your contribution supports programmes delivery and every programme delivers meaningful and sustainable outcomes"
+        />
+        <div className="dn-media-row">
+          <div className="dn-photo">
+            <img className="is-active" src="/media/donor/outcomes.webp" alt="Hands joined together in a circle" />
           </div>
-          <p className="dn-lead dn-row__aside">These initiatives demonstrate THH’s ability to convene supporters and deliver credible fundraising activity. Additional campaign data is clearly marked where required.</p>
-        </div>
-        <div className="dn-events">
-          <div className="dn-events__tabs">
-            {campaigns.map((item, index) => (
-              <button
-                type="button"
-                className={index === active ? "is-active" : ""}
-                onClick={() => setSelected(index)}
-                onMouseEnter={() => setHovered(index)}
-                onMouseLeave={() => setHovered(null)}
-                key={item.name}
-              >
-                <span>{item.year}</span>
-                <strong>{item.name}</strong>
-                <small>{item.amount} raised</small>
-              </button>
+          <ol className="dn-outcomes">
+            {OUTCOMES.map((item, index) => (
+              <li key={item.label}>
+                <span className="dn-index">0{index + 1}</span>
+                <div>
+                  <p className="dn-outcomes__figure">
+                    <strong><CountUp value={item.value} suffix={item.suffix} grouped={item.grouped} /></strong>
+                    <b>{item.label}</b>
+                  </p>
+                  <p className="dn-outcomes__copy">{item.copy}</p>
+                </div>
+              </li>
             ))}
+          </ol>
+        </div>
+        <p className="dn-small">
+          For additional details, click <ExternalLink href={ANNUAL_REPORT_URL}>here</ExternalLink> for our FY2025 Annual Report
+        </p>
+      </div>
+    </section>
+  )
+}
+
+// 03 Ways you can support us: photo + an event list that scrolls inside its own box
+function Fundraising() {
+  return (
+    <section className="dn-section dn-section--blue">
+      <div className="dn-inner">
+        <SectionHead
+          split
+          eyebrow="03 — Ways you can support us"
+          title="Fundraising initiatives."
+          aside="Every contribution helps our beneficiaries move forward on their recovery journey. Below are our fundraising campaigns scheduled for year 2027. We warmly invite you to choose the cause closest to your heart or one that aligns with your organisation's CSR priorities and together, make a lasting difference in the lives of our beneficiaries."
+        />
+        <div className="dn-media-row">
+          <div className="dn-photo">
+            <img className="is-active" src="/media/donor/fundraising.webp" alt="Hands passing a red heart to open hands" />
           </div>
-          <div className="dn-portrait dn-portrait--light">
-            <img key={campaign.image} src={campaign.image} alt={campaign.alt} />
-            <p>Amount raised: {campaign.amount}</p>
-          </div>
-          <div className="dn-events__detail">
-            <div className="dn-events__title">
-              <strong>{campaign.name}</strong>
-              <p>{campaign.description}</p>
-            </div>
-            <dl>
-              <div><dt>Campaign objective</dt><dd>To be confirmed</dd></div>
-              <div><dt>Sponsors &amp; participants</dt><dd>Data required</dd></div>
-              <div><dt>Funded outcome</dt><dd>Data required</dd></div>
-            </dl>
+          <div className="dn-events" tabIndex={0} aria-label="Fundraising events for 2027">
+            {EVENTS.map((event) => (
+              <article className="dn-event" key={event.title}>
+                <div>
+                  <span className="dn-event__dates">{event.dates}</span>
+                  <h3>{event.title}</h3>
+                  <p>{event.copy}</p>
+                </div>
+                {event.url && (
+                  <ExternalLink href={event.url} className="dn-text-link">View more <Arrow /></ExternalLink>
+                )}
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -311,125 +297,94 @@ function FundraisingStories() {
   )
 }
 
-// 06 Partners: scrolling partner cards + quote panel
+// 04 Social procurements: three social enterprise units
+function SocialEnterprises() {
+  return (
+    <section className="dn-section">
+      <div className="dn-inner">
+        <SectionHead
+          eyebrow="04 — Social procurements"
+          title="Social enterprises."
+          aside="Another avenue to support our beneficiaries is through procurement of our Social Enterprise products and services. Find out more about our objectives and outcomes of our social enterprise units."
+        />
+        <div className="dn-enterprises">
+          {ENTERPRISES.map((unit) => (
+            <article key={unit.title}>
+              <h3>{unit.title}</h3>
+              <p>{unit.copy}</p>
+              <ExternalLink href={unit.url} className="thh-button thh-button--secondary">{unit.cta} <Arrow /></ExternalLink>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 05 Partners & supports: partner cards drift sideways, then one partner quote
 function Partners() {
   const [activeQuote, setActiveQuote] = useState(0)
-  const partners = PARTNER_GROUPS.flatMap((group) =>
-    group.names.map((name) => ({ name, category: group.label }))
-  )
-  const partnerInitials = (name: string) =>
-    name
-      .split(/\s+/)
-      .filter((word) => !["&", "of"].includes(word.toLowerCase()))
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join("")
   const quote = PARTNER_QUOTES[activeQuote]
-
   return (
-    <section className="dn-section dn-section--blue">
-      <div className="dn-inner dn-stack-120">
-        <div className="dn-row">
-          <div className="dn-heading dn-heading--inline">
-            <span className="dn-eyebrow">06 — Partners &amp; supporters</span>
-            <div className="dn-title dn-title--narrow">An established partnership network.</div>
-          </div>
-          <p className="dn-lead dn-row__aside">THH works across public service, education, employment, faith and community. Names below are drawn from the current microsite and should be confirmed before publication.</p>
-        </div>
+    <section className="dn-section dn-section--blue dn-partners">
+      <div className="dn-inner">
+        <SectionHead
+          split
+          eyebrow="05 — Partners & supports"
+          title="Collective impact through partnership network."
+          aside="The Helping Hand has built strong and meaningful partnerships across diverse sectors, including government agencies, corporate organisations and community groups, fostering collaboration and collective impact in support of its rehabilitation and reintegration mission."
+        />
       </div>
       <div className="dn-marquee" aria-label="THH partners and supporters">
         <div className="dn-marquee__track">
           {[false, true].map((duplicate) => (
-            <div className="dn-marquee__set" aria-hidden={duplicate || undefined} key={duplicate ? "duplicate" : "primary"}>
-              {partners.map((partner) => (
-                <article className="dn-partner" key={`${duplicate ? "d-" : ""}${partner.category}-${partner.name}`}>
-                  <div className="dn-partner__mark" aria-hidden="true">{partnerInitials(partner.name)}</div>
-                  <div>
-                    <strong>{partner.name}</strong>
-                    <span>{partner.category} · Logo placeholder</span>
-                  </div>
-                </article>
+            <ul className="dn-marquee__set" aria-hidden={duplicate || undefined} key={duplicate ? "copy" : "main"}>
+              {PARTNERS.map((partner) => (
+                <li className="dn-partner" key={partner.name}>
+                  <strong>{partner.name}</strong>
+                  <span>{partner.role}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           ))}
         </div>
       </div>
       <div className="dn-inner">
-        <div className="dn-quote">
-          <span className="dn-eyebrow dn-eyebrow--plain">Partner quotes</span>
+        <figure className="dn-quote">
+          <span className="dn-quote__label">Partner quote</span>
           <div className="dn-quote__body" aria-live="polite">
             <blockquote>{quote.quote}</blockquote>
-            <div className="dn-quote__by">
-              <strong>{quote.organisation}</strong>
-              <span>{quote.speaker}</span>
-            </div>
-            <div className="dn-quote__dots" aria-label="Choose a partner quote">
+            <figcaption>
+              <strong>{quote.name}</strong>
+              <span>{quote.role}</span>
+            </figcaption>
+            {/* THH asked for the quote indicator to be built but kept hidden for now */}
+            <div className="dn-quote__dots" hidden aria-label="Choose a partner quote">
               {PARTNER_QUOTES.map((item, index) => (
                 <button
                   type="button"
                   className={index === activeQuote ? "is-active" : ""}
-                  aria-label={`Show quote ${index + 1} from ${item.organisation}`}
+                  aria-label={`Show quote from ${item.name}`}
                   aria-pressed={index === activeQuote}
                   onClick={() => setActiveQuote(index)}
-                  key={item.organisation}
+                  key={item.name}
                 />
               ))}
             </div>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
   )
 }
 
-// 07 Financial accountability: copy column + accordion (Figma "accordion")
-function Transparency() {
-  const [open, setOpen] = useState<number | null>(null)
-  return (
-    <section className="dn-section">
-      <div className="dn-inner dn-trust">
-        <div className="dn-trust__intro">
-          <Heading eyebrow="07 — Financial accountability">Funding,<br /><em>responsibly managed.</em></Heading>
-          <p className="dn-lead">THH’s fundraising practices are designed to support careful stewardship and transparent accounting.</p>
-          <div className="dn-trust__links">
-            <ExternalLink className="donor-text-link">View full financial statements <i aria-hidden="true">↗</i></ExternalLink>
-            <ExternalLink className="donor-text-link">View Annual Report <i aria-hidden="true">↗</i></ExternalLink>
-          </div>
-        </div>
-        <div className="dn-accordion">
-          {TRUST_POINTS.map((point, index) => (
-            <button type="button" aria-expanded={index === open} className={index === open ? "is-open" : ""} key={point.number} onClick={() => setOpen(open === index ? null : index)}>
-              <span>{point.number}</span>
-              <div>
-                <strong>{point.title}</strong>
-                <p>{point.copy}</p>
-              </div>
-              <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 9l6 6 6-6" /></svg></i>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// Next step: centred 846px block on the checker background
+// Next step: centred call to email the partnerships team
 function DonorFinale() {
   return (
     <section className="dn-finale">
-      <div className="dn-finale__inner">
-        <div className="dn-finale__heading">
-          <span className="dn-finale__eyebrow">Next step</span>
-          <div className="dn-finale__text">
-            <div className="dn-finale__title">Create the next<br /><em>impact with us.</em></div>
-            <p className="dn-lead">Join the organisations and individuals supporting rehabilitation, reintegration and sustainable second chances.</p>
-          </div>
-        </div>
-        <div className="dn-finale__actions">
-          <ExternalLink className="thh-button thh-button--primary">Visit THH Main Website <i aria-hidden="true">↗</i></ExternalLink>
-          <ExternalLink className="thh-button thh-button--secondary">Support THH <i aria-hidden="true">↗</i></ExternalLink>
-        </div>
-      </div>
+      <span className="dn-eyebrow">Next step</span>
+      <h2 className="dn-finale__title">Create <em>meaningful and sustainable</em> social impact with us.</h2>
+      <a className="thh-button thh-button--primary" href={PARTNERSHIPS_EMAIL}>Connect with us</a>
     </section>
   )
 }
@@ -440,12 +395,11 @@ export default function DonorImpactPage(_props: {
   return (
     <div className="donor-page">
       <DonorHero />
-      <FundingOverview />
-      <SupportFlow />
+      <FundsAllocated />
       <Outcomes />
-      <FundraisingStories />
+      <Fundraising />
+      <SocialEnterprises />
       <Partners />
-      <Transparency />
       <DonorFinale />
     </div>
   )
