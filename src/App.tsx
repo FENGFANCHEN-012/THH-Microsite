@@ -114,6 +114,48 @@ function getOvercomerProfile(index: number) {
   return OVERCOMERS[index] ?? null
 }
 
+// Homepage overcomers (Figma "Desktop/homepage", Dec 2026): the four real stories THH supplied.
+// Photos are the originals from the Figma file.
+const HOME_PEOPLE = {
+  jason: {
+    name: 'Jason Gwee',
+    days: 5840,
+    img: '/media/home/jason-gwee.webp',
+    quote: 'It is never too late to turn back to God. He is always there, waiting for you. No matter how many times you have fallen, you can always return to Him and begin again.',
+  },
+  lee: {
+    name: 'Lee Cheng Loh',
+    days: 7665,
+    img: '/media/home/lee-cheng-loh.webp',
+    quote: 'My Church helped me persevere and restore my relationships with my family',
+  },
+  clement: {
+    name: 'Clement Neo',
+    days: 600,
+    img: '/media/home/clement-neo.webp',
+    quote: 'I just want to try to be there for him, try to do my duty as a son.',
+  },
+  bobby: {
+    name: 'Bobby Cheong',
+    days: 8760,
+    img: '/media/home/bobby-cheong.webp',
+    quote: 'What once filled him with bitterness now reminds him of the love that never gave up on him',
+  },
+} as const
+
+type HomePersonKey = keyof typeof HOME_PEOPLE
+
+// Numbers section: designer note "10 I AM XX DAYS DRUG-FREE statements, 5 in the top row and
+// 5 in the bottom row; repeat the four existing numbers". x = left edge in the 1440 frame,
+// y = top of "I AM" inside the 424px row. "phone" marks the two kept in the mobile frame.
+const NUMBER_ROW: { person: HomePersonKey; x: number; y: number; size: 'l' | 'm'; phone?: boolean }[] = [
+  { person: 'bobby', x: 134, y: 84, size: 'm', phone: true },
+  { person: 'jason', x: 310, y: 234, size: 'l', phone: true },
+  { person: 'lee', x: 666, y: 187, size: 'l' },
+  { person: 'clement', x: 952, y: 84, size: 'm' },
+  { person: 'clement', x: 1221, y: 241, size: 'm' },
+]
+
 const FLOATING_NUMS = [
   { n: 365,   x: 0,   y: 8,  fs: '4.5rem', mfs: '2.6rem', op: 0.18 },
   { n: 2456,  x: 14,  y: 72, fs: '4.5rem', mfs: '3rem',   op: 0.15 },
@@ -679,13 +721,13 @@ function HeroSection({ progress }: { progress: number }) {
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
             style={{
-              filter: 'grayscale(35%) saturate(70%) contrast(0.94) brightness(0.84)',
               objectPosition: 'center center',
               transform: `scale(${1.02 + morphP * 0.025}) translateY(${-morphP * 1.2}%)`,
               willChange: 'transform',
             }}
           />
-          <div className="absolute inset-0" style={{ background: GOLD, opacity: 0.62, mixBlendMode: 'multiply' }} />
+          {/* Figma hero overlay */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(179.47deg, rgba(9, 53, 102, 0.65) 83.07%, rgba(237, 243, 252, 0.65) 143.74%)' }} />
         </div>
 
         {/* Main type */}
@@ -714,29 +756,20 @@ function HeroSection({ progress }: { progress: number }) {
 
 function NumberSection({ progress }: { progress: number }) {
   const closeTimer = useRef<number | null>(null)
-  const [profileIndex, setProfileIndex] = useState<number | null>(null)
-  const [profileOpen, setProfileOpen] = useState(false)
-  const numbersP = Math.max(0, Math.min(1, (progress - 0.55) / 0.4))
+  const [active, setActive] = useState<string | null>(null)
+  const [cardOpen, setCardOpen] = useState(false)
+  // progress here is on the original 850vh scale (see AnniversarySequence)
+  const numbersP = Math.max(0, Math.min(1, (progress - 0.5) / 0.15))
   const numbersVisibility = Math.max(0, Math.min(1, (progress - 0.46) / 0.04))
   const mainOpacity = 1 - Math.max(0, Math.min(1, (progress - 0.41) / 0.08))
-  const canvasX = -5 - numbersP * 220
   const progressEnter = Math.max(0, Math.min(1, (progress - 0.48) / 0.03))
-  const progressExit = 1 - Math.max(0, Math.min(1, (progress - 0.97) / 0.02))
+  const progressExit = 1 - Math.max(0, Math.min(1, (progress - 0.64) / 0.015))
   const progressOpacity = progressEnter * progressExit
-  const resolvedProfile = profileIndex === null ? null : getOvercomerProfile(profileIndex)
-  const activeProfile = profileIndex === null
-    ? null
-    : resolvedProfile ?? {
-        name: `Sample profile ${String(profileIndex + 1).padStart(2, '0')}`,
-        role: 'Sample content — not verified',
-        img: '',
-      }
-  const activeItem = profileIndex === null ? null : FLOATING_NUMS[profileIndex]
-  const activeScreenX = activeItem ? -5 + activeItem.x * 0.55 - numbersP * 220 : 0
-  // Card goes to the side away from the number. It never sits bottom-right, where the
-  // fixed "I am ... days drug free" picker is, so a right-hand card always goes to the top.
-  const cardOnLeft = activeScreenX > 55
-  const cardOnTop = !cardOnLeft || (activeItem ? Number(activeItem.y) > 55 : false)
+  const activeIndex = active === null ? null : Number(active.split('-')[1])
+  const activeItem = activeIndex === null ? null : NUMBER_ROW[activeIndex]
+  const person = activeItem ? HOME_PEOPLE[activeItem.person] : null
+  // card sits on the side away from the number
+  const cardOnLeft = activeItem ? activeItem.x > 720 : false
 
   useEffect(() => {
     return () => {
@@ -745,146 +778,115 @@ function NumberSection({ progress }: { progress: number }) {
   }, [])
 
   useEffect(() => {
-    if (!profileOpen) return
+    if (!cardOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setProfileOpen(false)
-      closeTimer.current = window.setTimeout(() => setProfileIndex(null), 220)
+      if (event.key === 'Escape') hideCard()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [profileOpen])
+  })
 
-  const showProfile = (index: number) => {
+  const showCard = (key: string) => {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
-    setProfileIndex(index)
-    setProfileOpen(true)
+    setActive(key)
+    setCardOpen(true)
   }
 
-  const hideProfile = () => {
-    setProfileOpen(false)
+  const hideCard = () => {
+    setCardOpen(false)
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
-    closeTimer.current = window.setTimeout(() => setProfileIndex(null), 220)
+    closeTimer.current = window.setTimeout(() => setActive(null), 220)
   }
+
+  const renderRow = (row: 'top' | 'bottom') => (
+    <div
+      className={`hm-numbers__row hm-numbers__row--${row}`}
+      style={{ transform: `translate3d(${(row === 'top' ? -1 : 1) * numbersP * 4}vw, 0, 0)` }}
+    >
+      {NUMBER_ROW.map((item, i) => {
+        const key = `${row}-${i}`
+        const who = HOME_PEOPLE[item.person]
+        // Figma: 5,840 is shown dark (hover state) until another number is hovered
+        const isDark = active === null ? item.person === 'jason' : active === key && cardOpen
+        return (
+          <button
+            key={key}
+            type="button"
+            className={`hm-num hm-num--${item.size}${isDark ? ' is-dark' : ''}${item.phone ? ' hm-num--phone' : ''}`}
+            style={{ '--num-x': `${(item.x / 1440) * 100}%`, '--num-y': `${(item.y / 424) * 100}%` } as React.CSSProperties}
+            aria-label={`I am ${who.days.toLocaleString()} days drug-free: ${who.name}`}
+            aria-expanded={active === key && cardOpen}
+            aria-controls="hm-overcomer-card"
+            data-cursor="true"
+            onPointerEnter={(event) => { if (event.pointerType !== 'touch') showCard(key) }}
+            onPointerLeave={(event) => { if (event.pointerType !== 'touch') hideCard() }}
+            onFocus={() => showCard(key)}
+            onBlur={hideCard}
+            onPointerUp={(event) => {
+              if (event.pointerType !== 'touch') return
+              if (active === key && cardOpen) hideCard()
+              else showCard(key)
+            }}
+          >
+            <span>I AM</span>
+            <strong>{who.days.toLocaleString()}</strong>
+            <span>DAYS DRUG-FREE</span>
+          </button>
+        )
+      })}
+    </div>
+  )
 
   return (
     <>
         <div
-          className="absolute inset-y-0 left-0 z-10"
-          style={{ width: '350vw', transform: `translate3d(${canvasX}vw, 0, 0)`, willChange: 'transform' }}
+          className="hm-numbers"
+          style={{
+            opacity: numbersVisibility,
+            transform: `translateY(${(1 - numbersVisibility) * 24}px)`,
+            pointerEvents: numbersVisibility > 0.01 ? 'auto' : 'none',
+          }}
         >
-          {FLOATING_NUMS.map((item, i) => {
-            const isActive = profileIndex === i && profileOpen
-            const profile = getOvercomerProfile(i)
-            const profileName = profile ? profile.name : `sample profile ${i + 1}`
-            return (
-              <button
-                key={i}
-                type="button"
-                className={`numbers-float absolute z-10 p-0 border-0 bg-transparent text-left${isActive ? ' is-active' : ''}`}
-                style={{
-                  '--number-x': `${item.x * 0.55}vw`,
-                  '--number-y': `${item.y}%`,
-                  '--number-size': item.fs,
-                  '--number-mobile-size': item.mfs,
-                  opacity: numbersVisibility,
-                  transform: `translateY(${(1 - numbersVisibility) * 24}px)`,
-                  pointerEvents: numbersVisibility > 0.01 ? 'auto' : 'none',
-                  transition: 'opacity 0.25s ease',
-                  willChange: 'opacity, transform',
-                } as React.CSSProperties}
-                aria-label={`View profile for ${profileName}`}
-                aria-expanded={isActive}
-                aria-controls="numbers-profile-card"
-                data-cursor="true"
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== 'touch') showProfile(i)
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType !== 'touch') hideProfile()
-                }}
-                onFocus={() => showProfile(i)}
-                onBlur={hideProfile}
-                onPointerUp={(event) => {
-                  if (event.pointerType !== 'touch') return
-                  if (isActive) hideProfile()
-                  else showProfile(i)
-                }}
-                onClick={(event) => {
-                  if (event.detail !== 0) return
-                  if (isActive) hideProfile()
-                  else showProfile(i)
-                }}
-              >
-                <span className="numbers-float__label">I AM</span>
-                <div className="numbers-float__number">{item.n.toLocaleString()}</div>
-                <span className="numbers-float__label">DAYS DRUG FREE</span>
-              </button>
-            )
-          })}
+          {renderRow('top')}
+          {renderRow('bottom')}
         </div>
 
-        {activeProfile && activeItem && (
+        {/* Figma overcomer card (hover state): photo left, name, I AM n DAYS DRUG-FREE, quote */}
+        {person && activeItem && (
           <div
-            id="numbers-profile-card"
-            className="numbers-profile-card"
+            id="hm-overcomer-card"
+            className={`hm-ocard${cardOnLeft ? ' hm-ocard--left' : ''}`}
             role="dialog"
-            aria-label={`Overcomer profile: ${activeProfile.name}`}
-            aria-live="polite"
+            aria-label={`Overcomer: ${person.name}`}
             style={{
-              '--profile-left': cardOnLeft ? 'clamp(1rem, 5vw, 5rem)' : 'auto',
-              '--profile-right': cardOnLeft ? 'auto' : 'clamp(1rem, 5vw, 5rem)',
-              '--profile-top': cardOnTop ? 'clamp(5rem, 10vh, 7rem)' : 'auto',
-              '--profile-bottom': cardOnTop ? 'auto' : 'clamp(2rem, 7vh, 5rem)',
-              opacity: profileOpen ? 1 : 0,
-              transform: profileOpen ? 'scale(1) translateY(0)' : 'scale(0.97) translateY(0.75rem)',
-              pointerEvents: profileOpen ? 'auto' : 'none',
-            } as React.CSSProperties}
+              opacity: cardOpen ? 1 : 0,
+              transform: cardOpen ? 'translateY(-50%) scale(1)' : 'translateY(calc(-50% + 0.75rem)) scale(0.97)',
+              pointerEvents: cardOpen ? 'auto' : 'none',
+            }}
             onMouseEnter={() => {
               if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
-              setProfileOpen(true)
+              setCardOpen(true)
             }}
-            onMouseLeave={hideProfile}
+            onMouseLeave={hideCard}
           >
-            {activeProfile.img
-              ? <img src={activeProfile.img} alt={`Portrait of ${activeProfile.name}`} />
-              : <div className="numbers-profile-card__portrait-placeholder">Portrait pending</div>}
-            <div className="numbers-profile-card__content">
-              <div className="numbers-profile-card__header">
-                <div>
-                  <span>Overcomer profile</span>
-                  <strong>{activeProfile.name}</strong>
-                  <small>{activeProfile.role}</small>
-                </div>
-                <button type="button" onClick={hideProfile} aria-label="Close profile card">Close</button>
-              </div>
-              <div className="numbers-profile-card__stat">
+            <img src={person.img} alt={`Portrait of ${person.name}`} />
+            <div className="hm-ocard__body">
+              <span className="hm-ocard__eyebrow">Overcomer</span>
+              <strong className="hm-ocard__name">{person.name}</strong>
+              <div className="hm-ocard__stat">
                 <span>I AM</span>
-                <strong>{activeItem.n.toLocaleString()}</strong>
-                <em>DAYS DRUG FREE</em>
+                <strong>{person.days.toLocaleString()}</strong>
+                <span>DAYS DRUG-FREE</span>
               </div>
-              <dl>
-                <div>
-                  <dt>Their past</dt>
-                  <dd>Placeholder — personal background and journey before joining THH to be provided.</dd>
-                </div>
-                <div>
-                  <dt>Time incarcerated</dt>
-                  <dd>Placeholder — duration to be confirmed.</dd>
-                </div>
-                <div>
-                  <dt>Testimony</dt>
-                  <dd>Placeholder — testimony of God&apos;s work in their life to be provided.</dd>
-                </div>
-              </dl>
+              <p>&ldquo;{person.quote}&rdquo;</p>
             </div>
           </div>
         )}
 
         <div className="absolute inset-0 z-20 flex items-center justify-center px-6 text-center pointer-events-none" style={{ opacity: 1 - mainOpacity }}>
-          <div style={{ maxWidth: '37.75rem' }}>
-            <p className="font-body font-normal" style={{ color: INK3, fontSize: '1.125rem', lineHeight: '1.625rem' }}>14,600 days tell the story of overcoming odds and prejudices</p>
-            <p className="font-display font-bold mt-6" style={{ fontSize: '2rem', lineHeight: '3rem', letterSpacing: '-0.8px', color: INK }}>Every single day brings possibilities to our residents&apos; lives.</p>
+          <div className="hm-numbers__title">
+            <p>14,600 days tell the story of overcoming odds and prejudices</p>
+            <p>Every single day brings possibilities to our residents&apos; lives.</p>
           </div>
         </div>
 
@@ -896,13 +898,16 @@ function NumberSection({ progress }: { progress: number }) {
   )
 }
 
+const SEQUENCE_VH = 560
+
 function AnniversarySequence() {
   const ref = useRef<HTMLDivElement>(null)
-  const progress = useScrollProgress(ref)
+  const rawProgress = useScrollProgress(ref)
+  const progress = rawProgress * (SEQUENCE_VH / 850)
   const heroP = Math.min(1, progress / 0.32)
 
   return (
-    <div ref={ref} style={{ height: '850vh' }}>
+    <div ref={ref} style={{ height: `${SEQUENCE_VH}vh` }}>
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden" style={{ background: BG }}>
         <HeroSection progress={progress} />
         <NumberSection progress={progress} />
@@ -1392,6 +1397,11 @@ function OrganisationSection() {
 
 // ── Section 12: The Next Day ──────────────────────────────────────────────
 
+// Designer note: "THH would like this section to be developed but kept hidden for now.
+// Use the sample image for now." Set to true to show it.
+const SHOW_FEATURED_STORY = false
+const FEATURED_SAMPLE_IMAGE = '/media/home/featured-sample.webp'
+
 function FeaturedStory() {
   const ref  = useRef<HTMLDivElement>(null)
   const prog = useScrollProgress(ref)
@@ -1400,54 +1410,67 @@ function FeaturedStory() {
   const phaseP = phase === 0 ? prog / 0.18 : phase === 1 ? (prog - 0.18) / 0.18 : phase === 2 ? (prog - 0.36) / 0.18 : phase === 3 ? (prog - 0.54) / 0.2 : (prog - 0.74) / 0.26
   const pOp    = (ph: number) => phase === ph ? 1 : phase === ph + 1 ? Math.max(0, 1 - phaseP * 3) : 0
 
-  // Figma "Featured story step 1-4": text column at x 80 (514px wide) beside a 708px photo
-  const StoryText = ({ label, value, unit, copy }: { label: string; value: string; unit: string; copy: string }) => (
-    <div className="hm-story__text">
-      <div className="hm-story__figure">
-        <span>{label}</span>
-        <strong>{value}</strong>
-        <span>{unit}</span>
-      </div>
-      <p>{copy}</p>
+  // Figma "Featured story step 1-5" (1440 x 1080 each)
+  const Figure = ({ label, value, unit }: { label: string; value: string; unit: string }) => (
+    <div className="hm-story__figure">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <span>{unit}</span>
     </div>
   )
+  const Photo = () => <div className="hm-story__photo"><img src={FEATURED_SAMPLE_IMAGE} alt="" /></div>
 
   return (
     <div ref={ref} style={{ height: '520vh' }}>
       <div className="sticky top-0 h-screen overflow-hidden" style={{ background: BG }}>
 
         <div className="hm-story__panel" style={{ opacity: phase === 0 ? 1 : phase === 1 ? Math.max(0, 1 - phaseP * 4) : 0 }}>
-          <StoryText label="Featured story" value="9,490" unit="Days free" copy="Moses was fifteen when he began taking cannabis. Heroin followed. By his mid-twenties, both he and his twin brother were struggling with drug addiction." />
-          <div className="hm-story__photo"><img src="https://images.unsplash.com/photo-1542207342-464d0c94c21c?w=900&h=1300&fit=crop&auto=format" alt="Moses" /></div>
+          <div className="hm-story__text">
+            <Figure label="Featured story" value="9,420" unit="Days drug-free" />
+            <p>Moses story begins with a number. But the number is not the beginning.</p>
+          </div>
+          <Photo />
         </div>
 
         <div className="hm-story__panel hm-story__panel--blue" style={{ opacity: pOp(1) }}>
-          <StoryText label="Past" value="1,825" unit="Days incarcerated" copy="Five years behind walls. Every day the same. He counted not in hope, but in habit." />
-          <div className="hm-story__photo"><img src="https://images.unsplash.com/photo-1635214961752-160496fd3145?w=900&h=1300&fit=crop&auto=format" alt="" style={{ filter: 'grayscale(100%)' }} /></div>
+          <div className="hm-story__text">
+            <div className="hm-story__paragraphs">
+              <p>Moses was fifteen when he began taking cannabis. Heroin followed. By his mid-twenties, both he and his twin brother were struggling with drug addiction.</p>
+              <p>Treatment did not end his addiction. When he returned to drugs, his mother gave him a choice: return to rehabilitation or seek help at a halfway house. He chose the halfway house and stayed for two years.</p>
+            </div>
+          </div>
+          <Photo />
         </div>
 
         <div className="hm-story__panel hm-story__panel--quote" style={{ opacity: pOp(2) }}>
           <div className="hm-story__quote">
             <div>
-              <span>The recovery journey at The Helping Hand</span>
-              <blockquote>&ldquo;I met men who had nothing to gain from being kind to me. But they were. That was God.&rdquo;</blockquote>
-              <cite>— Daniel T. , resident since 2018</cite>
+              <span>The turning point</span>
+              <blockquote>&quot;I made a choice. I was tired of addiction as there was no peace.&quot;</blockquote>
+              <p>Looking back on his recovery, Moses recalled a week of withdrawal and the decision to stay rather than walk away. Faith became central to his recovery, though surrendering fully to God took years of struggle. As he explained, &quot;I needed to surrender 100% to God.&quot;</p>
+              <cite>— Moses Arulandu, Pastoral Staff, The Helping Hand</cite>
             </div>
-            <p>The Helping Hand offered Daniel a room, a community, and the slow work of becoming someone new.</p>
+            <p>The Helping Hand offered Moses a room, a community, and the slow work of becoming someone new.</p>
           </div>
         </div>
 
         <div className="hm-story__panel hm-story__panel--reverse hm-story__panel--blue" style={{ opacity: pOp(3) }}>
-          <div className="hm-story__photo"><img src="https://images.unsplash.com/photo-1542207342-464d0c94c21c?w=900&h=1300&fit=crop&auto=format" alt="Present" /></div>
-          <StoryText label="Present" value="9,490" unit="Days free" copy="Through perseverance and in god's grace, Clement is deepening his professional skills in Facilities Management." />
+          <Photo />
+          <div className="hm-story__text">
+            <Figure label="Present" value="9,420" unit="Days drug-free" />
+            <ul className="hm-story__list">
+              <li>Counsel other former offenders, supporting people facing struggles he had experienced himself.</li>
+              <li>Recipient of the Beyond Second Chances Award 2021, the highest honour at the inaugural Yellow Ribbon Awards.</li>
+            </ul>
+          </div>
         </div>
 
         <div className="hm-story__panel hm-story__panel--count" style={{ opacity: phase === 4 ? 1 : 0, transition: 'opacity 1s' }}>
           <div>
             <span>I AM</span>
-            <strong>2,456</strong>
+            <strong>9,420</strong>
             <em>AND COUNTING.</em>
-            <p>Tomorrow, he will be 2,457.</p>
+            <p>Tomorrow, he will be 9,421</p>
           </div>
         </div>
 
@@ -1464,20 +1487,21 @@ function FeaturedStory() {
 
 // ── Section: Overcomers wall (Figma "The overcomers wall": 3 columns, 32px gaps) ──
 
-// Tile placement copied from Figma: big 2x2 card, two singles on the right, a tall card bottom-right
-const WALL_TILES = [
-  { area: 'big', size: 'l', idx: 0 },
-  { area: 'r1', size: 's', idx: 4 },
-  { area: 'r2', size: 's', idx: 1 },
-  { area: 'a3', size: 's', idx: 10 },
-  { area: 'b3', size: 's', idx: 5 },
-  { area: 'tall', size: 's', idx: 2 },
-  { area: 'b4', size: 's', idx: 6 },
-] as const
+// Tile placement from Figma: big 2x2 card, two singles on the right, a tall card bottom-right.
+// Designer note: the four real story photos on 4 cards; the remaining 3 keep the stock images.
+const WALL_TILES: { area: string; large?: boolean; person?: HomePersonKey; days?: number; img?: string; imgPosition?: string }[] = [
+  { area: 'big', large: true, person: 'jason' },
+  { area: 'r1', person: 'lee' },
+  { area: 'r2', person: 'clement' },
+  { area: 'a3', person: 'bobby', imgPosition: 'center 20%' },
+  { area: 'b3', days: 730, img: '/media/home/stock-730.webp' },
+  { area: 'tall', days: 1825, img: '/media/home/stock-1825.webp' },
+  { area: 'b4', days: 730, img: '/media/home/stock-730.webp' },
+]
 
 function OvercomersWall() {
   const { ref, inView } = useInView(0.05)
-  const [hovId, setHovId] = useState<number | null>(null)
+  const [hovArea, setHovArea] = useState<string | null>(null)
 
   return (
     <div id="home-stories" ref={ref} className="hm-wall home-stories-section">
@@ -1487,34 +1511,37 @@ function OvercomersWall() {
             <span className="hm-eyebrow">The Overcomers</span>
             <div className="hm-title">40 lives.<br />40 stories.</div>
           </div>
-          <p className="hm-lead">Each number represents the number of days a resident successfully lives drug free.</p>
+          <p className="hm-lead">Each number is a former resident of The Helping Hand — and the days they have walked free.</p>
         </div>
 
         <div className="hm-wall__grid">
           {WALL_TILES.map((tile, i) => {
-            const person = OVERCOMERS[tile.idx]
-            const isHov = hovId === person.id
+            const person = tile.person ? HOME_PEOPLE[tile.person] : null
+            const days = person ? person.days : tile.days ?? 0
+            // hover (photo + name) only on the cards that have a real person behind them
+            const isHov = person !== null && hovArea === tile.area
             return (
               <div
-                key={person.id}
-                className={`story-card${isHov ? ' is-hovered' : ''}${tile.size === 'l' ? ' story-card--large' : ''}`}
+                key={tile.area}
+                className={`story-card${isHov ? ' is-hovered' : ''}${tile.large ? ' story-card--large' : ''}`}
                 style={{ gridArea: tile.area, opacity: inView ? 1 : 0, transition: `opacity 0.7s ${i * 0.05}s` }}
-                data-cursor="true"
-                onMouseEnter={() => setHovId(person.id)}
-                onMouseLeave={() => setHovId(null)}
+                data-cursor={person ? 'true' : undefined}
+                onMouseEnter={() => setHovArea(tile.area)}
+                onMouseLeave={() => setHovArea(null)}
               >
-                {/* Figma "story card": photo at 20% on light blue by default, full photo + white fade on hover */}
-                <img src={person.img} alt={person.name} className="story-card__image" />
+                {/* Figma "story card": photo at 20% on light blue by default, full photo + white fade + name on hover */}
+                <img src={person ? person.img : tile.img} alt={person ? person.name : ''} className="story-card__image" style={tile.imgPosition ? { objectPosition: tile.imgPosition } : undefined} />
                 <div className="story-card__fade" aria-hidden="true" />
                 <div className="story-card__days">
                   <span>I AM</span>
-                  <strong>{person.days.toLocaleString()}</strong>
-                  <span>DAYS OF FREEDOM</span>
+                  <strong>{days.toLocaleString()}</strong>
+                  <span>DAYS DRUG-FREE</span>
                 </div>
-                <div className="story-card__person">
-                  <span>{person.name}</span>
-                  <p>{person.role}</p>
-                </div>
+                {person && (
+                  <div className="story-card__person">
+                    <span>{person.name}</span>
+                  </div>
+                )}
               </div>
             )
           })}
@@ -1542,20 +1569,27 @@ function ImpactStat({ label, value, suffix = '', prefix = '' }: { label: string;
   )
 }
 
+// The desktop and mobile Figma frames show different stats and a different closing line;
+// each breakpoint follows its own frame.
 function CollectiveImpact() {
   const { ref, inView } = useInView(0.1)
   return (
     <div ref={ref} className="hm-impact">
       <div className="hm-impact__row">
         <div className="hm-impact__image">
-          <img src={OVERCOMERS[0].img} alt="" style={{ opacity: inView ? 1 : 0, transition: 'opacity 1s' }} />
+          <img src="/media/home/collective-impact.webp" alt="A resident raising both hands in front of The Helping Hand" style={{ opacity: inView ? 1 : 0, transition: 'opacity 1s' }} />
         </div>
         <div className="hm-impact__copy">
           <div className="hm-heading">
             <span className="hm-eyebrow">Collective Impact</span>
             <div className="hm-title">One day.<br />One life.<br /><em>40 years of<br />second chances.</em></div>
           </div>
-          <div className="hm-impact__grid">
+          <div className="hm-impact__grid hm-desktop-only">
+            <ImpactStat label="Residents Served"      value={3100} suffix="+" />
+            <ImpactStat label="Hours of Work Therapy" value={95040} />
+            <ImpactStat label="Years of restoration"  value={40} />
+          </div>
+          <div className="hm-impact__grid hm-phone-only">
             <ImpactStat label="Residents Served"      value={3100} suffix="+" />
             <ImpactStat label="Hours of Work Therapy" value={95040} />
             <ImpactStat label="Counselling Sessions"  value={1301} />
@@ -1563,7 +1597,10 @@ function CollectiveImpact() {
           </div>
         </div>
       </div>
-      <p className="hm-impact__statement" style={{ opacity: inView ? 1 : 0, transition: 'opacity 1.2s 0.4s' }}>
+      <p className="hm-impact__statement hm-desktop-only" style={{ opacity: inView ? 1 : 0, transition: 'opacity 1.2s 0.4s' }}>
+        THH&apos;s story is not made of years. <em>It is made of people.</em>
+      </p>
+      <p className="hm-impact__statement hm-phone-only" style={{ opacity: inView ? 1 : 0, transition: 'opacity 1.2s 0.4s' }}>
         The Helping Hand&apos;s story is about <em>lives, powered by individuals&apos; faith, commitments to change, and community support.</em>
       </p>
     </div>
@@ -1597,17 +1634,28 @@ function NextDay() {
           </div>
           <strong className="hm-next__result" style={{ opacity: showResult ? 1 : 0, transform: showResult ? 'translateY(0)' : 'translateY(24px)' }}>14,601</strong>
           <div className="hm-next__copy">
-            <p>40 years is a long journey. We thank all our partners, donors and community for helping us restore and renew lives.</p>
-            <p>It is on the shoulders of all who came before us that we continue to stand tall as we strive towards a better tomorrow for all who came through our door! Join us today!</p>
+            <p>40 years is not the end of the story.</p>
+            <p>Tomorrow, we count another day.</p>
           </div>
         </div>
         <div className="hm-next__cta">
           <span>Be Part of the Next Chapter</span>
           <div>
-            {[{ label: 'Donate', primary: true }, { label: 'Volunteer With Us', primary: false }, { label: 'Partner With THH', primary: false }].map(({ label, primary }) => (
-              <button key={label} type="button" className={`thh-button ${primary ? 'thh-button--primary' : 'thh-button--secondary'}`} data-cursor="true">
-                {label} <i aria-hidden="true">↗</i>
-              </button>
+            {/* links from the Figma annotations */}
+            {[
+              { label: 'Donate', href: 'https://thehelpinghand.org.sg/donate/', primary: true, arrow: true },
+              { label: 'Volunteer with us', href: 'https://thehelpinghand.org.sg/get-involved/volunteer/', primary: false, arrow: true },
+              { label: 'Connect with us', href: 'mailto:partnerships@thehelpinghand.org.sg', primary: false, arrow: false },
+            ].map(({ label, href, primary, arrow }) => (
+              <a
+                key={label}
+                href={href}
+                className={`thh-button ${primary ? 'thh-button--primary' : 'thh-button--secondary'}`}
+                {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                data-cursor="true"
+              >
+                {label}{arrow && <> <i aria-hidden="true">↗</i></>}
+              </a>
             ))}
           </div>
         </div>
@@ -1623,19 +1671,16 @@ function DonorImpactTeaser({ onExplore }: { onExplore: () => void }) {
   return (
     <div ref={ref} className="hm-teaser">
       <div className="hm-teaser__image">
-        <img
-          src="https://images.unsplash.com/photo-1707286380312-ad352aa56cde?w=1200&h=1800&fit=crop&auto=format"
-          alt="A community walking forward together"
-        />
+        <img src="/media/home/donor-teaser.webp" alt="A resident tending plants in the garden" />
       </div>
       <div className="hm-teaser__copy" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)' }}>
         <div className="hm-heading">
           <span className="hm-eyebrow">Impact brings lasting change</span>
-          <div className="hm-title">See what<br />support<br /><em>makes<br />possible.</em></div>
+          <div className="hm-title">See what<br />support<br /><em>makes possible.</em></div>
         </div>
         <p className="hm-lead">Discover how donors and partners have supported THH’s work — and how funding is translated into programmes, outcomes and lasting impact.</p>
         <button type="button" className="thh-button thh-button--primary" onClick={onExplore} data-cursor="true">
-          Explore our impact <i aria-hidden="true">↗</i>
+          Explore our impact
         </button>
       </div>
     </div>
@@ -1677,7 +1722,7 @@ export default function App() {
           <PageProgressBar />
           <DrugFreeDatePicker />
           <AnniversarySequence />
-          <FeaturedStory />
+          {SHOW_FEATURED_STORY && <FeaturedStory />}
           <OvercomersWall />
           <CollectiveImpact />
           <DonorImpactTeaser onExplore={() => navigate('/impact')} />

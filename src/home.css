@@ -1135,3 +1135,399 @@ header.home-header {
     display: block;
   }
 }
+
+/* ======================================================================
+   Homepage, Dec 2026 Figma ("Desktop/homepage" 1639:6553 + mobile frame)
+   ====================================================================== */
+
+/* desktop / phone only content (the two Figma frames differ in a few places) */
+.hm-phone-only {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .home-page .hm-desktop-only {
+    display: none;
+  }
+
+  .home-page .hm-phone-only {
+    display: revert;
+  }
+
+  .home-page .hm-impact__grid.hm-phone-only {
+    display: grid;
+  }
+}
+
+/* ---------- numbers: two 424px rows (top / bottom of the 1080 frame), 5 statements each ---------- */
+.hm-numbers {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hm-numbers__row {
+  position: relative;
+  width: 100%;
+  height: 39.26%; /* 424 / 1080 */
+  will-change: transform;
+}
+
+.hm-num {
+  position: absolute;
+  left: var(--num-x);
+  top: var(--num-y);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: #eaf0f8; /* text/decorative */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.hm-num span {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.hm-num strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* l: 72/96, -4.8px */
+.hm-num--l strong {
+  font-size: 4.5rem;
+  line-height: 6rem;
+  letter-spacing: -0.0667em;
+}
+
+/* m: 56/72, -1.6px */
+.hm-num--m strong {
+  font-size: 3.5rem;
+  line-height: 4.5rem;
+  letter-spacing: -1.6px;
+}
+
+.hm-num.is-dark,
+.hm-num:focus-visible {
+  color: #282828;
+}
+
+.hm-numbers__title {
+  max-width: 37.75rem;
+}
+
+.hm-numbers__title p:first-child {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  color: #282828;
+}
+
+.hm-numbers__title p:last-child {
+  margin: 1.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 3rem;
+  letter-spacing: -0.8px;
+  color: #282828;
+}
+
+/* ---------- overcomer card (Figma hover state): 507 wide, 202px photo on the left ---------- */
+.hm-ocard {
+  position: absolute;
+  z-index: 40;
+  top: 50%;
+  right: 5rem;
+  display: grid;
+  width: min(31.6875rem, calc(100vw - 2rem));
+  grid-template-columns: 12.625rem 1fr;
+  border: 1px solid #d9dee6;
+  background: #ffffff;
+  box-shadow: 0 1.5rem 4rem rgba(40, 40, 40, 0.1);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hm-ocard--left {
+  right: auto;
+  left: 5rem;
+}
+
+.hm-ocard img {
+  width: 100%;
+  height: 100%;
+  min-height: 17.3rem;
+  object-fit: cover;
+}
+
+.hm-ocard__body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.hm-ocard__eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+  color: #31599e;
+}
+
+.hm-ocard__name {
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #d9dee6;
+  font-family: "Inter", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+  color: #282828;
+}
+
+.hm-ocard__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #d9dee6;
+}
+
+.hm-ocard__stat span {
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  white-space: nowrap;
+  color: #31599e;
+}
+
+/* Figma: 24px number between the two labels, all on one line */
+.hm-ocard__stat strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  white-space: nowrap;
+  color: #282828;
+}
+
+.hm-ocard p {
+  margin: 1rem 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #282828;
+}
+
+/* ---------- featured story (hidden for now): paragraphs and bullet list ---------- */
+.hm-story__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hm-story__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 0;
+  padding-left: 2.25rem;
+  list-style: disc;
+  font-family: "Inter", sans-serif;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: #282828;
+}
+
+/* ---------- collective impact: label wraps like Figma, 40px closing line on one row ---------- */
+.home-page .hm-impact__metric span {
+  max-width: 12.5rem;
+}
+
+.home-page .hm-impact__statement.hm-desktop-only {
+  font-size: 2.5rem;
+  line-height: 3.5rem;
+}
+
+/* ---------- donor teaser: crop on the gardener as in Figma ---------- */
+.home-page .hm-teaser__image img {
+  object-position: 80% center;
+}
+
+/* ---------- Beyond 40: closing lines + link buttons ---------- */
+.home-page .hm-next__copy {
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.home-page .hm-next__copy p:first-child {
+  color: #31599e;
+}
+
+.home-page .hm-next__copy p:last-child {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+
+.home-page .hm-next__cta a.thh-button {
+  text-decoration: none;
+}
+
+/* ---------- phone (mobile Figma frame, 375 wide) ---------- */
+@media (max-width: 767px) {
+  /* numbers: 2 statements per row (8,760 and 5,840) */
+  .hm-num:not(.hm-num--phone) {
+    display: none;
+  }
+
+  .hm-numbers__row .hm-num--phone:nth-child(1) {
+    left: 4.8%;
+    top: 20%;
+  }
+
+  .hm-numbers__row .hm-num--phone:nth-child(2) {
+    left: 48%;
+    top: 55%;
+  }
+
+  .hm-num span {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+
+  .hm-num--l strong {
+    font-size: 2.5rem;
+    line-height: 3rem;
+    letter-spacing: -1px;
+  }
+
+  .hm-num--m strong {
+    font-size: 1.875rem;
+    line-height: 2.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hm-numbers__title p:first-child {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .hm-numbers__title p:last-child {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.3px;
+  }
+
+  /* overcomer card: photo on top (mobile Figma), centred */
+  .hm-ocard,
+  .hm-ocard--left {
+    right: auto;
+    left: 50%;
+    width: min(17.5rem, calc(100vw - 2rem));
+    margin-left: calc(min(17.5rem, calc(100vw - 2rem)) / -2);
+    grid-template-columns: 1fr;
+  }
+
+  .hm-ocard img {
+    height: 15rem;
+    min-height: 0;
+  }
+
+  .hm-ocard__body {
+    padding: 1.25rem;
+  }
+
+  .hm-ocard p {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+
+  /* collective impact: copy, centred stats, then the photo, then the closing line */
+  .home-page .hm-impact__row {
+    flex-direction: column;
+  }
+
+  .home-page .hm-impact__image {
+    order: 2;
+    flex: none;
+    width: calc(100% + 2 * var(--phone-gutter));
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 calc(var(--phone-gutter) * -1);
+  }
+
+  .home-page .hm-impact__grid.hm-phone-only {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .home-page .hm-impact__grid.hm-phone-only .hm-impact__metric {
+    align-items: center;
+    padding: 1.5rem 0;
+    border-top: 0;
+    text-align: center;
+  }
+
+  .home-page .hm-impact__metric span {
+    max-width: none;
+  }
+
+  /* overcomers wall: one column (mobile Figma): square big + tall cards, 3:2 for the rest, 32px gaps */
+  .home-page .hm-wall__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-template-areas: "big" "r1" "r2" "a3" "b3" "tall" "b4" "more";
+    gap: 2rem;
+  }
+
+  .home-page .hm-wall__grid > * {
+    aspect-ratio: 3 / 2;
+  }
+
+  .home-page .hm-wall__grid > .story-card--large,
+  .home-page .hm-wall__grid > [style*="grid-area: tall"] {
+    aspect-ratio: 1;
+  }
+
+  .home-page .hm-wall .story-card__days strong {
+    font-size: 2.25rem;
+    line-height: 3rem;
+  }
+
+  .home-page .hm-wall__more {
+    background: #ffffff;
+  }
+
+  /* donor teaser: full-width button */
+  .home-page .hm-teaser__copy .thh-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Beyond 40: full-width stacked buttons */
+  .home-page .hm-next__cta > div {
+    width: 100%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .home-page .hm-next__cta a.thh-button {
+    justify-content: center;
+    width: 100%;
+  }
+}
