@@ -1115,3 +1115,23 @@ header.home-header {
     white-space: nowrap;
   }
 }
+
+/* Phone header = logo + menu only (Figma mobile frames); "Back to THH website" lives in the menu */
+@media (max-width: 767px) {
+  header.home-header .home-header__external {
+    display: none;
+  }
+
+  header.home-header .home-header__menu-toggle {
+    margin-left: auto;
+  }
+
+  /* footer credits: one line each */
+  .site-footer__credits .site-footer__sep {
+    display: none;
+  }
+
+  .site-footer__credits p span {
+    display: block;
+  }
+}

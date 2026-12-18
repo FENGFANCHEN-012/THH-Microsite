@@ -8,7 +8,11 @@ export default function SiteFooter() {
       <img className="site-footer__logo" src={logoIam40} alt="I AM 40, The Helping Hand" />
       <div className="site-footer__credits">
         <strong>A Better.sg Project</strong>
-        <p>Volunteer designers: Amber &amp; Noah · Volunteer developer: Billy</p>
+        <p>
+          <span>Volunteer designers: Amber &amp; Noah</span>
+          <span className="site-footer__sep" aria-hidden="true"> · </span>
+          <span>Volunteer developer: Billy</span>
+        </p>
       </div>
     </footer>
   )

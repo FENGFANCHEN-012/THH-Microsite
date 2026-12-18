@@ -593,3 +593,328 @@
     height: 6rem;
   }
 }
+
+/* ======================================================================
+   Phone timeline (PhoneHistory, <= 767px) — Figma "Frame 148", 375 wide.
+   A plain vertical page: 20px gutters, 3:2 photos, chapters ~90px top / 80px bottom padding.
+   Fonts stay Georgia (titles, years) + Inter (body) per the project design system.
+   ====================================================================== */
+.tlm {
+  --tlm-gutter: 1.25rem;
+  --tlm-blue: #31599e;
+  --tlm-ink: #282828;
+  --tlm-light: #eaf0f8;
+  --tlm-nav-top: 4.0625rem; /* flush under the 65px fixed site header */
+  color: var(--tlm-ink);
+  background: #fff;
+}
+
+.tlm-blue {
+  color: var(--tlm-blue);
+}
+
+/* hero: kicker, huge stacked title, copy — white, left-aligned, no motion */
+.tlm-hero {
+  padding: calc(var(--tlm-nav-top) + 1.25rem) var(--tlm-gutter) 5.5rem;
+}
+
+.tlm-kicker {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+  color: var(--tlm-blue);
+}
+
+.tlm-hero__title {
+  display: flex;
+  flex-direction: column;
+  margin: 3.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  /* biggest size where "JOURNEY." still fits in 335px */
+  font-size: min(14.4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.tlm-hero__copy {
+  margin: 6.5rem 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* opening note: light blue, 48px title, bordered aside */
+.tlm-note {
+  padding: 5.5rem var(--tlm-gutter) 5rem;
+  background: var(--tlm-light);
+}
+
+.tlm-note h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.tlm-note p {
+  margin: 5.5rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid #c9d3e3;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* year strip: "Our journey ... 1987", then a swipeable row of years; sticks under the header */
+.tlm-nav {
+  position: sticky;
+  z-index: 15;
+  top: var(--tlm-nav-top);
+  padding: 1.25rem var(--tlm-gutter) 0.75rem;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e3e8ef;
+}
+
+.tlm-nav__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: "Inter", sans-serif;
+}
+
+.tlm-nav__heading span {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.tlm-nav__heading strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.tlm-nav__years {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0.75rem calc(var(--tlm-gutter) * -1) 0;
+  padding: 0 var(--tlm-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tlm-nav__years::-webkit-scrollbar {
+  display: none;
+}
+
+.tlm-nav__years button {
+  flex: 0 0 auto;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--tlm-blue);
+  cursor: pointer;
+}
+
+.tlm-nav__years button.is-active {
+  font-weight: 700;
+  color: var(--tlm-ink);
+}
+
+.tlm-nav__years button.is-active::before {
+  content: "– ";
+  font-weight: 400;
+}
+
+/* chapters */
+.tlm-chapter {
+  position: relative;
+  overflow: hidden;
+  /* clicking a year lands the chapter just under the header + year strip */
+  scroll-margin-top: 6rem;
+  padding: 5.5rem var(--tlm-gutter) 5rem;
+  background: #fff;
+}
+
+.tlm-chapter--light {
+  background: var(--tlm-light);
+}
+
+.tlm-chapter__year {
+  position: relative;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -3px;
+  color: var(--tlm-light);
+}
+
+.tlm-chapter--light .tlm-chapter__year {
+  color: #fff;
+}
+
+.tlm-chapter__photo {
+  margin-top: 2.5rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.tlm-chapter__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tlm-chapter__copy {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.tlm-chapter__copy span {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--tlm-blue);
+}
+
+.tlm-chapter__copy h2 {
+  margin: 1.25rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -1px;
+  color: var(--tlm-ink);
+}
+
+.tlm-chapter__copy p {
+  margin: 2rem 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* 1997 / 2027: full-bleed photo, solid blue year on top, copy at the bottom over a light wash */
+.tlm-chapter--photo {
+  display: flex;
+  min-height: 52rem;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--tlm-light);
+}
+
+.tlm-chapter__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tlm-chapter--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(234, 240, 248, 0) 30%, rgba(234, 240, 248, 0.94) 66%);
+}
+
+.tlm-chapter--photo .tlm-chapter__year,
+.tlm-chapter--photo .tlm-chapter__copy {
+  z-index: 1;
+}
+
+.tlm-chapter--photo .tlm-chapter__year {
+  color: var(--tlm-blue);
+}
+
+/* finale: 1987 | 2027, then the I AM 40 statement and 14,600 days */
+.tlm-finale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7rem;
+  padding: 9rem var(--tlm-gutter) 8rem;
+  text-align: center;
+}
+
+.tlm-finale__years {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.25rem;
+}
+
+.tlm-finale__years strong,
+.tlm-finale__statement strong,
+.tlm-finale__result strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.tlm-finale__years i {
+  width: 1px;
+  height: 12.5rem;
+  background: #d9dee6;
+}
+
+.tlm-finale__statement,
+.tlm-finale__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Inter", sans-serif;
+}
+
+.tlm-finale__statement span,
+.tlm-finale__result span,
+.tlm-finale__result em {
+  font-size: 0.875rem;
+  font-style: normal;
+  line-height: 1.25rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tlm-blue);
+}
+
+.tlm-finale__statement strong {
+  font-size: 3.5rem;
+}
+
+.tlm-finale__result p {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* gentle entrance: each block rises 24px and fades in once */
+.tlm-reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tlm-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

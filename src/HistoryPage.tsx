@@ -307,6 +307,171 @@ function HistoryFinale() {
   )
 }
 
+// ---------- Phone layout (Figma "Frame 148", 375 wide, Dec 2026) ----------
+// The phone design is a plain vertical page, not the desktop's pinned one-year-per-screen scene:
+// hero, opening note, a sticky year strip, then every year stacked (big faded year, 3:2 photo,
+// eyebrow, title, copy). 1997 and 2027 are full-bleed photo panels. Finale is 1987 | 2027.
+const PHONE_QUERY = "(max-width: 767px)"
+
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches)
+  useEffect(() => {
+    const query = window.matchMedia(PHONE_QUERY)
+    const onChange = () => setIsPhone(query.matches)
+    query.addEventListener("change", onChange)
+    return () => query.removeEventListener("change", onChange)
+  }, [])
+  return isPhone
+}
+
+// Mobile Figma backgrounds (differ from desktop: 2006 is light blue here)
+const PHONE_TONE: Record<string, "white" | "light" | "photo"> = {
+  "1987": "white",
+  "1988": "light",
+  "1990": "white",
+  "1995": "light",
+  "1997": "photo",
+  "2006": "light",
+  "2010": "white",
+  "2015": "light",
+  "2024": "white",
+  "2025": "light",
+  "2027": "photo",
+}
+
+function PhoneHistory() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const yearsRef = useRef<HTMLDivElement>(null)
+  const pageRef = useRef<HTMLDivElement>(null)
+
+  // Active year = the chapter crossing the middle of the screen; also fade each block in once
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page) return
+    const chapters = Array.from(page.querySelectorAll<HTMLElement>(".tlm-chapter"))
+    const active = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveIndex(chapters.indexOf(entry.target as HTMLElement))
+        })
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    )
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add("is-in")
+          reveal.unobserve(entry.target)
+        })
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    )
+    chapters.forEach((chapter) => active.observe(chapter))
+    page.querySelectorAll(".tlm-reveal").forEach((element) => reveal.observe(element))
+    return () => {
+      active.disconnect()
+      reveal.disconnect()
+    }
+  }, [])
+
+  // Keep the active chip in view inside the swipeable strip
+  useEffect(() => {
+    const strip = yearsRef.current
+    const chip = strip?.querySelectorAll<HTMLButtonElement>("button")[activeIndex]
+    if (!strip || !chip) return
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    strip.scrollTo({ left: chip.offsetLeft - 16, behavior: reducedMotion ? "auto" : "smooth" })
+  }, [activeIndex])
+
+  const goToYear = (year: string) => {
+    document.getElementById(`journey-m-${year}`)?.scrollIntoView({ block: "start" })
+  }
+
+  return (
+    <div className="tlm" ref={pageRef}>
+      <section className="tlm-hero">
+        <div className="tlm-kicker">From 1987 to today</div>
+        <h1 className="tlm-hero__title">
+          <span>40 YEARS.</span>
+          <span className="tlm-blue">ONE JOURNEY.</span>
+        </h1>
+        <p className="tlm-hero__copy">
+          Not simply a sequence of dates, but years of people, change, growth, challenges and lives transformed.
+        </p>
+      </section>
+
+      <section className="tlm-note">
+        <h2 className="tlm-reveal">Forty years cannot be held in a straight line.</h2>
+        <p className="tlm-reveal">So we remember them as moments — some loud, some quiet, all carried forward.</p>
+      </section>
+
+      <nav className="tlm-nav" aria-label="Journey timeline">
+        <div className="tlm-nav__heading">
+          <span>Our journey</span>
+          <strong>{YEARS[activeIndex]}</strong>
+        </div>
+        <div className="tlm-nav__years" ref={yearsRef}>
+          {YEARS.map((year, index) => (
+            <button
+              type="button"
+              key={year}
+              className={index === activeIndex ? "is-active" : ""}
+              aria-current={index === activeIndex ? "step" : undefined}
+              onClick={() => goToYear(year)}
+            >
+              {year}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {MILESTONES.map((milestone) => {
+        const tone = PHONE_TONE[milestone.year] ?? "white"
+        return (
+          <section
+            className={`tlm-chapter tlm-chapter--${tone}`}
+            id={`journey-m-${milestone.year}`}
+            aria-labelledby={`journey-m-${milestone.year}-title`}
+            key={milestone.year}
+          >
+            {tone === "photo" && <img className="tlm-chapter__bg" src={milestone.image} alt={milestone.alt} />}
+            <div className="tlm-chapter__year tlm-reveal" aria-hidden="true">{milestone.year}</div>
+            {tone !== "photo" && (
+              <div className="tlm-chapter__photo tlm-reveal">
+                <img src={milestone.image} alt={milestone.alt} loading="lazy" />
+              </div>
+            )}
+            <div className="tlm-chapter__copy tlm-reveal">
+              <span>{milestone.eyebrow}</span>
+              <h2 id={`journey-m-${milestone.year}-title`}>{milestone.title}</h2>
+              <p>{milestone.copy}</p>
+            </div>
+          </section>
+        )
+      })}
+
+      <section className="tlm-finale">
+        <div className="tlm-finale__years tlm-reveal">
+          <strong>1987</strong>
+          <i aria-hidden="true" />
+          <strong>2027</strong>
+        </div>
+        <div className="tlm-finale__statement tlm-reveal">
+          <span>All these years became</span>
+          <strong>I AM 40</strong>
+        </div>
+        <div className="tlm-finale__result tlm-reveal">
+          <span>I AM</span>
+          <strong>14,600</strong>
+          <em>DAYS</em>
+          <p>Forty years are made of days.<br />Every day is made of people.</p>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 type ScrollDirection = "forward" | "backward"
 
 // Page scroll drives the timeline. The section gets SCROLL_PER_YEAR vh of scroll per year while its
@@ -317,6 +482,10 @@ const REVEAL_START = 0.1
 const REVEAL_END = 0.6
 
 export default function HistoryPage() {
+  return useIsPhone() ? <PhoneHistory /> : <DesktopHistory />
+}
+
+function DesktopHistory() {
   const [displayedIndex, setDisplayedIndex] = useState(0)
   const [displayedReveal, setDisplayedReveal] = useState(0)
   const [outgoing, setOutgoing] = useState<{ index: number; reveal: number; key: number } | null>(null)
