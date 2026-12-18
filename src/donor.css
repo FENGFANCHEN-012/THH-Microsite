@@ -206,6 +206,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top; /* Figma frame is 1118 tall, the hero shows its top 1020 */
 }
 
 /* ---------- 01 funds allocated ---------- */
@@ -816,6 +817,11 @@
     order: -1;
     height: 15rem;
     margin-top: 4.5rem;
+  }
+
+  /* landscape slot on phones: show the gardener, not the top of the portrait crop */
+  .dn-hero__image img {
+    object-position: center 58%;
   }
 
   .dn-hero__copy {

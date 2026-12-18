@@ -1,18 +1,11 @@
-import logo40 from "./assets/logo-40.svg"
+import logoIam40 from "./assets/logo-iam40.png"
 
-// Shared footer for every page (Figma "footer" component): wordmark, I AM 40 lockup, credits.
+// Shared footer for every page (Figma "footer" component): logo, 1px rule, credits.
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__brand">
-        <strong>The Helping <em>Hand</em></strong>
-        <div className="site-footer__mark" aria-label="I am 40 years">
-          <small>I AM</small>
-          <img src={logo40} alt="40" />
-          <small>YEARS</small>
-        </div>
-        <p>40 Years. 14,600 Days. Countless Stories.</p>
-      </div>
+      {/* Figma "logo" (size l): 160 x 70 image, 16/8 padding */}
+      <img className="site-footer__logo" src={logoIam40} alt="I AM 40, The Helping Hand" />
       <div className="site-footer__credits">
         <strong>A Better.sg Project</strong>
         <p>Volunteer designers: Amber &amp; Noah · Volunteer developer: Billy</p>

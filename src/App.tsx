@@ -6,7 +6,7 @@ import DonorImpactPage from "./DonorImpactPage"
 const StoriesPages = lazy(() => import("./stories/StoriesPages"))
 import './home.css'
 import thhBuilding from "./assets/thh-building.png"
-import logo40 from "./assets/logo-40.svg"
+import logoIam40 from "./assets/logo-iam40.png"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // THH EDITORIAL PALETTE
@@ -312,15 +312,8 @@ function HomeHeader({
     <header className="home-header">
       <div className="home-header__inner">
         <button type="button" className="home-header__brand" onClick={goHome} data-cursor="true" aria-label="THH 40th anniversary home">
-          <span className="home-header__anniversary" aria-hidden="true">
-            <small>I AM</small>
-            <img src={logo40} alt="" />
-            <em>Years</em>
-          </span>
-          <span className="home-header__identity">
-            <strong>The Helping <em>Hand</em></strong>
-            <small>40 Years. 14,600 Days. Countless Stories.</small>
-          </span>
+          {/* Figma "logo" (size s): 104 x 45 image in a 56px box */}
+          <img className="home-header__logo" src={logoIam40} alt="I AM 40, The Helping Hand" />
         </button>
 
         <nav className="home-header__nav" aria-label="Main navigation">

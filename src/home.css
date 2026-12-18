@@ -101,6 +101,56 @@
   box-shadow: inset 0 -2px #31599e;
 }
 
+/* ---------- Dec 2026 Figma read of "Nav bar" (1639:6554) and "footer" ----------
+   The bar is 80% white with no blur, so the page shows through it; the photo at the
+   top of each page runs underneath. Logo = one image (I AM 40 / The Helping Hand). */
+/* header.home-header: index.css loads after this file, so plain .home-header rules here lose */
+header.home-header {
+  color: #31599e;
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid #d9dee6;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* logo size s: 104 x 45 inside a 56px box with 4px padding */
+.home-header__logo {
+  display: block;
+  width: 6.5rem;
+  height: auto;
+  margin: 0.3438rem 0.25rem;
+}
+
+/* tabs (502) and button sit together on the right in an 823px group */
+@media (min-width: 1101px) {
+  .home-header__nav {
+    margin-left: auto;
+  }
+
+  .home-header .home-header__external {
+    margin-left: 3.9rem;
+  }
+}
+
+/* "Back to THH website": secondary button, 16/11 padding, 2px border, Inter 18/26, 20px arrow, square corners */
+.home-header .home-header__external {
+  min-height: 0;
+  gap: 0.5rem;
+  padding: 0.6875rem 1rem;
+  border-radius: 0;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+/* footer logo size l: 160 x 70 with 16/8 padding */
+.site-footer__logo {
+  display: block;
+  width: 12rem;
+  height: auto;
+  padding: 0.5rem 1rem;
+}
+
 /* ---------- number-wall profile card (Figma "profile card": 577 x 408, photo 272) ---------- */
 .numbers-profile-card {
   width: min(36.07rem, calc(100vw - 2rem));
