@@ -522,3 +522,62 @@
 .tl-panel--dark .tl-panel__year {
   color: #31599e;
 }
+
+/* ---------- Dec 2026 mobile Figma (Frame 148, 375 wide) ----------
+   Each year: big faded year number, then a 3:2 photo, then eyebrow / title / copy.
+   1997 / 2027: photo at full strength with a light wash behind the copy.
+   Finale: 1987 above 2027 with a vertical rule. */
+@media (max-width: 767px) {
+  /* below the sticky year strip (ends ~10.4rem) */
+  .tl-panel__year {
+    top: 11rem;
+    font-size: 4.5rem;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .tl-panel__content,
+  .tl-panel--reverse .tl-panel__content {
+    top: 16rem;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 1.25rem;
+  }
+
+  .tl-panel__image {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .tl-panel__image::after {
+    display: none;
+  }
+
+  /* no photo column: copy sits at the bottom, over the wash */
+  .tl-panel--dark .tl-panel__content {
+    justify-content: flex-start;
+  }
+
+  /* photo starts under the year strip so the strip stays readable */
+  .tl-panel__bg {
+    top: 10.4rem;
+    height: calc(100% - 10.4rem);
+    opacity: 1;
+  }
+
+  .tl-panel--dark .tl-panel__stage {
+    background: linear-gradient(to bottom, rgba(234, 240, 248, 0) 45%, rgba(234, 240, 248, 0.9) 72%);
+  }
+
+  .history-page .history-finale__years {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .history-page .history-finale__years i {
+    width: 1px;
+    height: 6rem;
+  }
+}
