@@ -503,3 +503,22 @@
 .tl-panel--light .tl-panel__image::after {
   background: linear-gradient(to bottom, rgba(234, 240, 248, 0) 55%, rgba(234, 240, 248, 0.88) 100%);
 }
+
+/* 1997 / 2027: full-bleed photo panels. Figma: light-blue panel, photo layer at 25% opacity,
+   year number in solid brand blue. */
+.tl-panel--dark {
+  background: #eaf0f8;
+}
+
+.tl-panel__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+}
+
+.tl-panel--dark .tl-panel__year {
+  color: #31599e;
+}

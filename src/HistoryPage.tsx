@@ -5,7 +5,7 @@ const YEARS = ["1987", "1988", "1990", "1995", "1997", "2006", "2010", "2015", "
 
 // Copy and photos from the Figma Timeline frame (959:16358, Dec 2026 version).
 // Photos in /media/timeline are 1x crops of the Figma export; swap in 2x originals when THH supplies them.
-// 1997 and 2027 are full-bleed photo panels in Figma: their photos are still to come (image: "").
+// 1997 and 2027 are full-bleed photo panels (original photos from Figma, shown at 25% opacity).
 const MILESTONES = [
   {
     year: "1987",
@@ -44,8 +44,8 @@ const MILESTONES = [
     eyebrow: "Ten years",
     title: "A decade carried by many hands.",
     copy: "Through the years, The Helping Hand continues to refine and enhance its four-fold Therapy model - Spiritual, Social, Physical and Work.",
-    image: "",
-    alt: "",
+    image: "/media/timeline/1997.webp",
+    alt: "Residents playing football at night",
   },
   {
     year: "2006",
@@ -92,8 +92,8 @@ const MILESTONES = [
     eyebrow: "The journey continues",
     title: "The next chapter takes shape.",
     copy: "Together, let's continue to journey with and support one another to restore and transform lives!",
-    image: "",
-    alt: "",
+    image: "/media/timeline/2027.webp",
+    alt: "Cyclists at the start of the Ride to Restore",
   },
 ]
 
@@ -205,7 +205,7 @@ function HistoryIntro() {
 }
 
 // Figma "timeline" year panels (1440 x 1080): white / light-blue alternate, photo on the right
-// except 2006 and 2024 (photo left); 1997 and 2027 are grey checker panels without a photo.
+// except 2006 and 2024 (photo left); 1997 and 2027 ("dark") are full-bleed photo panels.
 const PANEL_STYLE: Record<string, { tone: "white" | "light" | "dark"; reverse?: boolean }> = {
   "1987": { tone: "white" },
   "1988": { tone: "light" },
@@ -240,6 +240,9 @@ function MilestoneScene({
       data-year={milestone.year}
       aria-labelledby={`journey-${milestone.year}-title`}
     >
+      {style.tone === "dark" && milestone.image && (
+        <img className="tl-panel__bg" src={milestone.image} alt={milestone.alt} />
+      )}
       <div className="tl-panel__stage">
         <div className="tl-panel__year" aria-hidden="true">{milestone.year}</div>
         <div className="tl-panel__content">
