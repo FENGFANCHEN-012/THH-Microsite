@@ -88,6 +88,10 @@ const PARTNERS = [
   { name: "Yong En Care Centre", role: "Community Engagement Partner" },
 ]
 
+// The partner quote block is kept in the code but hidden for now (THH request, 2026-12-18).
+// Set to true to show it again.
+const SHOW_PARTNER_QUOTE = false
+
 const PARTNER_QUOTES = [
   {
     quote: "Art & Grow Collective SG is grateful for the privilege of journeying alongside The Helping Hand's residents — witnessing those who once received a helping hand now extending their own, bringing colour, hope and renewed purpose into the lives of others.",
@@ -350,6 +354,7 @@ function Partners() {
           ))}
         </div>
       </div>
+      {SHOW_PARTNER_QUOTE && (
       <div className="dn-inner">
         <figure className="dn-quote">
           <span className="dn-quote__label">Partner quote</span>
@@ -382,6 +387,7 @@ function Partners() {
           </div>
         </figure>
       </div>
+      )}
     </section>
   )
 }
