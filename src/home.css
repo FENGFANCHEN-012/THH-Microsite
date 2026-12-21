@@ -291,7 +291,8 @@ header.home-header {
   gap: 1.5rem;
 }
 
-.hm-story__figure span {
+.hm-story__figure span,
+.hm-story__label {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
@@ -769,8 +770,26 @@ header.home-header {
     grid-template-rows: 1fr 16rem;
   }
 
-  .hm-story__panel--reverse .hm-story__photo {
-    order: 2;
+  /* Dec 21 mobile frame: the "Present" step puts its 250px photo on top */
+  .hm-story__panel--reverse {
+    grid-template-rows: 16rem 1fr;
+  }
+
+  .hm-story__panel--reverse .hm-story__text {
+    justify-content: flex-start;
+    padding-top: 1.25rem;
+  }
+
+  /* 256px-high photo strip: keep Moses' face in it, as the mobile frame does */
+  .hm-story__photo img {
+    object-position: center 10%;
+  }
+
+  /* mobile frame: story copy is 18/24 */
+  .hm-story__text p,
+  .hm-story__text .hm-story__list { /* doubled class: the base list rule sits later in this file */
+    font-size: 1.125rem;
+    line-height: 1.5rem;
   }
 
   .hm-story__text {
@@ -1361,7 +1380,9 @@ header.home-header {
   line-height: 3.5rem;
 }
 
-/* ---------- donor teaser: crop on the gardener as in Figma ---------- */
+/* ---------- donor teaser: crop on the gardener as in Figma ----------
+   desktop loads donor-teaser-desktop.webp (already cropped to the Dec 21 frame);
+   this position only matters for the wide original phones get */
 .home-page .hm-teaser__image img {
   object-position: 80% center;
 }

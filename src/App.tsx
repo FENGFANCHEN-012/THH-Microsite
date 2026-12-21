@@ -1406,10 +1406,16 @@ function OrganisationSection() {
 
 // ── Section 12: The Next Day ──────────────────────────────────────────────
 
-// Designer note: "THH would like this section to be developed but kept hidden for now.
-// Use the sample image for now." Set to true to show it.
-const SHOW_FEATURED_STORY = false
+// Designer note: "THH would like this section to be developed but kept hidden for now."
+// Visitors never see it; add ?featured=1 to the homepage URL to preview it for review.
+const SHOW_FEATURED_STORY =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('featured') === '1'
+// Dec 21 Figma: steps 1 and 2 have Moses' real photos; step 4 is still a placeholder in the
+// design, so it keeps the sample. Photos are 1x crops of the Figma export (garden one stops
+// above the date picker baked into the export) — swap for 2x originals when Amber sends them.
 const FEATURED_SAMPLE_IMAGE = '/media/home/featured-sample.webp'
+const MOSES_GARDEN_IMAGE    = '/media/home/moses-garden.webp'
+const MOSES_OFFICE_IMAGE    = '/media/home/moses-office.webp'
 
 function FeaturedStory() {
   const ref  = useRef<HTMLDivElement>(null)
@@ -1427,7 +1433,7 @@ function FeaturedStory() {
       <span>{unit}</span>
     </div>
   )
-  const Photo = () => <div className="hm-story__photo"><img src={FEATURED_SAMPLE_IMAGE} alt="" /></div>
+  const Photo = ({ src, alt = '' }: { src: string; alt?: string }) => <div className="hm-story__photo"><img src={src} alt={alt} /></div>
 
   return (
     <div ref={ref} style={{ height: '520vh' }}>
@@ -1438,17 +1444,19 @@ function FeaturedStory() {
             <Figure label="Featured story" value="9,420" unit="Days drug-free" />
             <p>Moses story begins with a number. But the number is not the beginning.</p>
           </div>
-          <Photo />
+          <Photo src={MOSES_GARDEN_IMAGE} alt="Moses Arulandu in the garden" />
         </div>
 
         <div className="hm-story__panel hm-story__panel--blue" style={{ opacity: pOp(1) }}>
           <div className="hm-story__text">
+            {/* only the mobile frame labels this step */}
+            <span className="hm-story__label hm-phone-only">Past</span>
             <div className="hm-story__paragraphs">
               <p>Moses was fifteen when he began taking cannabis. Heroin followed. By his mid-twenties, both he and his twin brother were struggling with drug addiction.</p>
               <p>Treatment did not end his addiction. When he returned to drugs, his mother gave him a choice: return to rehabilitation or seek help at a halfway house. He chose the halfway house and stayed for two years.</p>
             </div>
           </div>
-          <Photo />
+          <Photo src={MOSES_OFFICE_IMAGE} alt="Moses Arulandu at his desk" />
         </div>
 
         <div className="hm-story__panel hm-story__panel--quote" style={{ opacity: pOp(2) }}>
@@ -1464,7 +1472,7 @@ function FeaturedStory() {
         </div>
 
         <div className="hm-story__panel hm-story__panel--reverse hm-story__panel--blue" style={{ opacity: pOp(3) }}>
-          <Photo />
+          <Photo src={FEATURED_SAMPLE_IMAGE} />
           <div className="hm-story__text">
             <Figure label="Present" value="9,420" unit="Days drug-free" />
             <ul className="hm-story__list">
@@ -1680,7 +1688,11 @@ function DonorImpactTeaser({ onExplore }: { onExplore: () => void }) {
   return (
     <div ref={ref} className="hm-teaser">
       <div className="hm-teaser__image">
-        <img src="/media/home/donor-teaser.webp" alt="A resident tending plants in the garden" />
+        {/* Dec 21 Figma zooms in on the gardener (desktop only); phones keep the wide original */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/media/home/donor-teaser.webp" />
+          <img src="/media/home/donor-teaser-desktop.webp" alt="A resident tending plants in the garden" />
+        </picture>
       </div>
       <div className="hm-teaser__copy" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)' }}>
         <div className="hm-heading">
