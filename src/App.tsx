@@ -1411,11 +1411,12 @@ function OrganisationSection() {
 const SHOW_FEATURED_STORY =
   typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('featured') === '1'
 // Dec 21 Figma: steps 1 and 2 have Moses' real photos; step 4 is still a placeholder in the
-// design, so it keeps the sample. Photos are 1x crops of the Figma export (garden one stops
-// above the date picker baked into the export) — swap for 2x originals when Amber sends them.
-const FEATURED_SAMPLE_IMAGE = '/media/home/featured-sample.webp'
-const MOSES_GARDEN_IMAGE    = '/media/home/moses-garden.webp'
-const MOSES_OFFICE_IMAGE    = '/media/home/moses-office.webp'
+// design, so it keeps the sample. Photos are cut from the originals to the Figma crops;
+// phones get the whole office shot, which is what the mobile frame shows.
+const FEATURED_SAMPLE_IMAGE   = '/media/home/featured-sample.webp'
+const MOSES_GARDEN_IMAGE      = '/media/home/moses-garden.webp'
+const MOSES_OFFICE_IMAGE      = '/media/home/moses-office.webp'
+const MOSES_OFFICE_WIDE_IMAGE = '/media/home/moses-office-wide.webp'
 
 function FeaturedStory() {
   const ref  = useRef<HTMLDivElement>(null)
@@ -1433,7 +1434,14 @@ function FeaturedStory() {
       <span>{unit}</span>
     </div>
   )
-  const Photo = ({ src, alt = '' }: { src: string; alt?: string }) => <div className="hm-story__photo"><img src={src} alt={alt} /></div>
+  const Photo = ({ src, phoneSrc, alt = '' }: { src: string; phoneSrc?: string; alt?: string }) => (
+    <div className="hm-story__photo">
+      <picture>
+        {phoneSrc && <source media="(max-width: 767px)" srcSet={phoneSrc} />}
+        <img src={src} alt={alt} />
+      </picture>
+    </div>
+  )
 
   return (
     <div ref={ref} style={{ height: '520vh' }}>
@@ -1456,7 +1464,7 @@ function FeaturedStory() {
               <p>Treatment did not end his addiction. When he returned to drugs, his mother gave him a choice: return to rehabilitation or seek help at a halfway house. He chose the halfway house and stayed for two years.</p>
             </div>
           </div>
-          <Photo src={MOSES_OFFICE_IMAGE} alt="Moses Arulandu at his desk" />
+          <Photo src={MOSES_OFFICE_IMAGE} phoneSrc={MOSES_OFFICE_WIDE_IMAGE} alt="Moses Arulandu at his desk" />
         </div>
 
         <div className="hm-story__panel hm-story__panel--quote" style={{ opacity: pOp(2) }}>
