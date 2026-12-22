@@ -6,8 +6,10 @@ import path from 'node:path'
 // Plain Vite config (the Figma Make version depends on Figma-only plugins
 // and a .figma/make/site.json file that is not part of the export).
 export default defineConfig({
-  // Relative base so the built site works from any folder (e.g. GitHub Pages).
-  base: './',
+  // Absolute base: with './', opening or refreshing /stories/jason-gwee looked for the scripts in
+  // /stories/assets/ and showed a blank page. The site must sit at the root of its domain
+  // (its /media/... image paths already need that).
+  base: '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

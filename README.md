@@ -3,7 +3,9 @@
 Microsite for The Helping Hand (THH) 40th anniversary, exported from the Figma Make
 file "Anniversary Microsite Homepage".
 
-Pages: Home (`/`), History (`/journey`) and Donor Impact (`/impact`). Routing uses the URL path, so a static host needs to serve `index.html` for unknown paths (SPA fallback).
+Pages: Home (`/`), History (`/journey`), Donor Impact (`/impact`), 40 stories (`/stories`) and one page per story (`/stories/<name>`).
+
+Hosting: serve the site from the root of a domain, and return `index.html` for unknown paths (SPA fallback), otherwise refreshing or sharing an inner page fails. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) already set this up; other hosts need the same rule.
 
 ## Run locally
 
