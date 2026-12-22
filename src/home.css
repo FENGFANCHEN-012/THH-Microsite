@@ -1562,3 +1562,16 @@ header.home-header {
 body[data-hero-dark] .drug-free-picker {
   background-color: rgba(255, 255, 255, 0.9);
 }
+
+/* Phones: the picker would cover Moses' face and the story copy, so it steps aside while the
+   featured story is on screen. Only the closed pill — an open editor is never yanked away. */
+@media (max-width: 767px) {
+  .drug-free-picker {
+    transition: background-color 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+  }
+
+  body[data-story-on-screen] .drug-free-picker[data-view="summary"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

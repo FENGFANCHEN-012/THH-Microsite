@@ -1422,6 +1422,21 @@ function FeaturedStory() {
   const ref  = useRef<HTMLDivElement>(null)
   const prog = useScrollProgress(ref)
 
+  // On phones the floating date picker sits right where the photos are (over Moses' face),
+  // so flag the body while any part of the story is on screen; home.css fades the picker out.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      document.body.toggleAttribute('data-story-on-screen', entry.isIntersecting)
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      document.body.removeAttribute('data-story-on-screen')
+    }
+  }, [])
+
   const phase  = prog < 0.18 ? 0 : prog < 0.36 ? 1 : prog < 0.54 ? 2 : prog < 0.74 ? 3 : 4
   const phaseP = phase === 0 ? prog / 0.18 : phase === 1 ? (prog - 0.18) / 0.18 : phase === 2 ? (prog - 0.36) / 0.18 : phase === 3 ? (prog - 0.54) / 0.2 : (prog - 0.74) / 0.26
   const pOp    = (ph: number) => phase === ph ? 1 : phase === ph + 1 ? Math.max(0, 1 - phaseP * 3) : 0
