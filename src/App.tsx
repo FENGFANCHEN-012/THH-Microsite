@@ -1745,10 +1745,13 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
+  // nextPath may carry a #fragment (e.g. /stories#story-listing): the page is chosen by the
+  // pathname only; the stories listing scrolls to the fragment itself once it has rendered.
   const navigate = (nextPath: string) => {
-    if (window.location.pathname !== nextPath) {
+    const pathname = nextPath.split('#')[0] || '/'
+    if (window.location.pathname + window.location.hash !== nextPath) {
       window.history.pushState({}, '', nextPath)
-      setPath(nextPath)
+      setPath(pathname)
     }
     window.scrollTo(0, 0)
   }

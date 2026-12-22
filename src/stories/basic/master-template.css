@@ -1,0 +1,38 @@
+/* Master Template page only (Dec 2026 Make: basic/master-template-hero.css + master-template-content.css). */
+.anniversary-basic-v2 .ab2-article .master-template-hero .lee-hero-image{object-position:50% 28%;filter:grayscale(1)}
+@media(max-width:600px){
+ .anniversary-basic-v2 .ab2-article .master-template-hero .lee-hero-image{object-position:52% 50%}
+}
+@media(min-width:1024px){
+ .anniversary-basic-v2 .ab2-article .master-template-hero .lee-hero-image{object-position:50% 20%}
+}
+
+/* Master Template editorial geometry only. MAIN38 mobile and shared renderers stay intact. */
+@media(min-width:601px){
+ .master-template-content #v2-main .ab2-article .ab2-story-content>.ab2-run:not(.ab2-reflective-run){width:min(800px,calc(100% - 2 * var(--page-gutter)));max-width:800px;margin-inline:auto}
+ .master-template-content #v2-main .ab2-story-content>.ab2-reflective-run{width:100%;max-width:none;margin-inline:0}
+ .master-template-content #v2-main .ab2-story-content>.ab2-reflective-run>.v2-block{width:100%;max-width:800px;margin-inline:auto}
+ .master-template-content #v2-main .ab2-story-content>.ab2-reflective-run blockquote{width:100%;max-width:800px}
+ .master-template-content #v2-main .ab2-story-content .v2-photo{width:100%;max-width:none;padding-top:12px}
+ .master-template-content #v2-main .ab2-article .ab2-story-content .v2-photo>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+ .master-template-content #v2-main .ab2-story-content .v2-photo>figcaption{margin-top:12px}
+ .master-template-content #v2-main .ab2-story-content :is(.v2-photo>figcaption,.v2-gallery-description,.v2-video>figcaption){font:400 16px/24px var(--font-body);letter-spacing:0;color:#31599e;text-align:left}
+ /* Existing photo buttons keep their order and native lightbox handlers. */
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery]{width:100%;max-width:800px;padding:12px 0;container-type:inline-size;background:#fff;border-radius:0}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery] .v2-gallery-grid{display:flex;flex-wrap:wrap;gap:12px 10px;height:auto;aspect-ratio:auto;padding:10px;overflow:hidden}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery] .v2-gallery-grid>button{flex:0 0 calc((100% - 10px)/2);width:calc((100% - 10px)/2);height:26.25cqw;min-height:0;aspect-ratio:auto;grid-column:auto;grid-row:auto;padding:0;border-radius:0}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery]:is([data-photo-count="2"],[data-photo-count="3"]) .v2-gallery-grid>button{height:54cqw}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery]:is([data-photo-count="3"],[data-photo-count="5"]) .v2-gallery-grid>button{flex-basis:calc((100% - 20px)/3);width:calc((100% - 20px)/3)}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery][data-photo-count="5"] .v2-gallery-grid{row-gap:10px}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery][data-photo-count="5"] .v2-gallery-grid>button:nth-child(n+4){flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery][data-photo-count="5"] .v2-gallery-grid>button:nth-child(4){margin-right:2px}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery][data-photo-count="6"] .v2-gallery-grid{column-gap:12px}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery][data-photo-count="6"] .v2-gallery-grid>button{flex-basis:calc((100% - 24px)/3);width:calc((100% - 24px)/3)}
+ .master-template-content #v2-main .ab2-story-content .v2-gallery[data-basic-gallery] .v2-gallery-description{margin:5px 10px 0}
+ /* The padded outer video viewport scales independently of the native 16:9 player. */
+ .master-template-content #v2-main .ab2-story-content .v2-video{padding:12px 0;gap:16px}
+ .master-template-content #v2-main .ab2-story-content .v2-video-shell{aspect-ratio:auto;height:auto;min-height:0;padding:10px;overflow:hidden;background:transparent;border-radius:0}
+ .master-template-content #v2-main .ab2-story-content .v2-player-host{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+ .master-template-content #v2-main .ab2-story-content .v2-player-host iframe{width:100%;height:auto;aspect-ratio:16/9;max-height:none}
+ .master-template-content #v2-main .ab2-story-content .v2-video-poster{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+}

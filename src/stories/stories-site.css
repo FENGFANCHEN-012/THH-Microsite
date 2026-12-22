@@ -3,3 +3,61 @@
   padding-top: var(--site-header-h, 5.5rem); /* sit below the fixed .home-header */
   background: #fff;
 }
+
+/* ---- Listing (Dec 2026 prototype): fixes needed for our fixed header and Georgia, which is
+   wider than the prototype's Arial. ---- */
+
+/* The header offset is for the sticky intro only. Where the intro does not stick it is
+   position:relative, and the same offset would push it down over the featured story. */
+@media (prefers-reduced-motion: reduce), (min-width: 1024px) and (max-height: 499px) {
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro {
+    top: 0;
+  }
+}
+
+/* Our Moses photo starts closer to his head than the prototype's file. */
+.v2-site.listing-launch:has(.v2-list-intro) .v2-feature[data-story-pending] .v2-feature-image-frame > img {
+  object-position: 50% 9%;
+}
+
+@media (min-width: 1024px) {
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy {
+    width: 320px;
+  }
+
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy h3 {
+    font-size: clamp(24px, 2.5vw, 32px);
+    text-wrap: nowrap;
+  }
+
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-desktop-break {
+    display: none;
+  }
+}
+
+/* The prototype's filter-to-grid gap is missing between phone and desktop. */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-filters {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2 {
+    font: 700 min(32px, 8.4vw) / 48px var(--font-heading);
+    letter-spacing: -0.8px;
+  }
+
+  /* Largest size at which "40 Stories." stays on one line in Georgia. */
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro {
+    --mobile-zone-title-size: min(64px, calc((100vw - 44px) * 0.184));
+  }
+
+  .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro > div:not(.v2-intro-numbers) > h1 {
+    font-size: var(--mobile-zone-title-size);
+  }
+
+  .v2-site.listing-launch .v2-discover {
+    gap: 4px;
+  }
+}

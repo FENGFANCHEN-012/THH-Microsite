@@ -6,8 +6,9 @@
 //  - turns clicks on internal <a href="/..."> links into in-app navigation.
 import {useEffect, useRef, type MouseEvent} from 'react'
 import {Listing} from './v2/Listing'
-import {BasicAnniversaryV2, JasonStoryPage} from './basic/BasicAnniversaryPage'
-import {STORY_TEMPLATE_PATH, JASON_PATH, TEMPLATE_PREVIEW} from './routes'
+import {BasicAnniversaryV2} from './basic/BasicAnniversaryPage'
+import {JasonStory, LeeChengLohStory, ClementNeoStory, BobbyCheongStory} from './people/PeopleStories'
+import {STORY_TEMPLATE_PATH, JASON_PATH, LEE_PATH, CLEMENT_PATH, BOBBY_PATH, TEMPLATE_PREVIEW} from './routes'
 import './stories.css'
 import './stories-site.css'
 
@@ -40,9 +41,11 @@ export default function StoriesPages({path, onNavigate}: {path: string; onNaviga
     <div ref={root} className="stories-page" onClick={handleClick}>
       {TEMPLATE_PREVIEW && path === STORY_TEMPLATE_PATH
         ? <BasicAnniversaryV2 />
-        : path === JASON_PATH
-        ? <JasonStoryPage key={path} />
-        : <div className="v2-site"><main id="v2-main"><Listing /></main></div>}
+        : path === JASON_PATH ? <JasonStory key={path} />
+        : path === LEE_PATH ? <LeeChengLohStory key={path} />
+        : path === CLEMENT_PATH ? <ClementNeoStory key={path} />
+        : path === BOBBY_PATH ? <BobbyCheongStory key={path} />
+        : <div className="v2-site listing-launch"><main id="v2-main"><Listing /></main></div>}
     </div>
   )
 }

@@ -1007,6 +1007,77 @@
 }
 
 
+/* Added by the Dec 2026 "Basic Template (Latest)" Make; its Arial is mapped to our fonts. */
+/* Basic-only refinements; approved chrome and other templates stay unchanged. */
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab2-reflective-run blockquote>p{font-weight:700;font-size:32px;line-height:40px;letter-spacing:0px}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-review-row>a{font-weight:400;font-size:14px;line-height:22px;letter-spacing:0px}
+}
+.anniversary-basic-v2:not(.jason-basic-story) .basic-recommendations>.ab2-related-heading>a{position:relative;text-decoration:none}
+.anniversary-basic-v2:not(.jason-basic-story) .basic-recommendations>.ab2-related-heading>a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;pointer-events:none}
+.anniversary-basic-v2:not(.jason-basic-story) .basic-recommendations>.ab2-related-heading>a:is(:hover,:focus,:active),
+.anniversary-basic-v2:not(.jason-basic-story) .basic-recommendations>.ab2-related-heading>a span{text-decoration:none}
+
+/* Option A: compact desktop revealed copy; default milestone and mobile untouched. */
+@media(min-width:1024px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{top:50%;bottom:auto;transform:translateY(-50%);gap:16px}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy p{max-width:520px;white-space:normal}
+}
+
+/* Option B: independent bottom editorial entrance; retain milestone and scroll geometry. */
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{top:auto;bottom:80px;padding-block:0;gap:16px;opacity:var(--hero-editorial-reveal,0);transform:translateY(calc((1 - var(--hero-editorial-reveal,0)) * 24px))}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy :is(h1,p){opacity:1;transform:none;animation:none}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-hero-motion] .ab2-hero-photo::after{content:'';display:block;position:absolute;inset:auto 0 0;width:100%;height:50%;background:linear-gradient(to top,rgba(0,0,0,.4),rgba(0,0,0,.16) 50%,transparent);z-index:1;opacity:var(--hero-editorial-reveal,0);pointer-events:none}
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{bottom:48px;transform:translateY(calc((1 - var(--hero-editorial-reveal,0)) * 16px))}
+}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-viewport-hero][data-days-free][data-hero-motion=off] .ab2-hero-copy{opacity:1;transform:none}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-bottom-editorial-reveal=true][data-hero-motion=off] .ab2-hero-photo::after{opacity:1}
+
+/* Option C: centred achievement/person group; original image overlay only. */
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{top:50%;bottom:auto;gap:0;color:#fff;transform:translateY(-50%) translateY(calc((1 - var(--hero-editorial-reveal,0)) * 12px))}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-milestone-eyebrow{font:400 16px/24px var(--font-body);letter-spacing:1px;margin:0 0 8px;color:inherit}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy h1{margin-bottom:16px}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-hero-motion] .ab2-hero-photo::after{display:none}
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{transform:translateY(-50%) translateY(calc((1 - var(--hero-editorial-reveal,0)) * 8px))}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-milestone-eyebrow{font-size:14px;line-height:22px}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy h1{margin-bottom:8px}
+}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-eyebrow=true][data-viewport-hero][data-days-free][data-hero-motion=off] .ab2-hero-copy{transform:translateY(-50%)}
+
+/* Option G: single content-sized milestone block; centred zoom and foreground. */
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab4-number-layer{display:grid;place-items:center;inset:0;opacity:1;transform:none;pointer-events:none}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab4-days{position:static;inset:auto;width:max-content;max-width:none;height:auto;margin:0;align-items:flex-start;text-align:left;transform-origin:center center;transform:scale(calc(1 + .75 * var(--hero-g-zoom,0)));opacity:calc(1 - .65 * var(--hero-g-outline,0));color:rgba(255,255,255,calc(1 - var(--hero-g-outline,0)));-webkit-text-fill-color:rgba(255,255,255,calc(1 - var(--hero-g-outline,0)));-webkit-text-stroke:.8px rgba(255,255,255,var(--hero-g-outline,0))}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab4-days>span:not(.sr-only){color:inherit;-webkit-text-fill-color:inherit;-webkit-text-stroke:inherit}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{top:50%;bottom:auto;left:50%;width:min(1000px,calc(100% - 2 * var(--basic-hero-x)));padding-block:0;gap:16px;align-items:center;text-align:center;opacity:var(--hero-g-reveal,0);transform:translate(-50%,-50%) translateY(calc((1 - var(--hero-g-reveal,0)) * 12px));color:#fff}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy :is(h1,p){margin:0;text-align:center;opacity:1;transform:none;animation:none}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy p{max-width:520px;white-space:normal}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-photo::after{display:none}
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab4-days{transform:scale(calc(1 + .38 * var(--hero-g-zoom,0)))}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy{width:calc(100% - 48px)}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy p{max-width:none}
+}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion][data-hero-motion=off] .ab4-number-layer{display:none}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion][data-hero-motion=off] .ab2-hero-copy{opacity:1;transform:translate(-50%,-50%)}
+
+/* Option G refinement: reuse the existing phase progress for a solid-only fade. */
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab4-days{opacity:calc(1 - .72 * var(--hero-g-outline,0));color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:0px transparent}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy h1{font-family:var(--font-heading);font-weight:700;font-size:96px;line-height:128px;letter-spacing:-4.8px;color:#fff}
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy p{font-family:var(--font-body);font-weight:400;font-size:28px;line-height:36px;letter-spacing:0px;color:#fff}
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy h1{font-size:48px;line-height:64px;letter-spacing:-1.6px}
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-copy p{font-size:20px;line-height:28px}
+}
+
+/* Basic hero focal points come from each image; defaults retain prior landscape positions. */
+.anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-photo>img{object-position:var(--hero-focus-desktop,50% 50%);filter:grayscale(1)}
+@media(max-width:600px){
+ .anniversary-basic-v2:not(.jason-basic-story) .ab2-article .ab4-hero[data-milestone-zoom=true][data-viewport-hero][data-days-free][data-hero-motion] .ab2-hero-photo>img{object-position:var(--hero-focus-mobile,60% 50%)}
+}
+
+
 /* ---- v2/anniversary-interactions.css ---- */
 /* This iteration is isolated to the approved Anniversary editions. */
 .anniversary-article-v2 .ab2-hero-photo>img{filter:grayscale(1)}
@@ -1269,6 +1340,8 @@
 
 
 /* ---- v2/development-tiles.css ---- */
+/* Refreshed Dec 2026 from the "Basic Template (Latest)" Make. Changed on the way in: its Arial
+   trial is mapped to our Georgia + Inter, and 44px sticky offsets use --site-header-h. */
 /* Development listing only: repeatable mosaic and number-to-story hover reveal. */
 .v2-site:has(.v2-list-intro) .v2-story-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:240px;gap:16px;align-items:stretch}
 .v2-site:has(.v2-list-intro) .v2-story-row,.v2-site:has(.v2-list-intro) .v2-story-row>ul{display:contents}
@@ -1277,8 +1350,8 @@
 .v2-site:has(.v2-list-intro) .v2-story-grid article>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.28;filter:grayscale(1);transition:opacity var(--photo-transition,360ms) ease,filter var(--photo-transition,360ms) ease}
 .v2-site:has(.v2-list-intro) .v2-tile-milestone{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--text-primary);pointer-events:none;transition:opacity var(--photo-transition,360ms) ease}
 .v2-site:has(.v2-list-intro) .v2-tile-milestone strong{font:700 clamp(44px,14cqw,96px)/1 var(--font-heading);letter-spacing:-.065em;font-variant-numeric:lining-nums}
-.v2-site:has(.v2-list-intro) .v2-tile-i-am{margin-bottom:16px;font:400 clamp(12px,2.8cqw,18px)/1.5 var(--font-body);color:var(--text-secondary);letter-spacing:var(--tracking-body)}
-.v2-site:has(.v2-list-intro) .v2-tile-days-label{margin-top:16px;font:400 clamp(12px,2.8cqw,18px)/1.5 var(--font-body);color:var(--text-secondary);letter-spacing:var(--tracking-body)}
+.v2-site:has(.v2-list-intro) .v2-tile-i-am{margin-bottom:16px;font:400 clamp(12px,2.8cqw,18px)/1.5 var(--font-body);color:var(--text-primary);letter-spacing:var(--tracking-body)}
+.v2-site:has(.v2-list-intro) .v2-tile-days-label{margin-top:16px;font:400 clamp(12px,2.8cqw,18px)/1.5 var(--font-body);color:var(--text-primary);letter-spacing:var(--tracking-body)}
 .v2-site:has(.v2-list-intro) .v2-tile-milestone .v2-tile-fallback{font-size:clamp(28px,8cqw,44px);line-height:1.2;letter-spacing:-.025em}
 .v2-site:has(.v2-list-intro) .v2-story-grid .v2-card-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:var(--text-primary);pointer-events:none;background:linear-gradient(180deg,transparent 5%,#ffffff55 28%,#ffffffe6 58%,#fffffff5 100%);opacity:0;transition:opacity var(--photo-transition,360ms) ease}
 .v2-site:has(.v2-list-intro) .v2-story-grid h3{margin:0 0 8px;text-align:left;font:var(--type-heading-sm-bold);letter-spacing:0;color:var(--text-secondary);text-decoration:none}
@@ -1293,7 +1366,7 @@
 @media(max-width:1279px) and (min-width:901px){.v2-site:has(.v2-list-intro) .v2-story-grid{grid-auto-rows:280px;gap:14px}.v2-site:has(.v2-list-intro) .v2-story-grid .v2-card-copy{padding:16px}}
 @media(max-width:900px){.v2-site:has(.v2-list-intro) .v2-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:280px}.v2-site:has(.v2-list-intro) .v2-story-row>ul>li{grid-column:var(--tile-tablet-column)/span var(--tile-tablet-span);grid-row:var(--tile-tablet-row)}}
 @media(max-width:600px){.v2-site:has(.v2-list-intro) .v2-story-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:24px}.v2-site:has(.v2-list-intro) .v2-story-row>ul>li{grid-column:auto;grid-row:auto}.v2-site:has(.v2-list-intro) .v2-story-row>ul>li.v2-mobile-hidden{display:none}.v2-site:has(.v2-list-intro) .v2-story-grid article{height:auto;aspect-ratio:4/3;min-height:280px}}
-@media(hover:none),(max-width:600px){.v2-site:has(.v2-list-intro) .v2-story-grid article>img{opacity:1;filter:grayscale(.15)}.v2-site:has(.v2-list-intro) .v2-tile-milestone{display:none}.v2-site:has(.v2-list-intro) .v2-story-grid .v2-card-copy{opacity:1}}
+/* Default/revealed mobile states are controlled by data-touch and data-revealed below. */
 @media(prefers-reduced-motion:reduce){.v2-site:has(.v2-list-intro) .v2-story-grid article>img,.v2-site:has(.v2-list-intro) .v2-tile-milestone,.v2-site:has(.v2-list-intro) .v2-story-grid .v2-card-copy{transition:none}}
 
 /* Reuse the shared THH type scale; all refinements remain listing-scoped. */
@@ -1346,11 +1419,11 @@
 .v2-site:has(.v2-list-intro) .v2-feature h2{font:var(--type-heading-lg-bold);letter-spacing:var(--tracking-lg);margin-bottom:20px}
 .v2-site:has(.v2-list-intro) .v2-feature p{font:var(--type-body-sm-regular);max-width:360px}
 .v2-site:has(.v2-list-intro) .v2-collection{padding-top:24px}
-:where(.v2-site):has(.v2-list-intro){scroll-behavior:smooth}
+html:has(.v2-list-intro){scroll-behavior:smooth}
 @media(max-width:1100px){.v2-site:has(.v2-list-intro) .v2-feature h2{font:var(--type-heading-md-bold);letter-spacing:var(--tracking-md)}.v2-site:has(.v2-list-intro) .v2-feature-link>div{margin-top:24px;padding:24px 24px 24px 48px;margin-left:-24px}}
 @media(max-width:800px){.v2-site:has(.v2-list-intro) .v2-feature-link{grid-template-columns:1fr}.v2-site:has(.v2-list-intro) .v2-feature-link>div{margin:-16px 0 0 40px;padding:40px 28px 28px}.v2-site:has(.v2-list-intro) .v2-feature h2{max-width:520px}.v2-site:has(.v2-list-intro) .v2-feature p{max-width:400px}}
 @media(max-width:600px){.v2-site:has(.v2-list-intro) .v2-list-intro{padding-block:48px 32px}.v2-site:has(.v2-list-intro) .v2-list-intro>.v2-label{letter-spacing:0px;margin-bottom:20px}.v2-site:has(.v2-list-intro) .v2-feature{padding-block:16px 40px}.v2-site:has(.v2-list-intro) .v2-feature-link>div{margin:0;padding:24px}.v2-site:has(.v2-list-intro) .v2-discover{margin-top:24px;letter-spacing:0px}}
-@media(prefers-reduced-motion:reduce){:where(.v2-site):has(.v2-list-intro){scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html:has(.v2-list-intro){scroll-behavior:auto}}
 
 /* Flexible full-screen introduction; collection keeps one white foundation. */
 .v2-site:has(.v2-list-intro) .v2-list-intro{min-height:calc(100svh - var(--listing-chrome-height,130px));display:flex;flex-direction:column;align-items:center;padding-block:40px 32px}
@@ -1493,11 +1566,10 @@
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number>strong{font-size:0;letter-spacing:var(--desktop-number-tracking);margin-block:4px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number>strong::after{content:attr(data-desktop-value);font-size:var(--number-size);line-height:1.1}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number>span:last-child{font-size:0;line-height:24px}
- .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number>span:last-child::after{content:'DAYS DRUG FREE';font-size:16px;line-height:24px}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number>span:last-child::after{content:'DAYS DRUG-FREE';font-size:16px;line-height:24px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-1{left:5.555556%;top:5.079007%;--number-size:72px;--desktop-number-tracking:-4.8px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-2{left:19.027778%;top:25.282167%}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-3{left:75.486111%;top:10.158014%;--number-size:56px}
- .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-4{left:87.638889%;top:35.214447%}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-5{left:3.472222%;top:48.306998%;--number-size:56px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-6{left:12.013889%;top:76.072235%;--number-size:56px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-7{left:79.861111%;top:73.363431%;--number-size:72px;--desktop-number-tracking:-4.8px}
@@ -1515,7 +1587,6 @@
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-1{left:4.5%;top:7%;--number-size:56px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-2{left:14%;top:28%}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-3{left:calc(100% - 210px);top:10%;--number-size:48px}
- .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-4{left:calc(100% - 180px);top:40%}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-5{left:2.5%;top:52%;--number-size:48px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-6{left:10%;top:auto;bottom:28px;--number-size:48px}
  .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-7{left:calc(100% - 190px);top:auto;bottom:28px;--number-size:56px}
@@ -1556,6 +1627,12 @@
  .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=L] h3{font:400 24px/32px var(--font-body);letter-spacing:0}
  .v2-site:has(.v2-list-intro) .v2-story-grid .v2-card-copy>p{font:400 18px/26px var(--font-body);letter-spacing:0;color:var(--text-primary);margin:0}
  .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id]:is(:hover,:focus-within) h3{text-decoration:none}
+ /* Desktop M/S editorial reveal layers only; milestone defaults and L cards retain their styles. */
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=M] .v2-card-copy>h3{font:400 24px/32px var(--font-body);letter-spacing:0px;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=M] .v2-card-copy>p{font:400 18px/26px var(--font-body);letter-spacing:0px;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=S] .v2-card-copy{gap:10px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=S] .v2-card-copy>h3{font:400 16px/24px var(--font-body);letter-spacing:0px;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=S] .v2-card-copy>p{font:400 14px/22px var(--font-body);letter-spacing:0px;text-align:left}
 }
 
 /* Loading applies at every breakpoint without changing the card presentation. */
@@ -1595,6 +1672,502 @@
  .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1{position:static;inset:auto;width:100%;max-width:1136px;margin:0;translate:none;padding:0;flex:none;font-family:Georgia,serif;font-weight:700;font-size:var(--intro-display-size);line-height:1;letter-spacing:-2.4px;color:#272727;text-align:center}
  .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:static;inset:auto;width:500px;max-width:100%;margin:calc(var(--intro-copy-gap) + var(--intro-extra-gap)) auto 0;flex:none}
  .v2-site:has(.v2-list-intro) .v2-discover{position:static;inset:auto;margin:32px 0 0;padding:0;flex:none}
+}
+
+/* Mobile uses the existing Listing progress variables; tablet/desktop stay unchanged.
+   svh stabilises the native-scroll runway while browser chrome expands/collapses. */
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+ .v2-site:has(.v2-list-intro) .v2-list-opening{height:calc(100svh - var(--listing-chrome-height,116px) + var(--listing-scroll-distance,min(60svh,480px)) - var(--mobile-handoff,0px))}
+ .v2-site:has(.v2-list-intro) .v2-list-intro{position:sticky;top:var(--site-header-h,44px);height:calc(100svh - var(--listing-chrome-height,116px));background:var(--background-secondary);z-index:1}
+ .v2-site:has(.v2-list-intro) .v2-list-intro h1{animation:none;opacity:var(--intro-opacity,1);transform:translateY(var(--intro-y,0px)) scale(var(--intro-scale,1));transform-origin:center;will-change:transform}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div>p{animation:none;opacity:var(--intro-description,1)}
+ .v2-site:has(.v2-list-intro) .v2-discover{animation:none;opacity:var(--intro-cue,1)}
+ .v2-site:has(.v2-list-intro) .v2-feature{position:relative;z-index:2;margin-top:calc(-1 * var(--listing-scroll-distance,min(60svh,480px)))}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number{opacity:calc(var(--number-opacity,.12) / .12);transform:translate(calc(var(--number-drift,0) * var(--number-dx)),calc(var(--number-drift,0) * var(--number-dy)))}
+ /* Mobile indices differ from desktop: direct each group towards its own outer edge. */
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number-3{--number-dx:-55px;--number-dy:55px}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number-4{--number-dx:20px;--number-dy:55px}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number-5{--number-dx:45px;--number-dy:-40px}
+ .v2-site:has(.v2-list-intro) .v2-feature-link{opacity:var(--feature-reveal,1);transform:translateY(var(--feature-y,0px))}
+}
+
+/* Mobile cue clearance stays intact; description remains stationary like desktop. */
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+ .v2-site:has(.v2-list-intro) .v2-discover{transform:translateY(var(--mobile-cue-y,0px));visibility:var(--mobile-cue-visibility,visible);pointer-events:var(--mobile-cue-pointer,auto)}
+ .v2-site:has(.v2-list-intro) .v2-feature-link{clip-path:inset(var(--feature-clip-top,0px) 0 0)}
+}
+
+/* Client feedback: input-aware tile reveal. No changes to mosaic geometry. */
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-toggle{position:absolute;inset:0;width:100%;height:100%;z-index:3;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-toggle[hidden],
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-link[hidden]{display:none}
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-toggle:focus-visible{outline:2px solid var(--text-secondary);outline-offset:-4px}
+.v2-site:has(.v2-list-intro) .v2-story-grid article[data-fallback-theme=dark] .v2-tile-toggle:focus-visible{outline-color:white}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-tile-milestone{display:flex;opacity:1}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{z-index:4;opacity:0;visibility:hidden;transition:opacity var(--photo-transition,360ms) ease,visibility var(--photo-transition,360ms)}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true][data-revealed=true] .v2-tile-milestone{opacity:0}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true][data-revealed=true] .v2-card-copy{opacity:1;visibility:visible}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true]>img{opacity:.28;filter:grayscale(1)}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true][data-revealed=true]>img{opacity:1;filter:grayscale(.15)}
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-cta{position:relative;z-index:4;align-self:flex-start;pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:400 14px/22px var(--font-body);letter-spacing:0;color:var(--text-secondary);text-decoration:underline;text-underline-offset:4px}
+.v2-site:has(.v2-list-intro) .v2-story-grid article[data-fallback-theme=dark] .v2-tile-cta{color:white}
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-cta[aria-disabled=true]{pointer-events:none;cursor:default}
+.v2-site:has(.v2-list-intro) .v2-story-grid .v2-tile-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{transition:none}}
+
+/* Approved touch-only S-card fit: keep live-link targets; disabled labels need no hit area. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=S] article[data-touch=true] .v2-tile-cta{margin-top:0}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=S] article[data-touch=true] .v2-tile-cta[aria-disabled=true]{min-height:24px}
+}
+
+/* Client feedback iteration 3: centred milestone group, internally left-aligned.
+   Touch editorial gaps refer to text lines, not the CTA's transparent target. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-tile-milestone{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 40px);padding:0;align-items:flex-start;text-align:left}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{gap:0}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy>h3{margin:0;padding-bottom:4px}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy>p{margin:0}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-tile-cta{margin-top:8px;align-items:flex-start}
+
+/* Iteration 4: lower the touch editorial group; keep type, gaps and target intact. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-bottom:8px}
+/* This tablet band starts with 16px padding; 5px retains the full focus outline. */
+@media(min-width:901px) and (max-width:1023px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-bottom:5px}
+}
+/* Auto-height desktop-width touch copy: retain its box/gradient geometry. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-top:32px}
+}
+
+/* Iteration 5: bottom-anchor visible touch copy without shrinking its hit target.
+   The 8px text gap lives inside the 44px target; its box starts after the paragraph.
+   A 6px edge inset clears the 2px outline + 3px offset with 1px rounding reserve. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-bottom:6px}
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-tile-cta{margin-top:0;padding-top:8px}
+/* Keep the already minimal tablet target inset; only reclaim internal whitespace. */
+@media(min-width:901px) and (max-width:1023px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-bottom:5px}
+}
+/* Preserve the auto-height copy box and its attached gradient exactly. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-card-copy{padding-top:42px}
+ /* Existing 24px disabled S labels have no interactive target to reclaim. */
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=true] .v2-card-copy:has(>.v2-tile-cta[aria-disabled=true]){padding-top:36px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=true] .v2-tile-cta[aria-disabled=true]{margin-top:6px;padding-top:2px}
+}
+
+/* Iteration 6: lift only the touch image fade; leave branded gradient tiles intact.
+   Retain each responsive implementation's exact colours and endpoint opacities. */
+@media(max-width:1023px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true]:not([data-fallback-theme]) .v2-card-copy{background:linear-gradient(180deg,transparent 5%,#ffffff55 18%,#ffffffe6 48%,#fffffff5 100%)}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true]:not([data-fallback-theme]) .v2-card-copy{background:linear-gradient(180deg,rgba(255,255,255,0) 5%,rgba(255,255,255,.33) 13%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.96) 100%)}
+}
+/* Desktop-width touch tablets use the existing copy-attached pixel fade.
+   Extend its upper ramp by 10% of the actual tile height, preserving its stops. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true]:not([data-fallback-theme]) .v2-card-copy{--desktop-copy-fade:calc(clamp(150px,38cqw,220px) + var(--desktop-tile-height) * .1)}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=M] article[data-touch=true]:not([data-fallback-theme]) .v2-card-copy{--desktop-copy-fade:calc(clamp(220px,65cqw,340px) + var(--desktop-tile-height) * .1)}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-desktop-size=L] article[data-touch=true]:not([data-fallback-theme]) .v2-card-copy{--desktop-copy-fade:calc(clamp(260px,42cqw,400px) + var(--desktop-tile-height) * .1)}
+}
+/* Mouse/trackpad: CTA is visual copy; the existing whole-tile link owns clicks
+   and focus. No new interactive element or nested link is introduced. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=false] .v2-desktop-cta{flex-shrink:0;min-height:0;padding:0;margin-top:8px;pointer-events:none;align-items:flex-start;font:400 14px/22px var(--font-body);letter-spacing:0}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=false] .v2-card-copy{gap:0}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=false] .v2-card-copy>h3{margin-bottom:8px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=false] .v2-card-copy>h3{margin-bottom:10px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=L] article[data-touch=false] .v2-desktop-cta,
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=M] article[data-touch=false] .v2-desktop-cta{font:400 18px/26px var(--font-body)}
+}
+
+/* Iteration 7: compact only the desktop mouse S editorial group.
+   Keep font sizes, horizontal/outer padding, image treatment and all touch styles. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=false] .v2-card-copy>h3{line-height:22px;margin-bottom:4px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=false] .v2-card-copy>p{line-height:20px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=false] .v2-desktop-cta{line-height:20px;margin-top:4px}
+}
+
+/* Iteration 9: restore iteration 7 CTA; use 12px visible description-to-CTA gaps. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=false] .v2-desktop-cta{margin-top:12px}
+/* Put the text gap inside the existing 44px live target, retaining its bottom anchor. */
+.v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id] article[data-touch=true] .v2-tile-cta{margin-top:0;padding-top:12px}
+/* Existing 24px disabled S labels keep their non-interactive size. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=false] .v2-desktop-cta{margin-top:12px}
+ .v2-site:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size=S] article[data-touch=true] .v2-tile-cta[aria-disabled=true]{margin-top:10px;padding-top:2px}
+}
+
+/* Iteration 17: reduce desktop listing bottom padding; preserve mobile and footer. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-collection{padding-bottom:calc(var(--v2-space) - 32px)}
+}
+
+/* Desktop L milestone: desktop/display/sm/bold; retain container-based scaling. */
+@media(min-width:1024px){
+ .listing-launch .v2-story-grid [data-desktop-size=L] .v2-tile-milestone strong{font-size:clamp(44px,14cqw,104px);font-weight:700;line-height:1.3076923076923077;letter-spacing:-2.4px}
+}
+
+/* Arial milestone references: desktop M/S and mobile; tablet rules untouched. */
+@media(min-width:1024px){
+ .listing-launch .v2-story-grid :is([data-desktop-size=M],[data-desktop-size=S]) .v2-tile-milestone strong{font-size:clamp(44px,14cqw,56px);font-weight:700;line-height:1.2857142857142857;letter-spacing:-1.6px}
+}
+@media(max-width:600px){
+ .listing-launch .v2-story-grid .v2-tile-milestone strong{font-size:clamp(44px,20cqw,64px);font-weight:700;line-height:1.25;letter-spacing:-2.4px}
+}
+
+/* Preserve desktop/tablet wording flow; mobile uses one sentence per line. */
+.listing-launch .v2-intro-mobile-sentence-break{display:none}
+@media(max-width:600px){
+ .listing-launch .v2-intro-mobile-sentence-break{display:revert}
+ .listing-launch .v2-intro-desktop-sentence-space{display:none}
+}
+
+/* Mobile introduction description: approved Arial regular 14/22 style. */
+@media(max-width:600px){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{font-family:var(--font-body);font-weight:400;font-size:14px;line-height:22px;letter-spacing:0px;color:#272727;text-align:center}
+}
+
+/* Featured Story handoff: local typography/layout, existing intro entrance retained. */
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial{background:#fff;padding:24px 4.4vw 32px}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link{display:grid;grid-template-columns:minmax(0,754fr) minmax(0,558fr);gap:0;align-items:center;max-width:none;margin-inline:auto;text-decoration:none}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-image-frame{display:block;position:relative;z-index:1;overflow:hidden;aspect-ratio:1442/814;border-radius:0}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-image-frame>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:1;filter:none;transform:scale(1);transition:transform 600ms ease-out}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;margin:0 0 0 -33px;padding:48px 32px 48px 64px;max-width:none;min-height:0;background:#EAF0F8;border:0;border-radius:0;box-shadow:none;text-align:left;transform:translateX(0);transition:transform 600ms ease-out}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-label{display:block;font:400 12px/20px var(--font-body);letter-spacing:0px;color:#31599E;margin:0 0 10px}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial h2,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:is(:hover,:focus-visible) h2{font:700 56px/72px var(--font-heading);letter-spacing:-1.6px;color:#272727;max-width:none;margin:0 0 10px;text-decoration:none}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div>p{font:400 16px/24px var(--font-body);letter-spacing:0px;color:#272727;max-width:none;margin:0}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-cta,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:is(:hover,:focus-visible) .v2-feature-cta{display:inline-flex;align-items:center;gap:0;align-self:flex-start;margin:20px 0 0;font:400 14px/22px var(--font-body);letter-spacing:0px;color:#31599E;text-decoration:none}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-cta-text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-arrow{display:inline-block;flex:none;font:inherit;white-space:pre;transform:none;transition:none}
+@media(hover:hover) and (pointer:fine) and (min-width:601px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:hover .v2-feature-image-frame>img{transform:scale(1.04)}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:hover>div{transform:translateX(-8px)}
+}
+@media(max-width:800px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{margin:0;padding:24px}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial h2,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:is(:hover,:focus-visible) h2{font-size:40px;line-height:56px}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial{padding:16px 22px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-image-frame>img,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{transition:none;transform:none!important}
+}
+
+/* Mobile launch: section and default milestones only; editorial reveal rules retained. */
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-collection{padding:16px 22px;background:#fff}
+ .v2-site:has(.v2-list-intro) .v2-collection>h2{font:700 32px/40px var(--font-heading);letter-spacing:0px;color:#272727;margin:0 0 24px;padding:0}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-filters{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:10px;margin:0;padding:0;border:0}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-filters button{min-height:44px;padding:10px 16px;border-radius:999px;font:400 14px/22px var(--font-body);letter-spacing:0px;color:#272727;background:transparent}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-filters button[aria-pressed=true]{background:#EAF0F9;color:#31599E;font-weight:400}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid{padding:0;gap:24px}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article[data-touch=true][data-revealed=false]>img{opacity:.2}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article .v2-tile-milestone{inset:50% auto auto 50%;width:max-content;max-width:calc(100% - 40px);padding:0;gap:16px;align-items:flex-start;text-align:left;transform:translate(-50%,-50%)}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid .v2-tile-i-am,.v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid .v2-tile-days-label{font:400 12px/20px var(--font-body);letter-spacing:0px;color:#282828;margin:0}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid .v2-tile-milestone strong{font:700 64px/80px var(--font-heading);letter-spacing:-2.4px;color:var(--text-primary)}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon{box-sizing:border-box;width:100%;height:280px;margin-top:24px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#EAF0F8;text-align:center}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon h3{margin:0;font:700 18px/24px var(--font-heading);letter-spacing:-.8px;color:#31599E}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon p{width:100%;margin:0;font:400 12px/20px var(--font-body);letter-spacing:0px;color:#282828}
+}
+
+.v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id^="mobile-launch-"] article>img{object-position:50% 30%}
+
+/* Stronger Featured Story hover; replace earlier transform endpoints, never stack. */
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-image-frame>img,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{transition:transform 450ms cubic-bezier(.2,.75,.25,1)}
+.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-arrow{transition:transform 300ms ease-out}
+@media(hover:hover) and (pointer:fine) and (min-width:601px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:hover .v2-feature-image-frame>img{transform:scale(1.06)}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:hover>div{transform:translateX(-16px)}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link:hover .v2-feature-arrow{transform:translate(3px,-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-image-frame>img,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div,.v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-arrow{transition:none!important;transform:none!important}
+}
+/* Shared launch content; desktop keeps the existing four-card mosaic. */
+.v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id]:not(:hover):not(:focus-within) article[data-touch=false]>img,
+.v2-site:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article[data-touch=true][data-revealed=false]>img{opacity:.2}
+@media(min-width:601px){
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon{box-sizing:border-box;width:100%;height:280px;margin-top:24px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#EAF0F8;text-align:center}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon h3{margin:0;font:700 18px/24px var(--font-heading);letter-spacing:-.8px;color:#31599E}
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon p{width:100%;margin:0;font:400 12px/20px var(--font-body);letter-spacing:0px;color:#282828}
+}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-coming-soon{width:calc((min(1279px,100%) - 48px)/3);height:auto;aspect-ratio:3/2;margin-inline:max(0px,calc((100% - 1279px)/2))}
+}
+
+/* Approved launch composition: responsive columns, no absolute tile coordinates. */
+.v2-launch-mosaic{display:contents}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-collection{padding:24px 63px;display:flex;flex-direction:column;gap:37px}
+ .v2-site:has(.v2-list-intro) .v2-collection>h2,.v2-site:has(.v2-list-intro) .v2-collection>.v2-filters{margin:0}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:18px;width:100%;max-width:1278px;margin-inline:auto;align-items:start}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-grid,.v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-row,.v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-row>ul{display:contents}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-row>ul>li{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:3/2}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic [data-record-id=journey]{aspect-ratio:410/545;grid-row:span 2}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] [data-record-id=mobile-launch-clement]{grid-column:2;grid-row:1}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] [data-record-id=mobile-launch-lee]{grid-column:2;grid-row:2}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] [data-record-id=mobile-launch-bobby]{grid-column:3;grid-row:1}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon{width:100%;height:auto;aspect-ratio:3/2;margin:0;padding:0 20px;background:var(--background-secondary);border:0;box-shadow:none}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] .v2-coming-soon{grid-column:3;grid-row:2}
+}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-row>ul>li{grid-column:auto;grid-row:auto;min-width:0}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-story-row>ul>li[data-record-id=journey]{grid-column:1;grid-row:1 / span 2;aspect-ratio:410/545}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] .v2-story-row>ul>li[data-record-id=mobile-launch-clement]{grid-column:2;grid-row:1}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] .v2-story-row>ul>li[data-record-id=mobile-launch-lee]{grid-column:2;grid-row:2}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic[data-all-stories=true] .v2-story-row>ul>li[data-record-id=mobile-launch-bobby]{grid-column:3;grid-row:1}
+}
+
+/* Confirmed desktop Coming Soon typography; mobile retains its approved styles. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon h3{font:700 32px/48px var(--font-heading);letter-spacing:-.8px;color:#31599E;width:fit-content;height:auto;max-width:100%;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{font:400 16px/24px var(--font-body);letter-spacing:0px;color:#282828;width:100%;height:auto;text-align:center}
+}
+
+/* Balance desktop description lines without changing its available width. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{text-wrap:balance}
+}
+
+/* Move only the desktop copy; retain its flow box and existing scroll opacity.
+   Cap the requested 140px lift to preserve 24px clearance below the headline. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:relative;top:calc(-1 * clamp(0px,calc(var(--intro-copy-gap) + var(--intro-extra-gap) - 24px),140px))}
+}
+
+/* Desktop cue offset preserves its flow box and the surrounding composition.
+   Short desktop windows progressively reduce the lift towards the fold. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-discover{position:relative;top:clamp(0px,calc((100svh - 600px) * .08),24px)}
+}
+
+/* Preserve flow geometry while anchoring the desktop cue within the intro. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-discover{top:var(--intro-cta-offset,0px)}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1,
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:relative;top:var(--intro-mobile-shift,0px)}
+}
+
+/* Balanced mobile Coming Soon copy; narrower screens retain natural wrapping. */
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{text-wrap:balance}
+}
+
+/* Fragment entry is immediate; normal native scrolling remains unchanged. */
+html:has(#story-listing:target){scroll-behavior:auto}
+#story-listing{scroll-margin-top:var(--site-header-h,44px)}
+
+/* Post-integration corrections, scoped to the story collection. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon h3{width:100%;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{text-align:left}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-collection .v2-launch-mosaic .v2-story-grid{margin-top:28px}
+}
+/* Keep the launch card-to-footer gap separate from the footer's own padding.
+   Leave the existing progressive-loading layout untouched when Show more exists. */
+.v2-site:has(.v2-list-intro) .v2-collection:not(:has(.v2-show-more)){padding-bottom:75px}
+
+/* Confirmed desktop vertical padding; current editorial copy remains unchanged. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{padding-top:42px;padding-bottom:42px}
+}
+
+/* Final desktop listing clearance; tablet and mobile retain 75px. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-collection:not(:has(.v2-show-more)){padding-bottom:100px}
+}
+
+/* Revised global chrome brief: listing clearance is 75px at every width. */
+.v2-site:has(.v2-list-intro) .v2-collection:not(:has(.v2-show-more)){padding-bottom:75px}
+
+/* Coming Soon: natural desktop lines; centred, left-aligned mobile text group. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{max-width:280px;align-self:flex-start;text-wrap:wrap}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon h3,
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{box-sizing:border-box;width:161px;max-width:100%;text-align:left;text-wrap:wrap}
+}
+
+/* Revised Coming Soon copy measure; preserve each existing left anchor. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{max-width:250px}
+}
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon h3,
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{width:200px;align-self:flex-start;margin-left:max(0px,calc((100% - 161px)/2));max-width:calc(100% + 20px - max(0px,(100% - 161px)/2))}
+}
+
+/* Balance mobile copy within the approved fixed measure and existing anchor. */
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon p{text-wrap:balance}
+}
+
+/* Explicit desktop variants; reference positions are achieved by flex centring. */
+.v2-coming-soon-copy{display:contents}
+.v2-coming-soon-desktop-break{display:none}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon{padding:0;align-items:center;justify-content:center}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:16px;width:299px;max-width:100%;padding:0}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon[data-coming-soon-size=L] .v2-coming-soon-copy{width:480px;padding-inline:20px}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy :is(h3,p){width:100%;max-width:none;margin:0;padding:0;text-align:left;text-wrap:wrap;align-self:stretch}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-desktop-break{display:revert}
+}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon[data-coming-soon-size=L] h3{font:700 48px/64px var(--font-heading);letter-spacing:-1.6px}
+ .v2-site:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon[data-coming-soon-size=L] p{font:400 24px/32px var(--font-body);letter-spacing:0}
+}
+
+/* Desktop Introduction review: retain existing scroll variables and runway. */
+.v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-2{display:none}
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro{box-sizing:border-box;padding:clamp(120px,12.222222vw,176px) clamp(40px,4.444444vw,64px) 0;align-items:stretch;justify-content:flex-start}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers){position:static;flex:0 0 auto;width:100%;max-width:none;align-items:flex-start;justify-content:flex-start;padding:0}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1{width:100%;max-width:none;margin:0;padding:0;text-align:left;transform-origin:left center}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:static;inset:auto;align-self:stretch;width:100%;max-width:none;margin:31px 0 0;padding:0;font-size:24px;line-height:32px;font-weight:400;letter-spacing:0;text-align:left}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p br{display:none}
+ .v2-site:has(.v2-list-intro) .v2-discover{position:absolute;top:auto;bottom:32px;left:50%;margin:0;padding:6px 0;min-height:44px;font-size:24px;line-height:32px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-5{left:19.444444%;top:73.1707317073%}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-6{left:68.055556%;top:57.562077%}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-2{display:flex;left:43.055556%;top:4.514673%;width:196px;min-height:120px;--number-size:56px;--desktop-number-tracking:-1.6px;--number-dx:-80px;--number-dy:15px}
+}
+
+/* Centre only the desktop narrative; the cue remains anchored to the hero. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:stretch;height:auto;min-height:calc(100svh - var(--listing-chrome-height,124px));padding-block:108px}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers){height:auto;align-self:center}
+ .v2-site:has(.v2-list-intro) .v2-discover{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:10px 0;font-size:16px;line-height:24px;font-weight:400;letter-spacing:0;text-transform:uppercase;top:auto;bottom:32px}
+ .v2-site:has(.v2-list-intro) .v2-discover .v2-intro-cue-arrow{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;font-size:16px;line-height:16px}
+}
+/* Symmetric intrinsic clearance keeps the narrative centred on short screens.
+   Reserve 44px target + 32px bottom + 32px separation on each side. */
+@media(min-width:1024px) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+ .v2-site:has(.v2-list-intro) .v2-list-opening{height:calc(var(--intro-review-height,calc(100svh - var(--listing-chrome-height,124px))) + 65svh)}
+}
+
+/* Listing sticky offset follows the optional preview bar; public layout stays independent. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro{top:var(--listing-preview-bar-height,0px)}
+}
+
+/* Desktop CTA review: independent of the approved narrative group. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-discover{font-size:14px;line-height:20px;bottom:16px}
+}
+
+/* Desktop narrative review: proportional optical centre with short-height safeguards. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro{padding-top:max(16px,calc(108px - (100svh - var(--listing-chrome-height,80px))*0.048170732));padding-bottom:calc(108px + (100svh - var(--listing-chrome-height,80px))*0.048170732)}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{font-size:18px;line-height:26px}
+}
+
+/* Desktop-only directional cue typography review. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-discover{font-size:12px;line-height:20px}
+}
+
+/* Tighten the visible narrative gap without moving its existing headline anchor. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:relative;top:-15px}
+}
+
+/* Mobile DRAFT composition; shared desktop/tablet layout and scroll timing stay intact. */
+@media(max-width:600px){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro{box-sizing:border-box;display:flex;align-items:stretch;justify-content:flex-start;padding:clamp(24px,calc(100svh - var(--listing-chrome-height,122px) - 474px),176px) 22px 0;height:calc(100svh - var(--listing-chrome-height,122px));min-height:342px;text-align:left}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers){position:static;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;max-width:none;height:auto;flex:none;padding:0;gap:8px}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1{position:relative;inset:auto;top:0;margin:0;padding:0;width:100%;max-width:none;font:700 min(64px,calc((100vw - 44px)*0.2133333333))/1.25 var(--font-heading);letter-spacing:-2.4px;color:#272727;text-align:left;transform-origin:left center}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:relative;inset:auto;top:0;margin:0;padding:0;width:100%;max-width:none;font:400 14px/22px var(--font-body);letter-spacing:0;color:#272727;text-align:left}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-discover{position:absolute;inset:auto 22px 0;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box;width:auto;min-height:44px;height:52px;margin:0;padding:0 0 32px;font:400 12px/20px var(--font-body);letter-spacing:0;color:#305A9B;text-align:center}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>.v2-intro-numbers-mobile{display:block;position:absolute;inset:-40px 0 auto;width:100%;height:calc(100vw * 730 / 375);overflow:hidden;pointer-events:none}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number{width:142px}
+}
+
+/* Mobile CTA: 36px visual composition, with an additional 8px tap area above. */
+@media(max-width:600px){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-discover{height:44px;padding:8px 0 16px}
+}
+
+/* Mobile hybrid positioning: retain width-scaled coordinates as the clip area grows. */
+@media(max-width:600px){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro>.v2-intro-numbers-mobile{--mobile-reference-height:calc(100vw * 730 / 375);height:max(var(--mobile-reference-height),calc(100% + 40px))}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number{top:calc(var(--mobile-number-y) / 730 * var(--mobile-reference-height))}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile :is([data-number-name="Number - Bottom Left"],[data-number-name="Number - Bottom Right"]){top:calc(var(--mobile-number-y) / 730 * var(--mobile-reference-height) + var(--mobile-bottom-offset,0px))}
+}
+
+/* Mobile zones: allow the complete composition to scroll on short viewports. */
+@media(max-width:600px){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro{--mobile-zone-title-size:min(64px,calc((100vw - 44px)*0.2133333333));--mobile-zone-top:clamp(160px,46.9333333333vw,176px);padding-top:var(--mobile-zone-top);min-height:calc(var(--mobile-zone-top) + var(--mobile-zone-title-size)*2.5 + 8px + 66px + 240px)}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number{top:var(--mobile-zone-y,calc(var(--mobile-number-y) / 730 * var(--mobile-reference-height)))}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-opening{height:calc(var(--mobile-zone-intro-height,calc(100svh - var(--listing-chrome-height,122px))) + var(--listing-scroll-distance,min(60svh,480px)) - var(--mobile-handoff,0px))}
+ .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro{top:calc(var(--listing-preview-bar-height,0px) - var(--mobile-intro-overflow,0px))}
+}
+
+/* Desktop decorative zones only; reference percentages remain the no-JS fallback. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-1{top:var(--desktop-zone-y,5.079007%)}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-2{top:var(--desktop-zone-y,4.514673%)}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-3{top:var(--desktop-zone-y,10.158014%)}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-5{top:var(--desktop-zone-y,73.1707317073%)}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-6{top:var(--desktop-zone-y,57.562077%)}
+ .v2-site:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-7{top:var(--desktop-zone-y,73.363431%)}
+}
+
+/* Featured Moses: original portrait crop; visual CTA has no navigation yet. */
+.v2-site:has(.v2-list-intro) .v2-feature[data-story-pending] .v2-feature-link{cursor:default}
+.v2-site:has(.v2-list-intro) .v2-feature[data-story-pending] .v2-feature-image-frame>img{object-position:50% 24%}
+
+/* Moses name: measured 32px text 236.55px; 40px text 287.28px.
+   Existing gutters + padding consume 92px. Reserve 8px before using 40px. */
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2{font:var(--type-heading-md-bold);letter-spacing:var(--tracking-md);max-width:none}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link>div{padding-inline:min(24px,calc((100vw - 282px)/2))}
+}
+@media(min-width:388px) and (max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2{font:700 40px/56px var(--font-heading);letter-spacing:-1.6px}
+}
+
+/* Keep the mobile collection above the releasing sticky Intro, like Featured Story. */
+@media(max-width:600px){
+ .v2-site:has(.v2-list-intro) .v2-collection{position:relative;z-index:2}
+}
+
+/* Desktop Featured Story: restore the confirmed 48px vertical panel padding. */
+@media(min-width:1024px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial .v2-feature-link>div{padding-top:48px;padding-bottom:48px}
+}
+
+/* Content-width-driven Moses band; mobile <=600px remains untouched.
+   Full reference: 754:558 tracks, 33px overlap, 48/64/32px padding.
+   Compact: 64% image share, 80px overlap and 12/16/16px padding.
+   Fixed name styles switch only when measured text fits with >=8px spare width. */
+@media(min-width:601px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending]{container-type:inline-size;container-name:thh-feature-moses}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link{--feature-overlap:clamp(33px,calc(123.877342419080px + -8.006814310051cqw),80px);display:grid;grid-template-columns:minmax(0,max(57.469512195122%,calc(69.196470270495px + 51.372906884946%))) minmax(0,1fr);gap:0;align-items:center}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link>div{align-self:center;min-width:0;min-height:0;width:auto;margin:0 0 0 calc(-1 * var(--feature-overlap));padding:clamp(12px,calc(-21.608177172061px + 6.132879045997cqw),48px) clamp(16px,calc(1.063032367973px + 2.725724020443cqw),32px) clamp(12px,calc(-21.608177172061px + 6.132879045997cqw),48px) clamp(16px,calc(-28.810902896082px + 8.177172061329cqw),64px)}
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2{font:var(--type-heading-md-bold);letter-spacing:var(--tracking-md);max-width:none}
+}
+@container thh-feature-moses (min-width:926px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2{font:var(--type-heading-lg-bold);letter-spacing:var(--tracking-lg)}
+}
+@container thh-feature-moses (min-width:1134px){
+ .v2-site:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2{font:var(--type-heading-xl-bold);letter-spacing:var(--tracking-xl)}
+}
+
+/* Tablet/desktop collection follows the same foreground layer as Featured Story. */
+@media(min-width:601px){
+ .v2-site:has(.v2-list-intro) .v2-collection{position:relative;z-index:2}
 }
 
 
