@@ -61,3 +61,12 @@
     gap: 4px;
   }
 }
+
+/* Phone: a name with one very long word gets smaller instead of running off the screen.
+   Words of up to 7 letters keep the design's 48px. */
+@media(max-width:600px){
+ .lee-story .lee-hero .lee-identity h1{font-size:min(48px,calc(min(280px,100vw - 48px) / (.75 * var(--name-word,1))))}
+}
+/* Sub-headings in stories with a gallery line up with the text column. */
+.jason-basic-story.anniversary-article-v2 .ab2-quiet-run>.v2-block-subheadline{box-sizing:border-box;width:calc(100% - 48px);max-width:var(--jason-content);margin:0 auto;padding:0}
+.jason-basic-story.anniversary-article-v2 .ab2-quiet-run>.v2-block-subheadline h2{margin:0;font-weight:700}

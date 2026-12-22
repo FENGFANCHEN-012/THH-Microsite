@@ -7,13 +7,15 @@
 import {useEffect, useRef, type MouseEvent} from 'react'
 import {Listing} from './v2/Listing'
 import {BasicAnniversaryV2} from './basic/BasicAnniversaryPage'
-import {JasonStory, LeeChengLohStory, ClementNeoStory, BobbyCheongStory} from './people/PeopleStories'
-import {STORY_TEMPLATE_PATH, JASON_PATH, LEE_PATH, CLEMENT_PATH, BOBBY_PATH, TEMPLATE_PREVIEW} from './routes'
+import {StoryPage} from './people/StoryPage'
+import {findStory} from '../content/stories'
+import {STORY_TEMPLATE_PATH, TEMPLATE_PREVIEW} from './routes'
 import './stories.css'
 import './stories-site.css'
 
 export default function StoriesPages({path, onNavigate}: {path: string; onNavigate: (path: string) => void}) {
   const root = useRef<HTMLDivElement>(null)
+  const story = findStory(path)
 
   useEffect(() => {
     document.documentElement.classList.add('js-enabled') // Make CSS gates scroll effects on this class
@@ -41,10 +43,7 @@ export default function StoriesPages({path, onNavigate}: {path: string; onNaviga
     <div ref={root} className="stories-page" onClick={handleClick}>
       {TEMPLATE_PREVIEW && path === STORY_TEMPLATE_PATH
         ? <BasicAnniversaryV2 />
-        : path === JASON_PATH ? <JasonStory key={path} />
-        : path === LEE_PATH ? <LeeChengLohStory key={path} />
-        : path === CLEMENT_PATH ? <ClementNeoStory key={path} />
-        : path === BOBBY_PATH ? <BobbyCheongStory key={path} />
+        : story ? <StoryPage key={path} story={story} />
         : <div className="v2-site listing-launch"><main id="v2-main"><Listing /></main></div>}
     </div>
   )

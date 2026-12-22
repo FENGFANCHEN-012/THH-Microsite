@@ -1,0 +1,45 @@
+{
+  "status": "published",
+  "order": 2,
+  "name": "Clement Neo",
+  "daysFree": 600,
+  "categories": [
+    "Family & Relationships"
+  ],
+  "description": "My life was restored and hope renewed.",
+  "photo": {
+    "file": "/media/stories/Clement-Neo.webp",
+    "alt": "Clement Neo standing outdoors beside leafy trees.",
+    "focus": "50% 24%",
+    "cardFocus": "50% 22%"
+  },
+  "related": [
+    "lee-cheng-loh",
+    "jason-gwee",
+    "bobby-cheong"
+  ],
+  "content": [
+    {
+      "type": "text",
+      "text": "Clement was only fifteen when he started taking drugs after joining a gang. It became a lifelong addiction, leading to five prison sentences and thirteen years behind bars. Despite this, his parents continued to hope that he would be able to rebuild his life."
+    },
+    {
+      "type": "text",
+      "text": "In 2025, Clement entered The Helping Hand, taking his first steps towards rebuilding his life. Through healthy daily routines, Bible study and morning devotions, he gradually found stability, renewed strength and a deeper faith to guide him forward."
+    },
+    {
+      "type": "photo",
+      "file": "/media/stories/Clement-Neo.webp",
+      "alt": "Clement Neo standing outdoors beside leafy trees.",
+      "focus": "50% 22%"
+    },
+    {
+      "type": "text",
+      "text": "The Helping Hand is like family to me. It is more than a community. It is a place where we walk alongside one another, care for each other and face life’s challenges together. I have also come to understand the importance of family in a way I never did before. Losing my mother recently brought deep regret for the years I failed to be the son I should have been. I cannot change the past, but I can choose how I live today. With my father still by my side, I want to make every moment count, to be present for him, care for him and honour him while I still can."
+    },
+    {
+      "type": "text",
+      "text": "Clement is currently working at The Helping Hand (THH) while pursuing a course in Business Studies, taking meaningful steps towards building a brighter future."
+    }
+  ]
+}

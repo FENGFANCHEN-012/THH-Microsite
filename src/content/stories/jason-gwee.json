@@ -1,0 +1,94 @@
+{
+  "status": "published",
+  "order": 1,
+  "name": "Jason Gwee",
+  "title": "A Second Chance to Serve Others",
+  "daysFree": 5840,
+  "categories": [
+    "New Beginnings",
+    "Work & Purpose",
+    "Community & Belonging"
+  ],
+  "description": "From resident to chaplaincy: a journey of redemption and giving back.",
+  "heroDescription": "From resident to chaplaincy, a journey of redemption and giving back.",
+  "photo": {
+    "file": "/media/jason/jason-speaking-2560.webp",
+    "alt": "Jason Gwee speaking into a microphone, standing behind a music stand.",
+    "focus": "50% 42%",
+    "phoneFocus": "68% 50%",
+    "cardFocus": "50% 50%"
+  },
+  "related": [
+    "lee-cheng-loh",
+    "clement-neo",
+    "bobby-cheong"
+  ],
+  "content": [
+    {
+      "type": "text",
+      "text": "Sometimes, the greatest testimony of a transformed life is the ability to help others find their way to a new beginning."
+    },
+    {
+      "type": "text",
+      "text": "Jason Gwee's journey with The Helping Hand spans many years, marked by struggles, setbacks and, ultimately, a renewed sense of purpose."
+    },
+    {
+      "type": "text",
+      "text": "His association with The Helping Hand began as a resident in 1997. After leaving the organisation in 2009, Jason went through another difficult chapter in his life, which eventually led to imprisonment in 2010. When he was released in 2011, he made a conscious decision to turn his life around."
+    },
+    {
+      "type": "text",
+      "text": "Determined to make a lasting change, Jason began rebuilding his life. He stayed away from his former ways, became involved in prison ministry as a volunteer, and found opportunities to encourage others who were going through similar struggles."
+    },
+    {
+      "type": "text",
+      "text": "Then, in 2018, an unexpected invitation opened a new chapter in his life. During a visit, The Helping Hand's then Executive Director asked if he would consider returning to the organisation. This time, however, it would be in a very different capacity – to serve and support residents as a Chinese-speaking Chaplain."
+    },
+    {
+      "type": "text",
+      "text": "Jason did not make the decision immediately. He asked for three months to reflect and pray. With encouragement and guidance from his church, he eventually felt led to return. He saw the invitation not merely as an opportunity to serve, but as a chance given by God to continue learning, helping others and growing in his own faith."
+    },
+    {
+      "type": "gallery",
+      "photos": [
+        {
+          "file": "/media/jason/jason-guitar.webp",
+          "alt": "Jason Gwee with an acoustic guitar at a microphone, with other musicians behind him."
+        },
+        {
+          "file": "/media/jason/jason-speaking-2560.webp",
+          "alt": "Jason Gwee speaking into a microphone, standing behind a music stand."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Since returning in 2018, Jason has served as Assistant Chaplain, a role he has faithfully carried out for the past eight years. Having once walked the same path as the residents he now serves, he understands their struggles and the challenges of starting over. His own experience allows him to offer not just spiritual guidance, but also hope and the assurance that change is possible."
+    },
+    {
+      "type": "text",
+      "text": "Looking back, Jason describes his greatest transformation as the freedom to live without fear or constantly looking over his shoulder. Today, he enjoys a more meaningful life, spending time with his family and children, while embracing a renewed purpose in serving others."
+    },
+    {
+      "type": "photo",
+      "file": "/media/jason/jason-portrait-clean.webp",
+      "alt": "Jason Gwee seated in a dark The Helping Hand polo shirt against a pale wall."
+    },
+    {
+      "type": "text",
+      "text": "For Jason, this transformation is not something he could have achieved through his own strength alone. He is quick to acknowledge that it is through God's grace and his faith in Jesus Christ that he has been given a new life."
+    },
+    {
+      "type": "text",
+      "text": "His message to those who may feel trapped in a cycle of relapse, uncertainty or repeated setbacks is simple yet powerful:"
+    },
+    {
+      "type": "quote",
+      "text": "It is never too late to turn back to God. He is always there, waiting for you. No matter how many times you have fallen, you can always return to Him and begin again."
+    },
+    {
+      "type": "text",
+      "text": "From a resident seeking a second chance to a Helper offering hope to others, Jason's journey reflects the heart of The Helping Hand's mission – restoring lives, renewing hope and transforming those who were once helped into people who can help others."
+    }
+  ]
+}

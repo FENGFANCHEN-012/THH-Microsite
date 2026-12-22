@@ -8,14 +8,15 @@ import {StoryHero} from '../people/StoryHero';
 import '../people/people.css';
 import './master-template.css';
 import type {Article,ContentBlock} from './schema';
-import {STORIES_PATH,JASON_PATH} from '../routes';
+import {STORIES_PATH} from '../routes';
+import {storyPath} from '../../content/stories';
 import type {BasicRecommendation} from './RelatedStories';
 // The Make uses Lee's portrait as a temporary hero photo here; name and copy are placeholders.
 const basicArticle={...snapshot.article,hero:{src:'/media/stories/Lee-Cheng-Loh.webp',width:1600,height:2133,alt:'Temporary portrait photograph for the template; the displayed name and story copy are placeholders.'}} as Article;
 const anniversaryRelatedPhotos=snapshot.relatedPhotos;
 const basicRecommendations:BasicRecommendation[]=[
  {id:'nadia',title:'Making room for a different tomorrow.',description:'Nadia discovers the room that smaller promises and honest conversations can leave for tomorrow.',image:{src:'/media/anniversary/thh-20.webp',width:1701,height:733,alt:'People talking around a table during a community activity.'}},
- {id:'jason',href:JASON_PATH,title:'A journey of giving back.',description:'Jason reflects on his journey of recovery, finding purpose through his work and building a new chapter in life.',image:{src:'/media/anniversary/thh-14.webp',width:1165,height:776,alt:'Two people behind a striped stall canopy at an outdoor event.'}},
+ {id:'jason',href:storyPath('jason-gwee'),title:'A journey of giving back.',description:'Jason reflects on his journey of recovery, finding purpose through his work and building a new chapter in life.',image:{src:'/media/anniversary/thh-14.webp',width:1165,height:776,alt:'Two people behind a striped stall canopy at an outdoor event.'}},
  {id:'belonging',title:'Finding a place to belong.',description:'Through friendship, support and shared experiences, a new sense of belonging begins to take shape.',image:{src:'/media/anniversary/thh-11.webp',width:1145,height:697,alt:'People seated together around a red table at a gathering.'}}
 ];
 export type Composition={mode:'quiet'|'photographic'|'reflective';width?:'reading'|'wide'|'immersive'};

@@ -1,9 +1,7 @@
-/* Individual story pages, copied from the Figma Make prototype (Story Listing — Basic Template
-   (Latest), Dec 2026) in its import order: basic/simplified-story-hero.css, lee/lee-story.css,
-   jason/jason-hero.css, clement/clement-story.css, bobby/bobby-story.css, jason/jason.css.
-   Every rule is already scoped to a page class (.lee-story, .clement-story, .bobby-story,
-   .jason-basic-story). Left out: jason.css rules for the old .ab4-hero / .ab2-hero-* hero, which
-   the new Jason page no longer renders (it uses the shared .lee-hero). */
+/* Story pages, from the Figma Make prototype (Story Listing - Basic Template (Latest), Dec 2026).
+   .lee-story = the standard arrangement, .jason-basic-story = stories with a gallery; the names are
+   the Make's, every person uses them. How a photo is cropped comes from the story file
+   (--hero-focus, --hero-focus-phone, --photo-focus), never from rules for one person. */
 
 /* ---- basic/simplified-story-hero.css ---- */
 .lee-story .lee-hero[data-simplified][data-motion]{--simple-x:clamp(24px,8.333333vw,120px)}
@@ -22,7 +20,7 @@
 .lee-story .lee-hero{--lee-runway:0px;--lee-zoom:0;--lee-fade:0;--lee-reveal:0;position:relative;height:calc(100svh + var(--lee-runway));margin:0}
 .lee-story .lee-hero-frame{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .lee-story .lee-hero-image,.lee-story .lee-hero-overlay{position:absolute;inset:0;width:100%;height:100%}
-.lee-story .lee-hero-image{object-fit:cover;object-position:50% 28%;filter:grayscale(1)}
+.lee-story .lee-hero-image{object-fit:cover;object-position:var(--hero-focus,50% 25%);filter:grayscale(1)}
 .lee-story .lee-hero-overlay{background:rgb(0 0 0 / .4)}
 .lee-story .lee-milestone{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:512px;max-width:calc(100% - 48px);display:flex;flex-direction:column;align-items:flex-start;color:#fff;font-family:var(--font-body)}
 .lee-story .lee-i-am,.lee-story .lee-days{font:400 24px/32px var(--font-body);letter-spacing:0;opacity:calc(1 - var(--lee-fade))}
@@ -37,7 +35,7 @@
 .lee-story .lee-body p{margin:0 0 10px}.lee-story .lee-body p:last-child{margin-bottom:0}
 .lee-story .lee-body-image{padding:10px 0}
 .lee-story .lee-body-image .v2-photo{margin:0;max-width:none}
-.lee-story .lee-body-image .v2-photo img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:50% 35%;filter:none}
+.lee-story .lee-body-image .v2-photo img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:var(--photo-focus,50% 50%);filter:none}
 .lee-story .lee-quote{margin:0;padding:80px 24px;min-height:600px;display:flex;align-items:center;justify-content:center}
 .lee-story .lee-quote .v2-block{width:100%;max-width:1000px}
 .lee-story .lee-quote blockquote{max-width:1000px;margin:0}
@@ -51,7 +49,7 @@
  .lee-story .lee-identity h1{font-size:72px;line-height:96px}
 }
 @media(max-width:600px){
- .lee-story .lee-hero-image{object-position:52% 50%}
+ .lee-story .lee-hero-image{object-position:var(--hero-focus-phone,50% 50%)}
  .lee-story .lee-milestone{width:231px}
  .lee-story .lee-i-am,.lee-story .lee-days{font-size:16px;line-height:24px}
  .lee-story .lee-milestone strong{font-size:96px;line-height:112px;letter-spacing:-2.4px;transform:scale(calc(1 + .38 * var(--lee-zoom)))}
@@ -75,8 +73,6 @@
 @media(max-width:600px){
  .lee-story .lee-hero[data-motion=on] .lee-milestone{transform:translate(-50%,-50%) scale(calc(1 + .38 * var(--lee-zoom)))}
 }
-.lee-recommendation-crops.anniversary-basic-v2 .basic-recommendations img[src*="Clement"]{object-position:50% 22%}
-.lee-recommendation-crops.anniversary-basic-v2 .basic-recommendations img[src*="Bobby"]{object-position:50% 20%}
 @media(min-width:1024px){
  .lee-story .ab2-article .lee-body{max-width:848px}
  .lee-story.anniversary-basic-v2 .ab2-article .ab2-reflective-run.lee-quote>.v2-block{max-width:800px}
@@ -88,50 +84,9 @@
 .lee-editorial-update.lee-story.anniversary-basic-v2 main .basic-recommendations{margin-top:0}
 
 /* ---- jason/jason-hero.css ---- */
-.jason-approved-hero .lee-hero-image{object-position:50% 42%;filter:grayscale(1)}
+.jason-approved-hero .lee-hero-image{filter:grayscale(1)}
 .jason-approved-hero .lee-hero[data-motion=on] .lee-milestone{opacity:calc(1 - .8 * var(--lee-fade))}
-@media(max-width:600px){
- .jason-approved-hero .lee-hero-image{object-position:68% 50%}
-}
 .jason-basic-story .ab2-article .jason-approved-hero .lee-hero-image{filter:grayscale(1)}
-
-/* ---- clement/clement-story.css ---- */
-.clement-story .ab2-article .lee-hero .lee-hero-image{object-position:50% 24%}
-.clement-story .lee-milestone{width:max-content;max-width:calc(100% - 48px)}
-.clement-story.anniversary-basic-v2 .basic-recommendations img[src*="Lee"]{object-position:50% 27%}
-.clement-story.anniversary-basic-v2 .basic-recommendations img[src*="Jason"]{object-position:50% 50%}
-.clement-story.anniversary-basic-v2 .basic-recommendations img[src*="Bobby"]{object-position:50% 20%}
-@media(max-width:600px){
- .clement-story .ab2-article .lee-hero .lee-hero-image{object-position:50% 50%}
-}
-.clement-story .lee-hero[data-motion=on] .lee-milestone{opacity:calc(1 - .7 * var(--lee-fade))}
-.clement-story .ab2-article .lee-body-image .v2-photo img{object-position:50% 22%}
-.clement-story.anniversary-basic-v2 main .basic-recommendations{margin-top:38px}
-.clement-story .ab2-article .lee-body{padding-top:48px}
-@media(max-width:600px){
- .clement-story .lee-identity p{width:calc(100vw - 32px);max-width:none;min-height:56px;white-space:normal}
-}
-.clement-editorial-update.clement-story.anniversary-basic-v2 .ab2-article .ab2-story-content{display:grid;gap:24px;padding:48px 0}
-.clement-editorial-update.clement-story .ab2-article .lee-body{width:100%;padding-block:0}
-.clement-editorial-update.clement-story .ab2-article .ab2-story-content>.ab2-reflective-run.lee-quote{margin-block:0}
-.clement-editorial-update.clement-story.anniversary-basic-v2 main .basic-recommendations{margin-top:0}
-
-/* ---- bobby/bobby-story.css ---- */
-.bobby-story .ab2-article .lee-hero .lee-hero-image{object-position:50% 23%}
-.bobby-story .ab2-article .lee-body{padding-top:48px}
-.bobby-story.anniversary-basic-v2 main .basic-recommendations{margin-top:38px}
-.bobby-story .ab2-article .lee-body-image .v2-photo img{object-position:50% 20%}
-.bobby-story.anniversary-basic-v2 .basic-recommendations img[src*="Lee"]{object-position:50% 27%}
-.bobby-story.anniversary-basic-v2 .basic-recommendations img[src*="Jason"]{object-position:50% 50%}
-.bobby-story.anniversary-basic-v2 .basic-recommendations img[src*="Clement"]{object-position:50% 22%}
-@media(max-width:600px){
- .bobby-story .ab2-article .lee-hero .lee-hero-image{object-position:50% 50%}
-}
-.bobby-story .lee-hero[data-motion=on] .lee-milestone{opacity:calc(1 - .65 * var(--lee-fade))}
-.bobby-editorial-update.bobby-story.anniversary-basic-v2 .ab2-article .ab2-story-content{display:grid;gap:24px;padding:48px 0}
-.bobby-editorial-update.bobby-story .ab2-article .lee-body{width:100%;padding-block:0}
-.bobby-editorial-update.bobby-story .ab2-article .ab2-story-content>.ab2-reflective-run.lee-quote{margin-block:0}
-.bobby-editorial-update.bobby-story.anniversary-basic-v2 main .basic-recommendations{margin-top:0}
 
 /* ---- jason/jason.css ---- */
 .jason-basic-story.anniversary-article-v2{--jason-content:1000px;--jason-gutter:24px}
@@ -141,7 +96,7 @@
 .jason-basic-story.anniversary-article-v2 .ab2-story-content{padding-top:56px}
 .jason-basic-story.anniversary-article-v2 .ab2-quiet-run{box-sizing:border-box;width:calc(100% - 48px);max-width:var(--jason-content);margin-inline:auto}
 .jason-basic-story.anniversary-article-v2 .ab2-photographic-run.ab2-width-wide{box-sizing:border-box;width:calc(100% - 48px);max-width:var(--jason-content);margin-inline:auto}
-.jason-basic-story.anniversary-article-v2 .ab2-photographic-run .v2-photo img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:center}
+.jason-basic-story.anniversary-article-v2 .ab2-photographic-run .v2-photo img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:var(--photo-focus,50% 50%)}
 .jason-basic-story.anniversary-article-v2 .ab2-story-content>.ab2-run.ab2-reflective-run{box-sizing:border-box;min-height:600px;display:flex;align-items:center;padding:80px 24px}
 .jason-basic-story.anniversary-article-v2 .ab2-reflective-run>.v2-block{width:100%;max-width:var(--jason-content)}
 .jason-basic-story.anniversary-article-v2 .ab2-reflective-run blockquote{margin:0;gap:0}
@@ -184,9 +139,6 @@
  .jason-basic-story.anniversary-article-v2 .basic-recommendations::before{left:24px;right:24px}
 }
 .jason-basic-story.anniversary-article-v2 .basic-recommendation-link{display:block;color:inherit;text-decoration:none}
-.jason-basic-story.anniversary-article-v2 .basic-recommendations img[src*="Lee"]{object-position:50% 27%}
-.jason-basic-story.anniversary-article-v2 .basic-recommendations img[src*="Clement"]{object-position:50% 22%}
-.jason-basic-story.anniversary-article-v2 .basic-recommendations img[src*="Bobby"]{object-position:50% 20%}
 .jason-basic-story.anniversary-article-v2 .ab2-story-content{display:grid;gap:24px;padding:48px 0}
 .jason-basic-story.anniversary-article-v2 .ab2-story-content>.ab2-quiet-run,
 .jason-basic-story.anniversary-article-v2 .ab2-quiet-run>.v2-block-paragraph{display:contents}
@@ -208,13 +160,13 @@
  .jason-basic-story.anniversary-article-v2{--jason-content:800px}
  .jason-basic-story.anniversary-article-v2 .ab2-quiet-run .v2-block-paragraph p{max-width:800px}
 }
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery{box-sizing:border-box;width:100%;margin:0;padding:12px 0;display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:0}
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px;width:100%;height:auto;margin:0;padding:10px}
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid>button{display:block;position:relative;grid-column:auto;grid-row:auto;box-sizing:border-box;min-width:0;width:100%;height:auto;aspect-ratio:385/461;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid>button>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:0}
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid>button>span,
-.jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-description{display:none}
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery{box-sizing:border-box;width:100%;margin:0;padding:12px 0;display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:0}
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px;width:100%;height:auto;margin:0;padding:10px}
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid>button{display:block;position:relative;grid-column:auto;grid-row:auto;box-sizing:border-box;min-width:0;width:100%;height:auto;aspect-ratio:385/461;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid>button>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:0}
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid>button>span,
+.jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-description{display:none}
 @media(max-width:600px){
- .jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid{gap:12px;margin:0;padding:0}
- .jason-basic-story.anniversary-article-v2 #jason-serving .v2-gallery-grid>button{aspect-ratio:165/197}
+ .jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid{gap:12px;margin:0;padding:0}
+ .jason-basic-story.anniversary-article-v2 .ab2-story-content:not(#_) .ab2-photographic-run .v2-gallery-grid>button{aspect-ratio:165/197}
 }

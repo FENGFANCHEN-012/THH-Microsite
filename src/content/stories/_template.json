@@ -1,0 +1,38 @@
+{
+  "status": "draft",
+  "name": "REPLACE full name",
+  "daysFree": 365,
+  "categories": [
+    "New Beginnings"
+  ],
+  "description": "REPLACE one line, 120 characters at most.",
+  "photo": {
+    "file": "/media/stories/REPLACE-name.jpg",
+    "alt": "REPLACE what the photo shows",
+    "focus": "50% 25%"
+  },
+  "content": [
+    {
+      "type": "quote",
+      "text": "REPLACE quote, or delete this block."
+    },
+    {
+      "type": "text",
+      "text": "REPLACE first paragraph."
+    },
+    {
+      "type": "text",
+      "text": "REPLACE second paragraph."
+    },
+    {
+      "type": "photo",
+      "file": "/media/stories/REPLACE-name.jpg",
+      "alt": "REPLACE what the photo shows",
+      "focus": "50% 25%"
+    },
+    {
+      "type": "text",
+      "text": "REPLACE last paragraph."
+    }
+  ]
+}

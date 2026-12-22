@@ -1,9 +1,3 @@
-import {anniversaryBasicArticle,anniversaryEnhancedArticle} from './anniversaryArticles';
-// Prototype-only placeholders, keyed by story ID for stable refreshes/filtering.
-// Replace individual entries with confirmed figures as contributor data arrives.
-export const listingPlaceholderDaysFree:Readonly<Record<string,number>>={sam:912,'planned-4':365,'planned-5':730,'planned-6':1095,'planned-7':1825,'planned-8':2190,'planned-9':547,'planned-10':3285,'planned-11':1460,'planned-12':2555,'planned-13':438,'planned-14':1278,'planned-15':2920,'planned-16':912,'planned-17':1643,'planned-18':4015,'planned-19':638,'planned-20':2008,'planned-21':3103,'planned-22':1186,'planned-23':2373,'planned-24':821,'planned-25':3650,'planned-26':1552,'planned-27':2738,'planned-28':456,'planned-29':1916,'planned-30':3468,'planned-31':1004,'planned-32':2281,'planned-33':1369,'planned-34':4198,'planned-35':1825,'planned-36':730,'planned-37':2646,'planned-38':1095,'planned-39':3833,'planned-40':547};
-// Confirmed article values always take precedence over placeholders.
-export const listingDaysFree:Readonly<Record<string,number|undefined>>={...listingPlaceholderDaysFree,journey:anniversaryBasicArticle.daysFree,nadia:anniversaryEnhancedArticle.daysFree};
 export type MosaicTile={column:number;row:number;columns:number;rows:number;tabletColumn:number;tabletRow:number;tabletColumns:number};
 type DesktopMosaicSlot={column:number;row:number;columns:number;rows:number;size:'L'|'M'|'S'};
 export type DesktopMosaicTile=DesktopMosaicSlot&{left:number;top:number;width:number;height:number};

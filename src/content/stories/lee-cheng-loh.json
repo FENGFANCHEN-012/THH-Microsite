@@ -1,0 +1,51 @@
+{
+  "status": "published",
+  "order": 3,
+  "name": "Lee Cheng Loh",
+  "daysFree": 7665,
+  "categories": [
+    "Family & Relationships"
+  ],
+  "description": "I have hope and purpose!",
+  "listingDescription": "I found hope and purpose!",
+  "photo": {
+    "file": "/media/stories/Lee-Cheng-Loh.webp",
+    "alt": "Lee Cheng Loh standing outdoors with his arms folded.",
+    "focus": "50% 28%",
+    "phoneFocus": "52% 50%",
+    "cardFocus": "50% 27%"
+  },
+  "related": [
+    "clement-neo",
+    "jason-gwee",
+    "bobby-cheong"
+  ],
+  "content": [
+    {
+      "type": "quote",
+      "text": "My Church helped me persevere and restore my relationships with my family."
+    },
+    {
+      "type": "text",
+      "text": "Trouble with the law for Cheng Loh began in childhood, followed by repeated imprisonment and involvement in selling drugs. He spent much of his time away from his family and wanted to make a positive change when he was released but struggled to make it last."
+    },
+    {
+      "type": "text",
+      "text": "In 2005, he arrived at The Helping Hand where he was welcomed with kindness and acceptance from church volunteers. He realised that change meant giving things up like smoking, drinking, gambling and the friendships that drew him towards his former life."
+    },
+    {
+      "type": "photo",
+      "file": "/media/stories/Lee-Cheng-Loh.webp",
+      "alt": "Lee Cheng Loh standing outdoors with his arms folded.",
+      "focus": "50% 35%"
+    },
+    {
+      "type": "text",
+      "text": "Today, Cheng Loh enjoys his life with his wife, daughters, and the home they share. When he goes out with his daughter, she still holds his hand and keeps him updated on her life - a closeness that he continues to be grateful for."
+    },
+    {
+      "type": "text",
+      "text": "He expresses his gratitude by looking out for newer residents, sharing his experiences and offering encouragement where he can."
+    }
+  ]
+}

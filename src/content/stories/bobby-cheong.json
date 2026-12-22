@@ -1,0 +1,46 @@
+{
+  "status": "published",
+  "order": 4,
+  "name": "Bobby Cheong",
+  "fullName": "Bobby Cheong Kum Tin",
+  "daysFree": 8760,
+  "categories": [
+    "Community & Belonging"
+  ],
+  "description": "Never walk alone.",
+  "photo": {
+    "file": "/media/stories/Bobby-Cheong.webp",
+    "alt": "Bobby Cheong standing outdoors with his hands clasped.",
+    "focus": "50% 23%",
+    "cardFocus": "50% 20%"
+  },
+  "related": [
+    "lee-cheng-loh",
+    "jason-gwee",
+    "clement-neo"
+  ],
+  "content": [
+    {
+      "type": "text",
+      "text": "To this day, Bobby vividly remembers his mother crouching on the floor, picking up the coins his sister had thrown at him. It was Chinese New Year, and he had once again asked his family for money to feed his addiction. Years of addiction had brought pain and disappointment to his family, yet his mother never stopped caring for him. However, his sisters detested him. He felt hurt and bitter towards his sister, unable to look beyond what he saw as rejection."
+    },
+    {
+      "type": "text",
+      "text": "In 2002, he returned where a new chapter of hope and transformation began. Over time, THH also became a place of belonging, where Bobby formed lasting friendships and found a supportive community. After two years, he returned to THH as a staff helper and stayed on."
+    },
+    {
+      "type": "photo",
+      "file": "/media/stories/Bobby-Cheong.webp",
+      "alt": "Bobby Cheong standing outdoors with his hands clasped.",
+      "focus": "50% 20%"
+    },
+    {
+      "type": "text",
+      "text": "He is married and shares a home with his wife and two sisters. The family relationships once strained by addiction are now an important source of love, strength and stability."
+    },
+    {
+      "type": "text",
+      "text": "His story is not only one of freedom from addiction, but also of a family finding its way back to one another. Today, he has been free from drugs for 24 years."
+    }
+  ]
+}

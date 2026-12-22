@@ -17,3 +17,7 @@ npm run preview  # preview the build
 ```
 
 Stack: React 19, Vite, Tailwind CSS 4, TypeScript.
+
+## Adding a story
+
+One file per story in `src/content/stories/`, photos in `public/media/stories/`. Staff guide: [docs/ADD-A-STORY.md](docs/ADD-A-STORY.md). Rules for AI tools (Lovable reads them by itself): [AGENTS.md](AGENTS.md).
