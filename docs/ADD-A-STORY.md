@@ -58,6 +58,7 @@ Then press **Publish** in Lovable. The website does not change until you press i
 | Move the photo | `In the story of [name], the head is cut off [on the phone / on the card / in the story]. Change only the photo focus.` |
 | Change the photo | `In the story of [name], replace the photo with the attached one. Change nothing else.` |
 | Take a story off the website | `Set the story of [name] back to draft. Change nothing else.` Then press **Publish** |
+| Delete a story completely | `Delete the story of [name] and its photo. Change nothing else.` |
 
 ## Something wrong?
 

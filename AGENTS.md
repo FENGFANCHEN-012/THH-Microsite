@@ -7,7 +7,7 @@ are THH staff, not programmers. Most requests are "add a story". The design is f
 
 | Request | Files you may touch |
 | --- | --- |
-| Add, correct, publish or hide a story | `src/content/stories/<name>.json` and photos in `public/media/stories/` |
+| Add, correct, publish, hide or delete a story | `src/content/stories/<name>.json` and photos in `public/media/stories/` |
 | Anything else | Nothing yet. Say what you would change and ask first |
 
 A new story needs one JSON file and its photo, nothing else. The listing card, the filter, the page
@@ -71,6 +71,11 @@ one photo, use it both at the top and inside the story.
 
 Change only `status` to `"published"` or `"draft"`. Remind the user that the live site changes only
 after they press Publish in Lovable. Drafts show in the preview and are left out of the live site.
+
+## Delete a story
+
+Only when the user asks to delete that story by name. Delete its JSON file, its photos if no other
+story uses them, and its name from the `related` list of other stories. Then run `npm run build`.
 
 ## The design (for reference; do not change)
 
