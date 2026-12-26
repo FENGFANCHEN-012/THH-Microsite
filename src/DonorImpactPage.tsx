@@ -88,9 +88,9 @@ const PARTNERS = [
   { name: "Yong En Care Centre", role: "Community Engagement Partner" },
 ]
 
-// The partner quote block is kept in the code but hidden for now (THH request, 2026-12-18).
-// Set to true to show it again.
-const SHOW_PARTNER_QUOTE = false
+// Partner quote block: shown again after the UX QA of 2026-12-26 (its indicator stays hidden).
+// Set to false to hide it.
+const SHOW_PARTNER_QUOTE = true
 
 const PARTNER_QUOTES = [
   {

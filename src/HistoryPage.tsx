@@ -278,12 +278,17 @@ function MilestoneScene({
   )
 }
 
-function HistoryFinale() {
-  const ref = useRef<HTMLDivElement>(null)
-  const progress = useSectionProgress(ref)
+// Opacity of the three finale steps (years, "I AM 40", days): one after another as the user scrolls
+function finaleSteps(progress: number) {
   const first = Math.max(0, 1 - progress / 0.25)
   const second = Math.min(1, Math.max(0, (progress - 0.3) / 0.12)) * Math.max(0, 1 - Math.max(0, progress - 0.55) / 0.07)
   const third = Math.min(1, Math.max(0, (progress - 0.64) / 0.14))
+  return { first, second, third }
+}
+
+function HistoryFinale() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { first, second, third } = finaleSteps(useSectionProgress(ref))
 
   return (
     <div className="history-finale" ref={ref}>
@@ -339,6 +344,33 @@ const PHONE_TONE: Record<string, "white" | "light" | "photo"> = {
   "2027": "photo",
 }
 
+// Same scroll-driven sequence as the desktop finale, in the phone sizes
+function PhoneFinale() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { first, second, third } = finaleSteps(useSectionProgress(ref))
+  return (
+    <div className="tlm-finale" ref={ref}>
+      <div className="tlm-finale__sticky">
+        <div className="tlm-finale__years" style={{ opacity: first }}>
+          <strong>1987</strong>
+          <i aria-hidden="true" />
+          <strong>2027</strong>
+        </div>
+        <div className="tlm-finale__statement" style={{ opacity: second }}>
+          <span>All these years became</span>
+          <strong>I AM 40</strong>
+        </div>
+        <div className="tlm-finale__result" style={{ opacity: third }}>
+          <span>I AM</span>
+          <strong>14,600</strong>
+          <em>DAYS</em>
+          <p>Forty years are made of days.<br />Every day is made of people.</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function PhoneHistory() {
   const [activeIndex, setActiveIndex] = useState(0)
   const yearsRef = useRef<HTMLDivElement>(null)
@@ -372,6 +404,37 @@ function PhoneHistory() {
     return () => {
       active.disconnect()
       reveal.disconnect()
+    }
+  }, [])
+
+  // Photos open from a thin centre band as they scroll up the screen, like the desktop panels:
+  // closed while the photo's centre is at the bottom edge, fully open once it nears the middle
+  // (full-screen photos use a point nearer their top, so they are open by the time they fill the screen)
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const photos = Array.from(page.querySelectorAll<HTMLElement>(".tlm-expand"))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const screen = window.innerHeight
+      photos.forEach((photo) => {
+        const box = photo.getBoundingClientRect()
+        const centre = (box.top + Math.min(box.height / 2, screen * 0.35)) / screen
+        const reveal = Math.min(1, Math.max(0, (1 - centre) / 0.45))
+        photo.style.clipPath = `inset(${(1 - reveal) * 46}% ${(1 - reveal) * 10}%)`
+      })
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
     }
   }, [])
 
@@ -435,10 +498,10 @@ function PhoneHistory() {
             aria-labelledby={`journey-m-${milestone.year}-title`}
             key={milestone.year}
           >
-            {tone === "photo" && <img className="tlm-chapter__bg" src={milestone.image} alt={milestone.alt} />}
+            {tone === "photo" && <img className="tlm-chapter__bg tlm-expand" src={milestone.image} alt={milestone.alt} />}
             <div className="tlm-chapter__year tlm-reveal" aria-hidden="true">{milestone.year}</div>
             {tone !== "photo" && (
-              <div className="tlm-chapter__photo tlm-reveal">
+              <div className="tlm-chapter__photo tlm-expand">
                 <img src={milestone.image} alt={milestone.alt} loading="lazy" />
               </div>
             )}
@@ -451,23 +514,7 @@ function PhoneHistory() {
         )
       })}
 
-      <section className="tlm-finale">
-        <div className="tlm-finale__years tlm-reveal">
-          <strong>1987</strong>
-          <i aria-hidden="true" />
-          <strong>2027</strong>
-        </div>
-        <div className="tlm-finale__statement tlm-reveal">
-          <span>All these years became</span>
-          <strong>I AM 40</strong>
-        </div>
-        <div className="tlm-finale__result tlm-reveal">
-          <span>I AM</span>
-          <strong>14,600</strong>
-          <em>DAYS</em>
-          <p>Forty years are made of days.<br />Every day is made of people.</p>
-        </div>
-      </section>
+      <PhoneFinale />
     </div>
   )
 }
@@ -533,14 +580,14 @@ function DesktopHistory() {
     }
   }, [])
 
-  // Clicking a year scrolls the page to the point where that year's image is fully revealed
+  // Clicking a year lands before its image starts to open, so it only expands once the user scrolls
   const displayYear = (year: string) => {
     const index = YEARS.indexOf(year)
     const timeline = timelineRef.current
     if (index < 0 || !timeline) return
     const travel = timeline.offsetHeight - window.innerHeight
     const top = window.scrollY + timeline.getBoundingClientRect().top
-    window.scrollTo({ top: top + travel * ((index + REVEAL_END + 0.05) / YEARS.length), behavior: "auto" })
+    window.scrollTo({ top: top + travel * ((index + REVEAL_START / 2) / YEARS.length), behavior: "auto" })
   }
 
   const displayedMilestone = MILESTONES[displayedIndex]

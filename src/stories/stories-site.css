@@ -4,8 +4,8 @@
   background: #fff;
 }
 
-/* ---- Listing (Dec 2026 prototype): fixes needed for our fixed header and Georgia, which is
-   wider than the prototype's Arial. ---- */
+/* ---- Listing (Dec 2026 prototype): fixes needed for our fixed header, plus phone
+   title sizes that keep each heading on one line. ---- */
 
 /* The header offset is for the sticky intro only. Where the intro does not stick it is
    position:relative, and the same offset would push it down over the featured story. */
@@ -48,7 +48,7 @@
     letter-spacing: -0.8px;
   }
 
-  /* Largest size at which "40 Stories." stays on one line in Georgia. */
+  /* Largest size at which "40 Stories." safely stays on one line. */
   .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro {
     --mobile-zone-title-size: min(64px, calc((100vw - 44px) * 0.184));
   }

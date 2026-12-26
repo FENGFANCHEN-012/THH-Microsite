@@ -23,7 +23,7 @@
 
 .history-page .history-kicker {
   margin-bottom: 5rem;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   letter-spacing: 0;
@@ -37,7 +37,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(3.5rem, 10vw, 9rem);
   font-weight: 700;
   line-height: 1.39;
@@ -63,7 +63,7 @@
 .history-page .history-intro__copy {
   max-width: 52.8125rem;
   margin: 5rem auto 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   text-align: left;
@@ -83,7 +83,7 @@
 
 .history-page .history-opening-note span {
   max-width: 80rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 6rem;
@@ -99,7 +99,7 @@
   margin: 0;
   padding: 0 1.25rem;
   border-left: 1px solid #d9dee6;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   color: #282828;
@@ -119,7 +119,7 @@
 
 .history-page .history-timeline__nav-heading span,
 .history-page .history-timeline__nav-count {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   text-transform: none;
@@ -127,7 +127,7 @@
 }
 
 .history-page .history-timeline__nav-heading strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2rem;
   font-weight: 700;
   line-height: 3rem;
@@ -169,7 +169,7 @@
   position: absolute;
   top: 3.17rem;
   left: 11.8125rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(10rem, 21.7vw, 19.5rem);
   font-weight: 700;
   line-height: 1.28;
@@ -214,14 +214,14 @@
 }
 
 .tl-panel__heading span {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   color: #31599e;
 }
 
 .tl-panel__heading div {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 700;
   line-height: 1.33;
@@ -231,7 +231,7 @@
 
 .tl-panel__copy p {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   color: #282828;
@@ -267,7 +267,7 @@
   right: 2rem;
   bottom: 2rem;
   left: 2rem;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   color: #282828;
@@ -597,7 +597,7 @@
 /* ======================================================================
    Phone timeline (PhoneHistory, <= 767px) — Figma "Frame 148", 375 wide.
    A plain vertical page: 20px gutters, 3:2 photos, chapters ~90px top / 80px bottom padding.
-   Fonts stay Georgia (titles, years) + Inter (body) per the project design system.
+   All text is Arial (UX QA X01, Dec 2026).
    ====================================================================== */
 .tlm {
   --tlm-gutter: 1.25rem;
@@ -619,7 +619,7 @@
 }
 
 .tlm-kicker {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   text-transform: uppercase;
@@ -630,7 +630,7 @@
   display: flex;
   flex-direction: column;
   margin: 3.5rem 0 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   /* biggest size where "JOURNEY." still fits in 335px */
   font-size: min(14.4vw, 4.5rem);
   font-weight: 700;
@@ -640,7 +640,7 @@
 
 .tlm-hero__copy {
   margin: 6.5rem 0 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
 }
@@ -653,7 +653,7 @@
 
 .tlm-note h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1.4;
@@ -664,7 +664,7 @@
   margin: 5.5rem 0 0;
   padding-left: 1.25rem;
   border-left: 1px solid #c9d3e3;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
 }
@@ -683,7 +683,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .tlm-nav__heading span {
@@ -715,7 +715,7 @@
   padding: 0.25rem 0;
   border: 0;
   background: none;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   color: var(--tlm-blue);
@@ -748,7 +748,7 @@
 
 .tlm-chapter__year {
   position: relative;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 7rem;
   font-weight: 700;
   line-height: 1;
@@ -780,7 +780,7 @@
 
 .tlm-chapter__copy span {
   display: block;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   color: var(--tlm-blue);
@@ -788,7 +788,7 @@
 
 .tlm-chapter__copy h2 {
   margin: 1.25rem 0 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1.4;
@@ -798,7 +798,7 @@
 
 .tlm-chapter__copy p {
   margin: 2rem 0 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
 }
@@ -838,12 +838,23 @@
 
 /* finale: 1987 | 2027, then the I AM 40 statement and 14,600 days */
 .tlm-finale {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7rem;
-  padding: 9rem var(--tlm-gutter) 8rem;
+  height: 340vh;
+}
+
+.tlm-finale__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  place-items: center;
+  padding: 0 var(--tlm-gutter);
   text-align: center;
+}
+
+/* the three steps share one spot and cross-fade */
+.tlm-finale__sticky > * {
+  grid-area: 1 / 1;
 }
 
 .tlm-finale__years {
@@ -856,7 +867,7 @@
 .tlm-finale__years strong,
 .tlm-finale__statement strong,
 .tlm-finale__result strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 1;
@@ -875,7 +886,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .tlm-finale__statement span,

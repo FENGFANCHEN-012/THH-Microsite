@@ -7,7 +7,7 @@
 :where(.v2-site){
  --background-primary:#eaf0f9;--background-secondary:#fff;--text-primary:#272727;--text-secondary:#305a9b;--text-inverse:#fff;
  --border:color-mix(in srgb,var(--text-secondary) 22%,transparent);
- --font-heading:Georgia,'Times New Roman',serif;--font-body:Inter,Arial,Helvetica,sans-serif;
+ --font-heading:Arial, Helvetica, sans-serif;--font-body:Arial, Helvetica, sans-serif;
  --type-heading-xxl-bold:700 72px/96px var(--font-heading);--type-heading-xl-bold:700 56px/72px var(--font-heading);
  --type-heading-lg-bold:700 48px/64px var(--font-heading);--type-heading-lg-regular:400 48px/64px var(--font-heading);
  --type-heading-md-bold:700 32px/48px var(--font-heading);--type-heading-md-regular:400 32px/48px var(--font-heading);
@@ -90,7 +90,7 @@
 :where(.v2-site) .photo-tag,:where(.v2-site) .image-label,:where(.v2-site) .gallery-grid button>span{font:var(--type-body-xs-regular);letter-spacing:var(--tracking-body)}
 :where(.v2-site) .reveal-panel p{font:var(--type-body-md-regular);letter-spacing:var(--tracking-body)}:where(.v2-site) .panel-heading p{max-width:760px}
 :where(.v2-site) .site-header nav a,:where(.v2-site) .timeline-controls button,:where(.v2-site) .lightbox-top button,:where(.v2-site) .lightbox-bottom button,:where(.v2-site) .text-link,:where(.v2-site) .footer-bottom button{text-transform:uppercase;letter-spacing:var(--control-tracking)}
-/* Recording: white space, bold serif, monochrome photography, quiet pale-blue accents. */
+/* Recording: white space, bold headings, monochrome photography, quiet pale-blue accents. */
 :where(.v2-site){scroll-behavior:auto}:where(.v2-site){color:var(--text-primary)}:where(.v2-site) .site-header{background:white}:where(.v2-site) .demo-bar{background:var(--background-primary);border:0}:where(.v2-site) .hero.hero-full,:where(.v2-site) .hero-full .hero-media figcaption,:where(.v2-site) .hero-full .hero-copy,:where(.v2-site) .hero-footer{background:white}:where(.v2-site) .hero-full .hero-copy{padding-top:64px;padding-bottom:32px}:where(.v2-site) .hero h1{max-width:1080px}:where(.v2-site) .introduction{max-width:900px}:where(.v2-site) .intro-prose{max-width:690px!important}:where(.v2-site) .hero-summary{max-width:650px!important}
 :where(.v2-site) .hero img,:where(.v2-site) .text-media img,:where(.v2-site) .gallery-grid img,:where(.v2-site) .sticky-photo-stack img,:where(.v2-site) .mobile-step-image,:where(.v2-site) .progressive-image img,:where(.v2-site) .media-interlude img,:where(.v2-site) .zoom-image,:where(.v2-site) .panel-base,:where(.v2-site) .panel-photo,:where(.v2-site) .panel-slice,:where(.v2-site) .card-image img{filter:grayscale(1)}
 :where(.v2-site) img{height:auto}:where(.v2-site) .text-media figure img{height:auto;aspect-ratio:1.12}:where(.v2-site) .quote-section{background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-top:100px;padding-bottom:110px}:where(.v2-site) .quote-section blockquote{max-width:960px}:where(.v2-site) .quote-mark{height:62px}:where(.v2-site) .gallery{background:var(--background-primary)}:where(.v2-site) .gallery-grid img{height:360px}:where(.v2-site) .stats-section{background:white;color:var(--text-primary);border-block:1px solid var(--border)}:where(.v2-site) .stats-section .eyebrow{color:var(--text-secondary)}:where(.v2-site) .stats-grid{gap:36px}:where(.v2-site) .stats-grid>div{border-left:1px solid var(--border);padding-left:26px}:where(.v2-site) .stats-grid>div:first-child{border:0;padding-left:0}:where(.v2-site) .related-section{border-top:1px solid var(--border)}:where(.v2-site) .site-footer{background:var(--background-primary)}
@@ -534,7 +534,7 @@
 :where(.v2-site) .v2-story-grid,:where(.v2-site) .v2-story-row>ul{list-style:none;padding:0;margin:0;overflow-anchor:none}:where(.v2-site) .v2-story-row{margin:0 0 48px}:where(.v2-site) .v2-story-row>ul{display:flex;gap:32px;align-items:start}:where(.v2-site) .v2-story-row>ul>li{min-width:0;overflow-wrap:anywhere}:where(.v2-site) .v2-story-row[data-row-size="1"]>ul>li{flex-grow:0!important;flex-basis:calc(50% - 16px)!important}.v2-site .v2-story-grid h3,.v2-site .v2-related h3{font:var(--type-heading-sm-bold);letter-spacing:0;margin:16px 0 8px}.v2-site .v2-story-grid .v2-person{font:var(--type-body-sm-regular);margin-bottom:8px}.v2-site .v2-card-copy>p:not(.v2-person){font:var(--type-body-xs-regular)}:where(.v2-site) .v2-story-grid small,:where(.v2-site) .v2-related small{display:block;font:var(--type-body-xs-regular);color:var(--text-secondary);margin-top:12px}:where(.v2-site) .v2-mobile-only{display:none}:where(.v2-site) .v2-empty{padding-block:48px}:where(.v2-site) .v2-show-more{border:1px solid var(--text-secondary);padding:14px 24px;margin:8px 0 0;overflow-anchor:none}
 /* Shared current-page brand chrome: anniversary letters occupy distinct flow rows. */
 :where(.v2-site) .thh-header{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:14px 30px;background:#f5f5f5;border-bottom:1px solid var(--border);color:var(--text-secondary)}:where(.v2-site) .thh-identity{display:flex;align-items:center;gap:20px;flex-shrink:0}:where(.v2-site) .thh-wordmark{font:700 20px/28px var(--font-body);color:var(--text-secondary);white-space:nowrap}:where(.v2-site) .thh-wordmark strong{color:#bc0808}:where(.v2-site) .thh-tagline{display:block;color:var(--text-primary);font:var(--type-body-md-regular);margin-top:6px}
-:where(.v2-site) .thh-anniversary{display:grid;grid-template-rows:auto auto auto;width:max-content;color:var(--text-secondary);flex-shrink:0}:where(.v2-site) .thh-anniversary small{font:700 6px/8px var(--font-body);padding-left:20%}:where(.v2-site) .thh-anniversary b{display:block;font:700 64px/.82 Georgia;letter-spacing:-4px;padding-right:4px;background:linear-gradient(#19335b,#416bb3);background-clip:text;color:transparent}:where(.v2-site) .thh-anniversary em{justify-self:end;font:700 6px/8px var(--font-body);font-style:normal}
+:where(.v2-site) .thh-anniversary{display:grid;grid-template-rows:auto auto auto;width:max-content;color:var(--text-secondary);flex-shrink:0}:where(.v2-site) .thh-anniversary small{font:700 6px/8px var(--font-body);padding-left:20%}:where(.v2-site) .thh-anniversary b{display:block;font:700 64px/.82 Arial, Helvetica, sans-serif;letter-spacing:-4px;padding-right:4px;background:linear-gradient(#19335b,#416bb3);background-clip:text;color:transparent}:where(.v2-site) .thh-anniversary em{justify-self:end;font:700 6px/8px var(--font-body);font-style:normal}
 :where(.v2-site) .thh-header nav{display:flex;align-items:center;gap:36px;font:400 clamp(18px,1.9vw,30px)/1.3 var(--font-body)}:where(.v2-site) .thh-header nav>span,:where(.v2-site) .thh-header nav>a{white-space:nowrap}:where(.v2-site) .thh-header .thh-external{border:2px solid var(--text-secondary);border-radius:6px;padding:14px 20px;font-size:22px;margin-left:20px}:where(.v2-site) .thh-external>span[aria-hidden]{margin-left:10px}:where(.v2-site) .thh-menu-toggle{display:none}
 :where(.v2-site) .thh-footer{display:flex;align-items:center;flex-direction:column;gap:26px;padding:48px var(--page-gutter);margin-top:64px}:where(.v2-site) .thh-footer .thh-wordmark{font-size:28px;line-height:36px}:where(.v2-site) .thh-footer .thh-anniversary{min-width:228px;row-gap:4px}:where(.v2-site) .thh-footer .thh-anniversary b{font-size:184px;line-height:.84;letter-spacing:-10px;padding-right:10px}:where(.v2-site) .thh-footer .thh-anniversary small,:where(.v2-site) .thh-footer .thh-anniversary em{font-size:20px;line-height:24px}.v2-site .thh-footer p{font:var(--type-body-md-regular);text-align:center}
 /* Article shell and preserved photographic hero */
@@ -1341,7 +1341,7 @@
 
 /* ---- v2/development-tiles.css ---- */
 /* Refreshed Dec 2026 from the "Basic Template (Latest)" Make. Changed on the way in: its Arial
-   trial is mapped to our Georgia + Inter, and 44px sticky offsets use --site-header-h. */
+   trial is mapped to our Arial, and 44px sticky offsets use --site-header-h. */
 /* Development listing only: repeatable mosaic and number-to-story hover reveal. */
 .v2-site:has(.v2-list-intro) .v2-story-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:240px;gap:16px;align-items:stretch}
 .v2-site:has(.v2-list-intro) .v2-story-row,.v2-site:has(.v2-list-intro) .v2-story-row>ul{display:contents}
@@ -1669,7 +1669,7 @@ html:has(.v2-list-intro){scroll-behavior:smooth}
  .v2-site:has(.v2-list-intro) .v2-list-intro{--intro-display-size:min(208px,14.444444vw,calc(24svh - 8px));--intro-copy-gap:clamp(32px,calc(8svh - 24px),48px);--intro-top-space:clamp(24px,calc(8svh - 32px),40px);--intro-extra-gap:clamp(0px,calc((100svh - var(--listing-chrome-height,130px) - var(--intro-top-space) - 172px - var(--intro-display-size) - var(--intro-display-size) - var(--intro-copy-gap)) / 2),130px);height:auto;min-height:calc(100svh - var(--listing-chrome-height,130px));padding-block:var(--intro-top-space) 24px}
  .v2-site:has(.v2-list-intro) .v2-list-intro>.v2-label{flex:none;margin-bottom:24px}
  .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers){justify-content:center;flex:1 0 auto;padding-top:var(--intro-extra-gap)}
- .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1{position:static;inset:auto;width:100%;max-width:1136px;margin:0;translate:none;padding:0;flex:none;font-family:Georgia,serif;font-weight:700;font-size:var(--intro-display-size);line-height:1;letter-spacing:-2.4px;color:#272727;text-align:center}
+ .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>h1{position:static;inset:auto;width:100%;max-width:1136px;margin:0;translate:none;padding:0;flex:none;font-family:Arial, Helvetica, sans-serif;font-weight:700;font-size:var(--intro-display-size);line-height:1;letter-spacing:-2.4px;color:#272727;text-align:center}
  .v2-site:has(.v2-list-intro) .v2-list-intro>div:not(.v2-intro-numbers)>p{position:static;inset:auto;width:500px;max-width:100%;margin:calc(var(--intro-copy-gap) + var(--intro-extra-gap)) auto 0;flex:none}
  .v2-site:has(.v2-list-intro) .v2-discover{position:static;inset:auto;margin:32px 0 0;padding:0;flex:none}
 }
@@ -2269,7 +2269,7 @@ html:has(#story-listing:target){scroll-behavior:auto}
  .v2-site .thh-footer .thh-footer-credit-separator{display:none}
 }
 
-/* Both wordmark parts use the confirmed Inter Bold weight. */
+/* Both wordmark parts use the bold weight. */
 .v2-site .thh-footer .thh-wordmark strong{font-weight:inherit}
 
 /* Shared campaign header alignment; footer rules and artwork remain independent. */

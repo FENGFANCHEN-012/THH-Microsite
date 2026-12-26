@@ -87,8 +87,8 @@ The values live at the top of `src/stories/stories.css`. Use these if THH approv
 | Blue (links, quotes) | `#305A9B` |
 | Light blue background | `#EAF0F9` |
 | White background | `#FFFFFF` |
-| Headings, names, numbers, quotes | Georgia, bold |
-| All other text | Inter, regular |
+| Headings, names, numbers, quotes | Arial, bold |
+| All other text | Arial, regular |
 | Heading sizes (size/line) | 72/96, 56/72, 48/64, 32/48, 18/32 px |
 | Text sizes (size/line) | 18/26, 16/24, 14/22, 12/20 px |
 | Spacing steps | 4 8 12 16 20 24 32 40 48 64 72 80 120 128 px |

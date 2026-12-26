@@ -1,6 +1,6 @@
 /* Donor impact page — rebuilt from the Dec 2026 Figma update ("Desktop/donor impact", 1440px frame,
    and the "Mobile" frame). Sections pad 120px top/bottom and 80px left/right (1280px content).
-   Fonts follow the design system: Georgia for titles, Inter for body text. */
+   All text is Arial (UX QA X01, Dec 2026). */
 
 .donor-page {
   --dn-blue: #31599e;
@@ -41,7 +41,7 @@
 }
 
 .dn-eyebrow {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   text-transform: uppercase;
@@ -50,7 +50,7 @@
 
 /* desktop/heading/xxl/bold 72/96 */
 .dn-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 6rem;
@@ -61,7 +61,7 @@
 /* desktop/body/l 24/32 */
 .dn-lead {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
   line-height: 2rem;
   color: var(--dn-ink);
@@ -69,7 +69,7 @@
 
 .dn-small {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   color: var(--dn-ink);
@@ -81,7 +81,7 @@
 }
 
 .dn-index {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   color: var(--dn-blue);
@@ -147,7 +147,7 @@
   display: inline-flex;
   gap: 0.75rem;
   align-items: center;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 1.625rem;
   white-space: nowrap;
@@ -209,6 +209,18 @@
   object-position: center top; /* Figma frame is 1118 tall, the hero shows its top 1020 */
 }
 
+/* wide screens: the copy stays on the centred 1440 grid, the photo runs to the right edge */
+@media (min-width: 1441px) {
+  .dn-hero {
+    grid-template-columns: calc((100% - 90rem) / 2 + 45.8125rem) minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .dn-hero__copy {
+    margin-left: calc((100vw - 90rem) / 2 + var(--dn-pad-x));
+  }
+}
+
 /* ---------- 01 funds allocated ---------- */
 .dn-fund-map {
   display: grid;
@@ -238,7 +250,7 @@
   grid-column: 1;
   grid-row: 1;
   max-width: 12rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 3rem;
   font-weight: 700;
   line-height: 4rem;
@@ -269,7 +281,7 @@
 
 .dn-fund-map__list span {
   flex: 0 0 auto;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   color: var(--dn-blue);
@@ -277,7 +289,7 @@
 
 .dn-fund-map__list strong {
   flex: 1 1 auto;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.625rem;
@@ -331,7 +343,7 @@
   margin: 0;
   padding-top: 5rem;
   border-top: 1px solid var(--dn-blue);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2rem;
   font-weight: 700;
   line-height: 3rem;
@@ -374,7 +386,7 @@
 }
 
 .dn-outcomes__figure strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 3rem;
   font-weight: 700;
   line-height: 4rem;
@@ -383,7 +395,7 @@
 }
 
 .dn-outcomes__figure b {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.625rem;
@@ -392,7 +404,7 @@
 
 .dn-outcomes__copy {
   margin: 1rem 0 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 1.625rem;
   color: var(--dn-ink);
@@ -406,12 +418,19 @@
   padding-right: 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--dn-blue) var(--dn-line);
+}
+
+/* Same 1px line as the "How are funds allocated" divider. The standard scrollbar properties switch
+   the ::-webkit-scrollbar styles off, so they are only for browsers without that selector (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  .dn-events {
+    scrollbar-width: thin;
+    scrollbar-color: var(--dn-blue) var(--dn-line);
+  }
 }
 
 .dn-events::-webkit-scrollbar {
-  width: 2px;
+  width: 1px;
 }
 
 .dn-events::-webkit-scrollbar-track {
@@ -441,7 +460,7 @@
 }
 
 .dn-event__dates {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 1.625rem;
   color: var(--dn-blue);
@@ -449,7 +468,7 @@
 
 .dn-event h3 {
   margin: 1.5rem 0 1rem;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2rem;
   font-weight: 400;
   line-height: 2.5rem;
@@ -458,7 +477,7 @@
 
 .dn-event p {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 2rem;
   color: var(--dn-ink);
@@ -480,7 +499,7 @@
 
 .dn-enterprises h3 {
   max-width: 15rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 3rem;
   font-weight: 700;
   line-height: 4rem;
@@ -489,7 +508,7 @@
 
 .dn-enterprises p {
   margin: 1rem 0 5rem;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 1.625rem;
   color: var(--dn-ink);
@@ -545,7 +564,7 @@
 }
 
 .dn-partner strong {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 2rem;
@@ -553,7 +572,7 @@
 }
 
 .dn-partner span {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   color: rgba(12, 17, 21, 0.68);
@@ -570,7 +589,7 @@
 }
 
 .dn-quote__label {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   color: var(--dn-blue);
@@ -605,7 +624,7 @@
 
 .dn-quote blockquote {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 2rem;
   line-height: 3rem;
   letter-spacing: -0.8px;
@@ -614,7 +633,7 @@
 
 .dn-quote figcaption strong {
   display: block;
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 2rem;
@@ -622,7 +641,7 @@
 }
 
 .dn-quote figcaption span {
-  font-family: "Inter", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.375rem;
   color: rgba(12, 17, 21, 0.68);
@@ -669,7 +688,7 @@
   width: 100%;
   max-width: 75rem;
   margin-bottom: 3rem !important;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 6.5rem;
   font-weight: 700;
   line-height: 8.5rem;

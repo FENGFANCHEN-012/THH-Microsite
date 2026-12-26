@@ -1609,8 +1609,7 @@ function ImpactStat({ label, value, suffix = '', prefix = '' }: { label: string;
   )
 }
 
-// The desktop and mobile Figma frames show different stats and a different closing line;
-// each breakpoint follows its own frame.
+// Same three stats on every screen; the desktop and mobile Figma frames only differ in the closing line.
 function CollectiveImpact() {
   const { ref, inView } = useInView(0.1)
   return (
@@ -1624,16 +1623,10 @@ function CollectiveImpact() {
             <span className="hm-eyebrow">Collective Impact</span>
             <div className="hm-title">One day.<br />One life.<br /><em>40 years of<br />second chances.</em></div>
           </div>
-          <div className="hm-impact__grid hm-desktop-only">
+          <div className="hm-impact__grid">
             <ImpactStat label="Residents Served"      value={3100} suffix="+" />
             <ImpactStat label="Hours of Work Therapy" value={95040} />
             <ImpactStat label="Years of restoration"  value={40} />
-          </div>
-          <div className="hm-impact__grid hm-phone-only">
-            <ImpactStat label="Residents Served"      value={3100} suffix="+" />
-            <ImpactStat label="Hours of Work Therapy" value={95040} />
-            <ImpactStat label="Counselling Sessions"  value={1301} />
-            <ImpactStat label="Spiritual Sessions"    value={1296} />
           </div>
         </div>
       </div>
