@@ -11,7 +11,7 @@
     "file": "/media/stories/Clement-Neo.webp",
     "alt": "Clement Neo standing outdoors beside leafy trees.",
     "focus": "50% 24%",
-    "cardFocus": "50% 22%"
+    "cardFocus": "50% 26%"
   },
   "related": [
     "lee-cheng-loh",
@@ -31,7 +31,8 @@
       "type": "photo",
       "file": "/media/stories/Clement-Neo.webp",
       "alt": "Clement Neo standing outdoors beside leafy trees.",
-      "focus": "50% 22%"
+      "focus": "50% 30%",
+      "phoneFocus": "50% 22%"
     },
     {
       "type": "text",

@@ -5274,6 +5274,12 @@ body {
   line-height: 1.25rem;
 }
 
+@media (max-width: 767px) {
+  .site-footer {
+    padding-inline: 1.25rem;
+  }
+}
+
 /* Date picker summary pill (Figma "Default - no days" / "Default-show days") */
 .drug-free-picker[data-view="summary"] {
   width: auto;

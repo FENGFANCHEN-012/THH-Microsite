@@ -15,7 +15,7 @@ import {StoryHero} from './StoryHero';
 import './people.css';
 
 const image=(photo:StoryPhoto)=>({src:photo.file,alt:photo.alt});
-const focus=(value='50% 50%')=>({'--photo-focus':value}) as CSSProperties;
+const focus=(photo?:{focus?:string;phoneFocus?:string})=>({'--photo-focus':photo?.focus??'50% 50%','--photo-focus-phone':photo?.phoneFocus}) as CSSProperties;
 
 function toBlock(block:StoryBlock,index:number):ContentBlock{
  const id=`story-block-${index+1}`;
@@ -42,7 +42,7 @@ function SimpleContent({content}:{content:StoryBlock[]}){
  return <div className="ab2-story-content">{sections.map(({quote,items})=>quote
   ?<section key={items[0].index} className="ab2-run ab2-reflective-run lee-quote"><ContentBlocks blocks={[toBlock(items[0].block,items[0].index)]}/></section>
   :<div key={items[0].index} className="lee-body">{items.map(({block,index})=>block.type==='photo'
-   ?<div key={index} className="lee-body-image" style={focus(block.focus)}><StoryImage image={image(block)}/></div>
+   ?<div key={index} className="lee-body-image" style={focus(block)}><StoryImage image={image(block)}/></div>
    :<ContentBlocks key={index} blocks={[toBlock(block,index)]}/>)}</div>)}</div>;
 }
 
@@ -51,7 +51,7 @@ function GalleryContent({content}:{content:StoryBlock[]}){
  const wide=Object.fromEntries(blocks.filter(b=>b.type==='image').map(b=>[b.id,{mode:'photographic',width:'wide'} as const]));
  return <div className="ab2-story-content">{composeArticle(blocks,wide).map(run=>{
   const source=content[blocks.indexOf(run.blocks[0])];
-  return <section key={run.key} className={`ab2-run ab2-${run.mode}-run ab2-width-${run.width}`} style={focus(source.type==='photo'?source.focus:undefined)} data-composition={run.mode} data-module={run.blocks[0].type}><ContentBlocks blocks={run.blocks}/></section>})}</div>;
+  return <section key={run.key} className={`ab2-run ab2-${run.mode}-run ab2-width-${run.width}`} style={focus(source.type==='photo'?source:undefined)} data-composition={run.mode} data-module={run.blocks[0].type}><ContentBlocks blocks={run.blocks}/></section>})}</div>;
 }
 
 export function StoryPage({story}:{story:Story}){

@@ -40,7 +40,7 @@ a page, component, route or style for a person.
 | `status` | `"draft"` for every new story |
 | `name` | Name on the page and the cards |
 | `daysFree` | Days drug-free, a whole number without commas. It is fixed and does not count up |
-| `categories` | One or more of: `New Beginnings`, `Family & Relationships`, `Work & Purpose`, `Community & Belonging`, `Looking Forward` |
+| `categories` | One or more of: `New Beginnings`, `Family & Relationships`, `Work & Purpose`, `Community & Belonging`, `Looking Forward`. `[]` only if the user says the story has no category (it is then under All Stories only) |
 | `description` | One line, 120 characters at most |
 | `photo` | `file` (starts with `/media/stories/`), `alt` (what the photo shows), `focus` |
 | `content` | The story, in order. Block types below |
@@ -49,7 +49,7 @@ a page, component, route or style for a person.
 
 Optional, only when the user asks: `fullName`, `title` (browser tab), `heroDescription` and
 `listingDescription` (a different line on the big photo or on the listing card), and
-`photo.phoneFocus` / `photo.cardFocus`.
+`photo.phoneFocus` / `photo.cardFocus`. A photo block also takes `phoneFocus`.
 
 Blocks in `content`:
 
@@ -83,8 +83,8 @@ The values live at the top of `src/stories/stories.css`. Use these if THH approv
 
 | Item | Value |
 | --- | --- |
-| Text | `#272727` |
-| Blue (links, quotes) | `#305A9B` |
+| Text | `#282828` |
+| Blue (links, quotes) | `#31599E` |
 | Light blue background | `#EAF0F9` |
 | White background | `#FFFFFF` |
 | Headings, names, numbers, quotes | Arial, bold |
@@ -100,4 +100,6 @@ The values live at the top of `src/stories/stories.css`. Use these if THH approv
 - `vite.config.ts` must keep `vite-plugin-stories.ts`. It stops a build with a broken story and keeps
   drafts and their photos out of the live files.
 - The site must be served from the root of a domain, with unknown paths returning `index.html`.
-- Moses (featured on the listing) has no page until THH approves his full text. Do not write one.
+- Moses (featured on the listing) has no page until THH approves his full text. Do not write one. When
+  `moses-arulandu.json` is published, "Read story" appears on his card by itself.
+- A category button is hidden on the listing until a published story uses that category.

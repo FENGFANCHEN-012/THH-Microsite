@@ -63,10 +63,135 @@
 }
 
 /* Phone: a name with one very long word gets smaller instead of running off the screen.
-   Words of up to 7 letters keep the design's 48px. */
+   Words of up to 8 letters keep the design's 56px. */
 @media(max-width:600px){
- .lee-story .lee-hero .lee-identity h1{font-size:min(48px,calc(min(280px,100vw - 48px) / (.75 * var(--name-word,1))))}
+ .lee-story .lee-hero .lee-identity h1{font-size:min(56px,calc((100vw - 48px) / (.64 * var(--name-word,1))))}
 }
 /* Sub-headings in stories with a gallery line up with the text column. */
 .jason-basic-story.anniversary-article-v2 .ab2-quiet-run>.v2-block-subheadline{box-sizing:border-box;width:calc(100% - 48px);max-width:var(--jason-content);margin:0 auto;padding:0}
 .jason-basic-story.anniversary-article-v2 .ab2-quiet-run>.v2-block-subheadline h2{margin:0;font-weight:700}
+
+/* ---- Text + arrow links ("Read story", "View all stories") ---- */
+.story-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.story-link-label svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.stories-page .v2-site .v2-story-grid .v2-tile-cta,
+.stories-page .ab2-related-heading > a {
+  text-decoration: none !important; /* the label draws one line under text and arrow */
+}
+
+.stories-page .ab2-related-heading > a::after {
+  content: none !important;
+}
+
+/* ---- Listing: UX QA 2026-12-27 ---- */
+.stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article:is([data-touch='false'], [data-touch='true'][data-revealed='false']) > img {
+  opacity: 0.25;
+}
+
+.stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id]:is(:hover, :focus-within) article[data-touch='false'] > img {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  /* "Discover their stories" lands with the photo 32px below the header: the section already has
+     24px of padding above the photo, so 8px more is needed. */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-feature {
+    scroll-margin-top: calc(var(--site-header-h, 5.0625rem) + 8px);
+  }
+
+  /* 1314px grid (three 410px cards), 42px between cards */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic {
+    max-width: 1314px;
+    gap: 42px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number > strong {
+    margin-block: 0;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number > strong::after {
+    line-height: 96px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article .v2-tile-milestone {
+    gap: 24px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid .v2-tile-milestone strong {
+    margin: 0;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid .v2-tile-milestone :is(.v2-tile-i-am, .v2-tile-days-label, .v2-tile-days-desktop) {
+    margin: 0;
+    font: 400 16px / 24px var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size='S'] article[data-touch='false'] .v2-desktop-cta {
+    margin-top: 8px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size='M'] article[data-touch='false'] .v2-desktop-cta {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number > span {
+    font-size: 16px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number > strong {
+    margin-block: 0;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: 0;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-mobile .v2-intro-number[data-number-size='M'] > strong {
+    font-size: 40px;
+    line-height: 56px;
+    letter-spacing: -1.6px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2 {
+    line-height: 40px;
+    letter-spacing: 0;
+  }
+
+  /* every number starts at the same place: x 89.69 on the 331px card */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article .v2-tile-milestone {
+    left: 27.1%;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+
+  /* title and description centred as one left-aligned block */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-launch-mosaic .v2-coming-soon .v2-coming-soon-copy :is(h3, p) {
+    width: auto;
+    max-width: 200px;
+    margin: 0;
+  }
+}

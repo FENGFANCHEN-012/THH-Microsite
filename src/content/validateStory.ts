@@ -10,7 +10,7 @@ export type StoryBlock =
   | {type: 'text'; text: string}
   | {type: 'heading'; text: string}
   | {type: 'quote'; text: string}
-  | ({type: 'photo'} & StoryPhoto)
+  | ({type: 'photo'; phoneFocus?: string} & StoryPhoto)
   | {type: 'gallery'; photos: StoryPhoto[]}
 
 export type StoryFile = {
@@ -62,7 +62,8 @@ export function validateStory(slug: string, input: unknown): string[] {
   for (const key of ['fullName', 'title', 'heroDescription', 'listingDescription'] as const) if (s[key] !== undefined) text(key, s[key], LIMITS[key])
   if (!Number.isInteger(s.daysFree) || s.daysFree! < 1) errors.push('daysFree must be a whole number, e.g. 1200')
   if (s.order !== undefined && typeof s.order !== 'number') errors.push('order must be a number')
-  if (!Array.isArray(s.categories) || !s.categories.length) errors.push('categories needs at least one category')
+  // An empty list is allowed: the story is then shown under "All Stories" only.
+  if (!Array.isArray(s.categories)) errors.push('categories must be a list; use [] for a story that is only under All Stories')
   else for (const c of s.categories) if (!CATEGORIES.includes(c)) errors.push(`category "${c}" does not exist; use one of: ${CATEGORIES.join(', ')}`)
   if (s.related !== undefined && (!Array.isArray(s.related) || s.related.length > 3)) errors.push('related must be a list of at most 3 stories')
   photo('photo', s.photo)

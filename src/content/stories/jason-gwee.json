@@ -4,16 +4,14 @@
   "name": "Jason Gwee",
   "title": "A Second Chance to Serve Others",
   "daysFree": 5840,
-  "categories": [
-    "New Beginnings"
-  ],
+  "categories": [],
   "description": "From resident to chaplaincy: a journey of redemption and giving back.",
   "heroDescription": "From resident to chaplaincy, a journey of redemption and giving back.",
   "photo": {
     "file": "/media/jason/jason-speaking-2560.webp",
     "alt": "Jason Gwee speaking into a microphone, standing behind a music stand.",
     "focus": "50% 42%",
-    "phoneFocus": "68% 50%",
+    "phoneFocus": "60% 50%",
     "cardFocus": "50% 50%"
   },
   "related": [
@@ -70,7 +68,9 @@
     {
       "type": "photo",
       "file": "/media/jason/jason-portrait-clean.webp",
-      "alt": "Jason Gwee seated in a dark The Helping Hand polo shirt against a pale wall."
+      "alt": "Jason Gwee seated in a dark The Helping Hand polo shirt against a pale wall.",
+      "focus": "81% 50%",
+      "phoneFocus": "50% 50%"
     },
     {
       "type": "text",

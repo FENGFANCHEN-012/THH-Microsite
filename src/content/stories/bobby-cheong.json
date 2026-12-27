@@ -2,7 +2,6 @@
   "status": "published",
   "order": 4,
   "name": "Bobby Cheong",
-  "fullName": "Bobby Cheong Kum Tin",
   "daysFree": 8760,
   "categories": [
     "Community & Belonging"
@@ -12,7 +11,7 @@
     "file": "/media/stories/Bobby-Cheong.webp",
     "alt": "Bobby Cheong standing outdoors with his hands clasped.",
     "focus": "50% 23%",
-    "cardFocus": "50% 20%"
+    "cardFocus": "50% 22%"
   },
   "related": [
     "lee-cheng-loh",
@@ -32,7 +31,8 @@
       "type": "photo",
       "file": "/media/stories/Bobby-Cheong.webp",
       "alt": "Bobby Cheong standing outdoors with his hands clasped.",
-      "focus": "50% 20%"
+      "focus": "50% 32%",
+      "phoneFocus": "50% 20%"
     },
     {
       "type": "text",

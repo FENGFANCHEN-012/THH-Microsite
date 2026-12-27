@@ -6,14 +6,13 @@
   "categories": [
     "Family & Relationships"
   ],
-  "description": "I have hope and purpose!",
-  "listingDescription": "I found hope and purpose!",
+  "description": "I found hope and purpose!",
   "photo": {
     "file": "/media/stories/Lee-Cheng-Loh.webp",
     "alt": "Lee Cheng Loh standing outdoors with his arms folded.",
     "focus": "50% 28%",
     "phoneFocus": "52% 50%",
-    "cardFocus": "50% 27%"
+    "cardFocus": "50% 22%"
   },
   "related": [
     "clement-neo",
@@ -37,7 +36,8 @@
       "type": "photo",
       "file": "/media/stories/Lee-Cheng-Loh.webp",
       "alt": "Lee Cheng Loh standing outdoors with his arms folded.",
-      "focus": "50% 35%"
+      "focus": "50% 33%",
+      "phoneFocus": "50% 26%"
     },
     {
       "type": "text",
