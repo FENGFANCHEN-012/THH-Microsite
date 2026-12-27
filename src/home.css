@@ -1187,6 +1187,12 @@ header.home-header {
   }
 }
 
+/* clip, not hidden: focusing a number near the edge must not scroll the whole frame sideways */
+.home-page .hm-sequence {
+  overflow: hidden;
+  overflow: clip;
+}
+
 /* ---------- numbers: two 424px rows (top / bottom of the 1080 frame), 5 statements each ---------- */
 .hm-numbers {
   position: absolute;
@@ -1426,24 +1432,44 @@ header.home-header {
 
 /* ---------- phone (mobile Figma frame, 375 wide) ---------- */
 @media (max-width: 767px) {
-  /* numbers: 2 statements per row (8,760 and 5,840) */
-  .hm-num:not(.hm-num--phone) {
+  /* numbers: two of the four people fit on screen, scrolling pans the row through the rest.
+     Each row fills the space between the header, the centred title and the date picker. */
+  .hm-num--desktop {
     display: none;
   }
 
-  /* phones keep the row at the bottom: lifting it would push the numbers under the date picker */
+  .hm-numbers__row {
+    position: absolute;
+    left: 0;
+    height: auto;
+  }
+
+  .hm-numbers__row--top {
+    top: 5rem;
+    bottom: calc(50% + 4.75rem);
+  }
+
   .hm-numbers__row--bottom {
+    top: calc(50% + 4.75rem);
+    bottom: 14.75rem; /* the date picker sits 8rem up on tall phones ... */
     margin-bottom: 0;
   }
 
-  .hm-numbers__row .hm-num--phone:nth-child(1) {
-    left: 4.8%;
-    top: 20%;
+  @media (max-height: 700px) {
+    .hm-numbers__row--bottom {
+      bottom: 8rem; /* ... and 1rem up on short ones */
+    }
   }
 
-  .hm-numbers__row .hm-num--phone:nth-child(2) {
-    left: 48%;
-    top: 55%;
+  .hm-num {
+    left: var(--num-phone-x);
+    top: 0;
+    width: max-content; /* slots start off screen; without this the label wraps */
+  }
+
+  .hm-num:nth-child(even) {
+    top: auto;
+    bottom: 0;
   }
 
   .hm-num span {

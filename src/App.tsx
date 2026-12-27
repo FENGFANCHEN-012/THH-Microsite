@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import HistoryPage from "./HistoryPage"
+import HistoryPage, { useIsPhone } from "./HistoryPage"
 import SiteFooter from "./SiteFooter"
 import DonorImpactPage from "./DonorImpactPage"
 // "40 stories" pages are loaded only when visited (they carry the large Figma Make stylesheet).
@@ -147,12 +147,13 @@ type HomePersonKey = keyof typeof HOME_PEOPLE
 
 // Numbers section: designer note "10 I AM XX DAYS DRUG-FREE statements, 5 in the top row and
 // 5 in the bottom row; repeat the four existing numbers". x = left edge in the 1440 frame,
-// y = top of "I AM" inside the 424px row. "phone" marks the two kept in the mobile frame.
-const NUMBER_ROW: { person: HomePersonKey; x: number; y: number; size: 'l' | 'm'; phone?: boolean }[] = [
-  { person: 'bobby', x: 134, y: 84, size: 'm', phone: true },
-  { person: 'jason', x: 310, y: 234, size: 'l', phone: true },
-  { person: 'lee', x: 666, y: 187, size: 'l' },
-  { person: 'clement', x: 952, y: 84, size: 'm' },
+// y = top of "I AM" inside the 424px row. On phones the row is wider than the screen: "phone" gives the
+// slot (two slots fit on screen) and scrolling pans through all four people; the repeated 600 is left out.
+const NUMBER_ROW: { person: HomePersonKey; x: number; y: number; size: 'l' | 'm'; phone?: number }[] = [
+  { person: 'bobby', x: 134, y: 84, size: 'm', phone: 0 },
+  { person: 'jason', x: 310, y: 234, size: 'l', phone: 1 },
+  { person: 'lee', x: 666, y: 187, size: 'l', phone: 2 },
+  { person: 'clement', x: 952, y: 84, size: 'm', phone: 3 },
   { person: 'clement', x: 1221, y: 241, size: 'm' },
 ]
 
@@ -754,12 +755,15 @@ function HeroSection({ progress }: { progress: number }) {
 
 // ── Section 2: Numbers ────────────────────────────────────────────────────
 
-function NumberSection({ progress }: { progress: number }) {
+// Phone: distance between two number slots, in vw
+const PHONE_SLOT_VW = 43.2
+
+function NumberSection({ progress, isPhone }: { progress: number; isPhone: boolean }) {
   const closeTimer = useRef<number | null>(null)
   const [active, setActive] = useState<string | null>(null)
   const [cardOpen, setCardOpen] = useState(false)
   // progress here is on the original 850vh scale (see AnniversarySequence)
-  const numbersP = Math.max(0, Math.min(1, (progress - 0.5) / 0.15))
+  const numbersP = Math.max(0, Math.min(1, (progress - NUMBERS_START) / 0.15))
   const numbersVisibility = Math.max(0, Math.min(1, (progress - 0.46) / 0.04))
   const mainOpacity = 1 - Math.max(0, Math.min(1, (progress - 0.41) / 0.08))
   const progressEnter = Math.max(0, Math.min(1, (progress - 0.48) / 0.03))
@@ -798,22 +802,33 @@ function NumberSection({ progress }: { progress: number }) {
     closeTimer.current = window.setTimeout(() => setActive(null), 220)
   }
 
+  // Desktop: both rows drift 4vw in opposite directions. Phone: the top row pans from the first two people
+  // to the last two while the bottom row pans back, so all four are on screen at the start and at the end.
+  const rowShift = (row: 'top' | 'bottom') => {
+    if (!isPhone) return (row === 'top' ? -1 : 1) * numbersP * 4
+    return -2 * PHONE_SLOT_VW * (row === 'top' ? numbersP : 1 - numbersP)
+  }
+
+  // Phones have no hover, so the dark number moves from person to person as each one pans into view
+  const restingPerson: HomePersonKey =
+    !isPhone || numbersP < 0.25 ? 'jason' : numbersP < 0.6 ? 'lee' : numbersP < 0.85 ? 'clement' : 'bobby'
+
   const renderRow = (row: 'top' | 'bottom') => (
     <div
       className={`hm-numbers__row hm-numbers__row--${row}`}
-      style={{ transform: `translate3d(${(row === 'top' ? -1 : 1) * numbersP * 4}vw, 0, 0)` }}
+      style={{ transform: `translate3d(${rowShift(row)}vw, 0, 0)` }}
     >
       {NUMBER_ROW.map((item, i) => {
         const key = `${row}-${i}`
         const who = HOME_PEOPLE[item.person]
-        // Figma: 5,840 is shown dark (hover state) until another number is hovered
-        const isDark = active === null ? item.person === 'jason' : active === key && cardOpen
+        // Figma: one number is shown dark (hover state) until another number is hovered
+        const isDark = active === null ? item.person === restingPerson : active === key && cardOpen
         return (
           <button
             key={key}
             type="button"
-            className={`hm-num hm-num--${item.size}${isDark ? ' is-dark' : ''}${item.phone ? ' hm-num--phone' : ''}`}
-            style={{ '--num-x': `${(item.x / 1440) * 100}%`, '--num-y': `${(item.y / 424) * 100}%` } as React.CSSProperties}
+            className={`hm-num hm-num--${item.size}${isDark ? ' is-dark' : ''}${item.phone === undefined ? ' hm-num--desktop' : ''}`}
+            style={{ '--num-x': `${(item.x / 1440) * 100}%`, '--num-y': `${(item.y / 424) * 100}%`, '--num-phone-x': `${4.8 + (item.phone ?? 0) * PHONE_SLOT_VW}vw` } as React.CSSProperties}
             aria-label={`I am ${who.days.toLocaleString()} days drug-free: ${who.name}`}
             aria-expanded={active === key && cardOpen}
             aria-controls="hm-overcomer-card"
@@ -899,11 +914,26 @@ function NumberSection({ progress }: { progress: number }) {
 }
 
 const SEQUENCE_VH = 560
+const NUMBERS_START = 0.5 // progress at which the numbers are fully visible and start to move
+const PHONE_EXTRA_VH = 150 // phones get this much more scrolling, all of it spent on the numbers
+
+// Turns the scroll position into the original 850vh progress. On phones the part before the numbers keeps
+// its pace and the numbers part is stretched over the extra height.
+function sequenceProgress(raw: number, isPhone: boolean) {
+  const end = SEQUENCE_VH / 850
+  if (!isPhone) return raw * end
+  const travel = SEQUENCE_VH - 100
+  const scrolled = raw * (travel + PHONE_EXTRA_VH)
+  const introVh = (NUMBERS_START / end) * travel
+  if (scrolled <= introVh) return (scrolled / travel) * end
+  return NUMBERS_START + ((scrolled - introVh) / (travel - introVh + PHONE_EXTRA_VH)) * (end - NUMBERS_START)
+}
 
 function AnniversarySequence() {
   const ref = useRef<HTMLDivElement>(null)
   const rawProgress = useScrollProgress(ref)
-  const progress = rawProgress * (SEQUENCE_VH / 850)
+  const isPhone = useIsPhone()
+  const progress = sequenceProgress(rawProgress, isPhone)
   const heroP = Math.min(1, progress / 0.32)
 
   // While the dark hero photo is still behind the bottom of the screen, flag it so the
@@ -916,10 +946,10 @@ function AnniversarySequence() {
   useEffect(() => () => document.body.removeAttribute('data-hero-dark'), [])
 
   return (
-    <div ref={ref} style={{ height: `${SEQUENCE_VH}vh` }}>
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden" style={{ background: BG }}>
+    <div ref={ref} style={{ height: `${SEQUENCE_VH + (isPhone ? PHONE_EXTRA_VH : 0)}vh` }}>
+      <div className="hm-sequence sticky top-0 h-screen flex flex-col items-center justify-center" style={{ background: BG }}>
         <HeroSection progress={progress} />
-        <NumberSection progress={progress} />
+        <NumberSection progress={progress} isPhone={isPhone} />
 
         {/* Scroll nudge */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3" style={{ opacity: Math.max(0, 1 - heroP * 6) }}>

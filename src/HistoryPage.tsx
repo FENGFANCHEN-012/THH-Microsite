@@ -318,7 +318,7 @@ function HistoryFinale() {
 // eyebrow, title, copy). 1997 and 2027 are full-bleed photo panels. Finale is 1987 | 2027.
 const PHONE_QUERY = "(max-width: 767px)"
 
-function useIsPhone() {
+export function useIsPhone() {
   const [isPhone, setIsPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches)
   useEffect(() => {
     const query = window.matchMedia(PHONE_QUERY)
