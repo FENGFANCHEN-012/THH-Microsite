@@ -6129,33 +6129,3 @@ em {
     align-self: center;
   }
 }
-
-/* Shown under "Connect with us" after a click, for visitors without an email app */
-.thh-email-note {
-  display: flex;
-  flex: 1 0 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem 1rem;
-  font-family: Arial, Helvetica, sans-serif;
-  text-align: center;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  color: #282828;
-}
-
-.thh-email-note strong {
-  overflow-wrap: anywhere;
-}
-
-.thh-email-note a,
-.thh-email-note button {
-  padding: 0.25rem 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--thh-button-primary);
-  text-decoration: underline;
-  cursor: pointer;
-}

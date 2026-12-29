@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import HistoryPage, { useIsPhone } from "./HistoryPage"
 import SiteFooter from "./SiteFooter"
 import DonorImpactPage from "./DonorImpactPage"
-import ConnectWithUs from "./ConnectWithUs"
 // "40 stories" pages are loaded only when visited (they carry the large Figma Make stylesheet).
 const StoriesPages = lazy(() => import("./stories/StoriesPages"))
 import './home.css'
@@ -1707,21 +1706,20 @@ function NextDay() {
           <div>
             {/* links from the Figma annotations */}
             {[
-              { label: 'Donate', href: 'https://thehelpinghand.org.sg/donate/', primary: true },
-              { label: 'Volunteer with us', href: 'https://thehelpinghand.org.sg/get-involved/volunteer/', primary: false },
-            ].map(({ label, href, primary }) => (
+              { label: 'Donate', href: 'https://thehelpinghand.org.sg/donate/', primary: true, arrow: true },
+              { label: 'Volunteer with us', href: 'https://thehelpinghand.org.sg/get-involved/volunteer/', primary: false, arrow: true },
+              { label: 'Connect with us', href: 'mailto:partnerships@thehelpinghand.org.sg', primary: false, arrow: false },
+            ].map(({ label, href, primary, arrow }) => (
               <a
                 key={label}
                 href={href}
                 className={`thh-button ${primary ? 'thh-button--primary' : 'thh-button--secondary'}`}
-                target="_blank"
-                rel="noreferrer"
+                {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
                 data-cursor="true"
               >
-                {label} <i aria-hidden="true">↗</i>
+                {label}{arrow && <> <i aria-hidden="true">↗</i></>}
               </a>
             ))}
-            <ConnectWithUs variant="secondary" />
           </div>
         </div>
       </div>
