@@ -206,7 +206,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* Figma frame is 1118 tall, the hero shows its top 1020 */
+  object-position: center 40%; /* keeps his face near the middle and his hands in view on wide screens */
 }
 
 /* wide screens: the copy stays on the centred 1440 grid, the photo runs to the right edge */
@@ -512,6 +512,11 @@
   font-size: 1.125rem;
   line-height: 1.625rem;
   color: var(--dn-ink);
+}
+
+/* buttons share one line whatever the length of the text above */
+.dn-enterprises .thh-button {
+  margin-top: auto;
 }
 
 /* ---------- 05 partners ---------- */
@@ -979,12 +984,17 @@
     line-height: 1.625rem;
   }
 
+  /* the strip keeps the text margins; one card fills the text width */
   .dn-marquee {
-    margin: 3rem calc(-1 * var(--dn-pad-x));
+    margin: 3rem 0;
+  }
+
+  .dn-marquee__set:first-child {
+    padding-left: 0;
   }
 
   .dn-partner {
-    flex-basis: 16.875rem;
+    flex-basis: calc(100vw - 2 * var(--dn-pad-x));
   }
 
   .dn-quote {

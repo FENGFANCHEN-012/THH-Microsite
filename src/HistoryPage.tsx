@@ -119,9 +119,11 @@ function useSectionProgress(ref: React.RefObject<HTMLDivElement | null>) {
 
 function TimelineNavigation({
   activeIndex,
+  position,
   onSelect,
 }: {
   activeIndex: number
+  position: number
   onSelect: (year: string) => void
 }) {
   const yearsRef = useRef<HTMLDivElement>(null)
@@ -146,7 +148,7 @@ function TimelineNavigation({
       </div>
       <div className="history-timeline__years" ref={yearsRef}>
         <div className="history-timeline__line" aria-hidden="true">
-          <i style={{ height: `${(activeIndex / (YEARS.length - 1)) * 100}%` }} />
+          <i style={{ height: `${Math.min(1, position / (YEARS.length - 1)) * 100}%` }} />
         </div>
         {YEARS.map((year, index) => (
           <button
@@ -316,6 +318,7 @@ function HistoryFinale() {
 // The phone design is a plain vertical page, not the desktop's pinned one-year-per-screen scene:
 // hero, opening note, a sticky year strip, then every year stacked (big faded year, 3:2 photo,
 // eyebrow, title, copy). 1997 and 2027 are full-bleed photo panels. Finale is 1987 | 2027.
+// Each year stays pinned under the strip while its photo opens (UX QA T01).
 const PHONE_QUERY = "(max-width: 767px)"
 
 export function useIsPhone() {
@@ -407,21 +410,27 @@ function PhoneHistory() {
     }
   }, [])
 
-  // Photos open from a thin centre band as they scroll up the screen, like the desktop panels:
-  // closed while the photo's centre is at the bottom edge, fully open once it nears the middle
-  // (full-screen photos use a point nearer their top, so they are open by the time they fill the screen)
+  // Each chapter is taller than its stage; the stage stays pinned for the difference, and the scroll
+  // through that distance opens the photo from a thin centre band, like the desktop panels.
   useEffect(() => {
     const page = pageRef.current
     if (!page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const photos = Array.from(page.querySelectorAll<HTMLElement>(".tlm-expand"))
+    const chapters = Array.from(page.querySelectorAll<HTMLElement>(".tlm-chapter"))
+    const strip = page.querySelector<HTMLElement>(".tlm-nav")
     let frame = 0
     const update = () => {
       frame = 0
-      const screen = window.innerHeight
-      photos.forEach((photo) => {
-        const box = photo.getBoundingClientRect()
-        const centre = (box.top + Math.min(box.height / 2, screen * 0.35)) / screen
-        const reveal = Math.min(1, Math.max(0, (1 - centre) / 0.45))
+      const stripBottom = strip ? parseFloat(getComputedStyle(strip).top) + strip.offsetHeight : 0
+      chapters.forEach((chapter) => {
+        const stage = chapter.querySelector<HTMLElement>(".tlm-chapter__stage")
+        const photo = chapter.querySelector<HTMLElement>(".tlm-expand")
+        if (!stage || !photo) return
+        // A stage taller than the free space (small phones) pins by its bottom edge, so the text stays readable
+        const pinTop = Math.min(stripBottom, window.innerHeight - stage.offsetHeight)
+        stage.style.top = `${pinTop}px`
+        const travel = chapter.offsetHeight - stage.offsetHeight
+        // no pinning on very short screens (phone on its side): show the photo open
+        const reveal = travel < 1 ? 1 : revealAt((pinTop - chapter.getBoundingClientRect().top) / travel)
         photo.style.clipPath = `inset(${(1 - reveal) * 46}% ${(1 - reveal) * 10}%)`
       })
     }
@@ -498,6 +507,7 @@ function PhoneHistory() {
             aria-labelledby={`journey-m-${milestone.year}-title`}
             key={milestone.year}
           >
+            <div className="tlm-chapter__stage">
             {tone === "photo" && <img className="tlm-chapter__bg tlm-expand" src={milestone.image} alt={milestone.alt} />}
             <div className="tlm-chapter__year tlm-reveal" aria-hidden="true">{milestone.year}</div>
             {tone !== "photo" && (
@@ -509,6 +519,7 @@ function PhoneHistory() {
               <span>{milestone.eyebrow}</span>
               <h2 id={`journey-m-${milestone.year}-title`}>{milestone.title}</h2>
               <p>{milestone.copy}</p>
+            </div>
             </div>
           </section>
         )
@@ -523,10 +534,13 @@ type ScrollDirection = "forward" | "backward"
 
 // Page scroll drives the timeline. The section gets SCROLL_PER_YEAR vh of scroll per year while its
 // stage stays sticky; the scroll position inside the section picks the year, and the position inside
-// that year's slice controls how far its image is revealed (REVEAL_START..REVEAL_END of the slice).
-const SCROLL_PER_YEAR = 100
-const REVEAL_START = 0.1
-const REVEAL_END = 0.6
+// that year's slice controls how far its image is revealed: held closed for the first 25%, opening over
+// the next 50%, held open for the last 25% (UX QA T01). The phone layout uses the same split.
+const SCROLL_PER_YEAR = 200
+const REVEAL_START = 0.25
+const REVEAL_END = 0.75
+const revealAt = (progress: number) =>
+  Math.min(1, Math.max(0, (progress - REVEAL_START) / (REVEAL_END - REVEAL_START)))
 
 export default function HistoryPage() {
   return useIsPhone() ? <PhoneHistory /> : <DesktopHistory />
@@ -535,6 +549,7 @@ export default function HistoryPage() {
 function DesktopHistory() {
   const [displayedIndex, setDisplayedIndex] = useState(0)
   const [displayedReveal, setDisplayedReveal] = useState(0)
+  const [displayedPosition, setDisplayedPosition] = useState(0)
   const [outgoing, setOutgoing] = useState<{ index: number; reveal: number; key: number } | null>(null)
   const [continueDirection, setContinueDirection] = useState<ScrollDirection | null>(null)
   const timelineRef = useRef<HTMLDivElement>(null)
@@ -552,8 +567,7 @@ function DesktopHistory() {
       const position = progress * YEARS.length
       const index = Math.floor(position)
       const withinYear = position - index
-      const rawReveal = (withinYear - REVEAL_START) / (REVEAL_END - REVEAL_START)
-      const reveal = Math.round(Math.min(1, Math.max(0, rawReveal)) * 1000) / 1000
+      const reveal = Math.round(revealAt(withinYear) * 1000) / 1000
       const previous = stateRef.current
 
       if (index !== previous.index) {
@@ -564,6 +578,7 @@ function DesktopHistory() {
       }
       if (index !== previous.index || reveal !== previous.reveal) setDisplayedReveal(reveal)
       stateRef.current = { index, reveal }
+      setDisplayedPosition(position)
       setContinueDirection(reveal >= 1 && index < YEARS.length - 1 ? "forward" : null)
     }
     const onScroll = () => {
@@ -580,14 +595,14 @@ function DesktopHistory() {
     }
   }, [])
 
-  // Clicking a year lands before its image starts to open, so it only expands once the user scrolls
+  // Clicking a year lands at the start of its first hold, so its image only expands once the user scrolls
   const displayYear = (year: string) => {
     const index = YEARS.indexOf(year)
     const timeline = timelineRef.current
     if (index < 0 || !timeline) return
     const travel = timeline.offsetHeight - window.innerHeight
     const top = window.scrollY + timeline.getBoundingClientRect().top
-    window.scrollTo({ top: top + travel * ((index + REVEAL_START / 2) / YEARS.length), behavior: "auto" })
+    window.scrollTo({ top: top + travel * ((index + 0.02) / YEARS.length), behavior: "auto" })
   }
 
   const displayedMilestone = MILESTONES[displayedIndex]
@@ -606,7 +621,7 @@ function DesktopHistory() {
         style={{ height: `${YEARS.length * SCROLL_PER_YEAR + 100}vh` }}
       >
         <div className="history-timeline__viewport">
-          <TimelineNavigation activeIndex={displayedIndex} onSelect={displayYear} />
+          <TimelineNavigation activeIndex={displayedIndex} position={displayedPosition} onSelect={displayYear} />
           <div className="history-timeline__content">
             <div
               className={`history-timeline__layer${outgoingMilestone ? " is-entering" : ""}`}

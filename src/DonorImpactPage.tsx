@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react"
+import ConnectWithUs from "./ConnectWithUs"
 import "./donor.css"
 
 // Donor impact page, rebuilt from the Dec 2026 Figma update ("Desktop/donor impact" + "Mobile").
 // Links come from the designer's annotations on that frame.
 const DONATE_URL = "https://thehelpinghand.org.sg/donate/"
 const ANNUAL_REPORT_URL = "https://thehelpinghand.org.sg/the-helping-hand-annual-report-2025/#"
-const PARTNERSHIPS_EMAIL = "mailto:partnerships@thehelpinghand.org.sg"
 
 const FUND_AREAS = [
   { number: "01", title: "Residential Rehabilitation", image: "/media/donor/fund-residential.webp", alt: "The Helping Hand residential building at Upper Serangoon Road" },
@@ -398,7 +398,7 @@ function DonorFinale() {
     <section className="dn-finale">
       <span className="dn-eyebrow">Next step</span>
       <h2 className="dn-finale__title">Create <em>meaningful and sustainable</em> social impact with us.</h2>
-      <a className="thh-button thh-button--primary" href={PARTNERSHIPS_EMAIL}>Connect with us</a>
+      <ConnectWithUs variant="primary" />
     </section>
   )
 }

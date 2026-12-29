@@ -243,7 +243,7 @@
   flex: 0 0 30.75rem;
   overflow: hidden;
   background: #5663d9;
-  transition: clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.12s linear;
 }
 
 .tl-panel__image img {
@@ -527,7 +527,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.25;
-  transition: clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.12s linear;
   will-change: clip-path;
 }
 
@@ -734,12 +734,33 @@
 
 /* chapters */
 .tlm-chapter {
+  --tlm-stage-top: 10.375rem; /* header + year strip */
   position: relative;
-  overflow: hidden;
   /* clicking a year lands the chapter just under the header + year strip */
-  scroll-margin-top: 6rem;
-  padding: 5.5rem var(--tlm-gutter) 5rem;
+  scroll-margin-top: var(--tlm-stage-top);
   background: #fff;
+}
+
+/* the scroll distance the stage stays pinned for (a real box: sticky ignores the parent's padding) */
+.tlm-chapter::after {
+  content: "";
+  display: block;
+  height: 160vh;
+  height: 160svh;
+}
+
+/* one year fills the free space under the strip; `top` is refined in HistoryPage.tsx */
+.tlm-chapter__stage {
+  position: sticky;
+  top: var(--tlm-stage-top);
+  display: flex;
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--tlm-stage-top));
+  min-height: calc(100svh - var(--tlm-stage-top));
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem var(--tlm-gutter);
+  overflow: hidden;
 }
 
 .tlm-chapter--light {
@@ -749,10 +770,11 @@
 .tlm-chapter__year {
   position: relative;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 7rem;
+  font-size: clamp(2.5rem, 9vh, 7rem);
+  font-size: clamp(2.5rem, 9svh, 7rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -3px;
+  letter-spacing: -2px;
   color: var(--tlm-light);
 }
 
@@ -761,7 +783,8 @@
 }
 
 .tlm-chapter__photo {
-  margin-top: 2.5rem;
+  flex: none;
+  margin-top: 0.75rem;
   aspect-ratio: 3 / 2;
   overflow: hidden;
 }
@@ -775,7 +798,7 @@
 
 .tlm-chapter__copy {
   position: relative;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
 }
 
 .tlm-chapter__copy span {
@@ -787,17 +810,18 @@
 }
 
 .tlm-chapter__copy h2 {
-  margin: 1.25rem 0 0;
+  margin: 0.25rem 0 0;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 2.75rem;
+  font-size: clamp(1.5rem, 4.2vh, 2.75rem);
+  font-size: clamp(1.5rem, 4.2svh, 2.75rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.2;
   letter-spacing: -1px;
   color: var(--tlm-ink);
 }
 
 .tlm-chapter__copy p {
-  margin: 2rem 0 0;
+  margin: 0.5rem 0 0;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
@@ -805,11 +829,11 @@
 
 /* 1997 / 2027: full-bleed photo, solid blue year on top, copy at the bottom over a light wash */
 .tlm-chapter--photo {
-  display: flex;
-  min-height: 52rem;
-  flex-direction: column;
-  justify-content: space-between;
   background: var(--tlm-light);
+}
+
+.tlm-chapter--photo .tlm-chapter__stage {
+  justify-content: space-between;
 }
 
 .tlm-chapter__bg {
@@ -820,7 +844,7 @@
   object-fit: cover;
 }
 
-.tlm-chapter--photo::after {
+.tlm-chapter--photo .tlm-chapter__stage::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -834,6 +858,18 @@
 
 .tlm-chapter--photo .tlm-chapter__year {
   color: var(--tlm-blue);
+}
+
+/* no pinning on very short screens (phone on its side) or with reduced motion */
+@media (max-height: 480px), (prefers-reduced-motion: reduce) {
+  .tlm-chapter::after {
+    display: none;
+  }
+
+  .tlm-chapter__stage {
+    position: relative;
+    top: auto !important;
+  }
 }
 
 /* finale: 1987 | 2027, then the I AM 40 statement and 14,600 days */
