@@ -73,17 +73,13 @@
 
 /* ---- Text + arrow links ("Read story", "View all stories") ---- */
 .story-link-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
+  display: inline-block;
   border-bottom: 1px solid currentColor;
   white-space: nowrap;
 }
 
-.story-link-label svg {
-  flex: none;
-  width: 1.25em;
-  height: 1.25em;
+.story-link-label i {
+  font-style: normal;
 }
 
 .stories-page .v2-site .v2-story-grid .v2-tile-cta,
