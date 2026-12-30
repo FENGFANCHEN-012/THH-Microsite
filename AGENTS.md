@@ -101,5 +101,6 @@ The values live at the top of `src/stories/stories.css`. Use these if THH approv
   drafts and their photos out of the live files.
 - The site must be served from the root of a domain, with unknown paths returning `index.html`.
 - Moses (featured on the listing) has no page until THH approves his full text. Do not write one. When
-  `moses-arulandu.json` is published, "Read story" appears on his card by itself.
+  `moses-arulandu.json` is published, "Read story" on his card becomes a link by itself; until
+  then it is shown but cannot be clicked.
 - A category button is hidden on the listing until a published story uses that category.

@@ -44,7 +44,7 @@
 
 @media (max-width: 600px) {
   .v2-site.listing-launch:has(.v2-list-intro) .v2-feature.v2-feature-editorial[data-story-pending] .v2-feature-link h2 {
-    font: 700 min(32px, 8.4vw) / 48px var(--font-heading);
+    font: 700 min(32px, 8.6vw) / 48px var(--font-heading);
     letter-spacing: -0.8px;
   }
 
@@ -87,6 +87,7 @@
 }
 
 .stories-page .v2-site .v2-story-grid .v2-tile-cta,
+.stories-page .v2-site .v2-feature .v2-feature-cta,
 .stories-page .ab2-related-heading > a {
   text-decoration: none !important; /* the label draws one line under text and arrow */
 }
@@ -117,12 +118,26 @@
     gap: 42px;
   }
 
+  /* The prototype hides the real digits (font-size 0) and repeats them in ::after; showing the real
+     ones lets browser inspectors report the true size and line height. */
   .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number > strong {
     margin-block: 0;
+    font-size: var(--number-size);
+    line-height: 96px;
   }
 
   .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number > strong::after {
-    line-height: 96px;
+    content: none;
+  }
+
+  /* "600" */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-intro-numbers-desktop .v2-intro-number-5 > strong {
+    line-height: 72px;
+  }
+
+  /* Clement: Figma shows the photo lower than the other small cards */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id='clement-neo'] article > img {
+    object-position: 50% 22%;
   }
 
   .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-collection .v2-story-grid [data-record-id] article .v2-tile-milestone {
@@ -145,6 +160,26 @@
 
   .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size='M'] article[data-touch='false'] .v2-desktop-cta {
     margin-top: 16px;
+  }
+
+  /* same gaps on large touch screens, where the prototype uses 12px of padding */
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size='S'] article[data-touch='true'] .v2-tile-cta {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-story-grid [data-record-id][data-desktop-size='M'] article[data-touch='true'] .v2-tile-cta {
+    margin-top: 0;
+    padding-top: 16px;
+  }
+}
+
+/* A real 16px margin under the title. The prototype used 31px and pulled the text up by 15px; the
+   bottom margin keeps the block the same height, so nothing else moves. */
+@media (min-width: 1024px) and (min-height: 500px) {
+  .stories-page .v2-site.listing-launch:has(.v2-list-intro) .v2-list-intro > div:not(.v2-intro-numbers) > p {
+    top: 0;
+    margin: 16px 0 15px;
   }
 }
 

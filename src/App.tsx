@@ -1569,9 +1569,16 @@ const WALL_TILES: { area: string; large?: boolean; person?: HomePersonKey; days?
   { area: 'b4', days: 730, img: '/media/home/stock-730.webp' },
 ]
 
-function OvercomersWall() {
+function OvercomersWall({ onOpenStories }: { onOpenStories: () => void }) {
   const { ref, inView } = useInView(0.05)
   const [hovArea, setHovArea] = useState<string | null>(null)
+
+  // Every card opens the 40 stories page. Ctrl/Cmd/Shift + click keeps the browser's new-tab behaviour.
+  const openStories = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+    event.preventDefault()
+    onOpenStories()
+  }
 
   return (
     <div id="home-stories" ref={ref} className="hm-wall home-stories-section">
@@ -1591,13 +1598,18 @@ function OvercomersWall() {
             // hover (photo + name) only on the cards that have a real person behind them
             const isHov = person !== null && hovArea === tile.area
             return (
-              <div
+              <a
                 key={tile.area}
+                href="/stories"
+                onClick={openStories}
+                aria-label={`${person ? `${person.name}, ` : ''}${days.toLocaleString()} days drug-free: see the 40 stories`}
                 className={`story-card${isHov ? ' is-hovered' : ''}${tile.large ? ' story-card--large' : ''}`}
                 style={{ gridArea: tile.area, opacity: inView ? 1 : 0, transition: `opacity 0.7s ${i * 0.05}s` }}
-                data-cursor={person ? 'true' : undefined}
+                data-cursor="true"
                 onMouseEnter={() => setHovArea(tile.area)}
                 onMouseLeave={() => setHovArea(null)}
+                onFocus={() => setHovArea(tile.area)}
+                onBlur={() => setHovArea(null)}
               >
                 {/* Figma "story card": photo at 20% on light blue by default, full photo + white fade + name on hover */}
                 <img src={person ? person.img : tile.img} alt={person ? person.name : ''} className="story-card__image" style={tile.imgPosition ? { objectPosition: tile.imgPosition } : undefined} />
@@ -1612,14 +1624,14 @@ function OvercomersWall() {
                     <span>{person.name}</span>
                   </div>
                 )}
-              </div>
+              </a>
             )
           })}
 
-          <div className="hm-wall__more" style={{ gridArea: 'more' }} data-cursor="true">
+          <a href="/stories" onClick={openStories} className="hm-wall__more" style={{ gridArea: 'more' }} data-cursor="true">
             <strong>+ 33</strong>
             <span>MORE OVERCOMERS</span>
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -1793,7 +1805,7 @@ export default function App() {
           <DrugFreeDatePicker />
           <AnniversarySequence />
           {SHOW_FEATURED_STORY && <FeaturedStory />}
-          <OvercomersWall />
+          <OvercomersWall onOpenStories={() => navigate('/stories')} />
           <CollectiveImpact />
           <DonorImpactTeaser onExplore={() => navigate('/impact')} />
           <NextDay />
